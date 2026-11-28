@@ -2,14 +2,14 @@
 
 Everything runs in a temporary folder with made-up people and brokers. Nothing is sent and nothing is downloaded.
 """
+import contextlib
+import io
 import json
 import os
 import re
 import ssl
 import subprocess
 import tempfile
-import contextlib
-import io
 import unittest
 import urllib.parse
 from pathlib import Path

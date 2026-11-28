@@ -273,7 +273,7 @@ def fetch(url, known=None):
         if known and known.get(field):
             headers[header] = known[field]
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:  # nosec B310
             text = response.read(16 * 1024 * 1024).decode('utf-8', 'replace')
             return text, {'etag': response.headers.get('ETag') or '', 'last_modified': response.headers.get('Last-Modified') or ''}
     except urllib.error.HTTPError as problem:
@@ -651,9 +651,9 @@ def prepare(state, limit=20, match='', forms=False, everything=False):
 def web_address(value):
     """A plain web address, or nothing. Brokers often register theirs as "www.example.com" with no https:// in front."""
     url = str(value or '').strip().rstrip(';,.')
-    if url and not re.match(r'https?://', url, re.I) and re.match(r'[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}(?:[/?#][^\s"<>]*)?$', url):
+    if url and not re.match(r'https?://', url, re.IGNORECASE) and re.match(r'[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}(?:[/?#][^\s"<>]*)?$', url):
         url = 'https://' + url
-    return url if re.match(r'https?://[^\s"<>]+$', url, re.I) else ''
+    return url if re.match(r'https?://[^\s"<>]+$', url, re.IGNORECASE) else ''
 
 
 def form_url(broker):
