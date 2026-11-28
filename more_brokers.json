@@ -145,6 +145,13 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "CompanyData.com Consumer Data B.V.",
+   "email": "info@companydata.com",
+   "website": "https://companydata.com",
+   "evidence": "https://companydata.com/consumer-data/australia/",
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Contatus",
    "website": "https://contatus.net.br",
    "rights_url": "https://contatus.net.br/remover-dados",
@@ -284,6 +291,13 @@
     "eu"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "eGENTIC GmbH",
+   "email": "info@egentic.com",
+   "website": "https://www.egentic.com",
+   "evidence": "https://aws.amazon.com/marketplace/pp/prodview-vfjsymjx5jgrs",
+   "checked": "2026-11-29"
   },
   {
    "name": "Electric Marketing Ltd",
@@ -588,6 +602,8 @@
   "Nexiga GmbH": "Read 2026-11-28. Its own pages did not show named consumer data being passed on.",
   "Black Tiger Belgium SA/NV": "Read 2026-11-28. Its own policy describes working on its customers' data and says it does not sell personal data.",
   "TargetData": "Read 2026-11-28. A credit, fraud and compliance data provider; its focus is credit reporting, which this tool does not cover.",
-  "Telekall Infoservice": "Read 2026-11-28. A telemarketing microempresa the ANPD fined for selling WhatsApp contact lists; its own pages gave no privacy or data-sale page to link."
+  "Telekall Infoservice": "Read 2026-11-28. A telemarketing microempresa the ANPD fined for selling WhatsApp contact lists; its own pages gave no privacy or data-sale page to link.",
+  "Lotame Solutions, Inc.": "Read 2026-11-29. Now part of Epsilon: its privacy requests go to privacy@epsilon.com and Epsilon's request form, both already on the registry list (Epsilon Data Management, LLC).",
+  "NielsenIQ (Nielsen Consumer LLC)": "Read 2026-11-29. Its privacy notice says it may sell or share personal data, but only of people who take part in or use its services, such as its panels."
  }
 }
