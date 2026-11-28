@@ -100,7 +100,7 @@ class Case(unittest.TestCase):
 
     def test_each_place_gets_its_own_law_and_the_letter_carries_no_street_address(self):
         cites = {'california': '1798.105', 'us_other': 'my state of residence', 'quebec': 'section 28.1', 'canada_other': 'Principle 4.3.8', 'eu': 'Article 17(1) of the General Data Protection Regulation',
-                 'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'other': 'your privacy policy'}
+                 'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6', 'other': 'your privacy policy'}
         for place, cite in cites.items():
             state = {'profile': None, 'brokers': {}, 'requests': {}}
             fdb.set_profile(state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', place)
@@ -642,7 +642,7 @@ class Case(unittest.TestCase):
         self.assertEqual(self.state['profile']['name'], 'Avery Exampleton', 'nothing they typed was thrown away')
         self.assertIn('Pick one number from the list', shown.getvalue())
         # A bad name keeps the other answers and asks again.
-        answers = iter(['Avery', 'avery@example.com', '', '', '', '', '8', 'Avery Exampleton', '', '', '', '', '', ''])
+        answers = iter(['Avery', 'avery@example.com', '', '', '', '', '9', 'Avery Exampleton', '', '', '', '', '', ''])
         with mock.patch('builtins.input', lambda prompt='': next(answers)), contextlib.redirect_stdout(io.StringIO()):
             fdb.do_setup(self.state)
         self.assertEqual((self.state['profile']['name'], self.state['profile']['place']), ('Avery Exampleton', 'other'))
@@ -947,6 +947,23 @@ class Case(unittest.TestCase):
         self.assertIn('gov.br/anpd', fdb.REGULATOR['lgpd'][1])
         self.assertIn('edpb.europa.eu', fdb.REGULATOR['gdpr'][1])
 
+    def test_australia_quotes_the_rights_it_has_and_claims_no_right_to_erasure_it_lacks(self):
+        self.assertEqual(fdb.PLACES['australia'], ('Australia', 'au_privacy'))
+        self.assertEqual(list(fdb.PLACES)[-1], 'other', 'the catch-all stays last')
+        request = self.sent_request('australia')
+        for words in ('Privacy Act 1988 (Cth)', 'APP 7.7', 'free of charge', 'source of my personal information', 'section 6D(4)', 'APP 11.2', 'section 5B'):
+            self.assertIn(words, request['body'])
+        self.assertNotRegex(request['body'].lower(), r'right to (erasure|be forgotten|deletion)', 'Australian law gives no general right to erasure, so the letter claims none')
+        self.assertEqual(fdb.DEADLINE_DAYS['au_privacy'], 30)
+        fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')
+        notice = fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')['answer']
+        self.assertIn('Office of the Australian Information Commissioner (OAIC)', notice['body'])
+        self.assertIn('oaic.gov.au/privacy/privacy-complaints', fdb.REGULATOR['au_privacy'][1])
+        fdb.set_profile(self.state, 'Sample Person', 'sample@example.com', 'Town', '', '', 'australia')
+        steps = fdb.more(self.state)
+        self.assertTrue(any('donotcall.gov.au' in step for step in steps) and any('idcare.org' in step for step in steps))
+        self.assertTrue(all('National Do Not Call Registry' not in step and 'FTC' not in step for step in steps), 'no US advice for Australians')
+
     def test_a_californian_is_told_about_the_states_own_service(self):
         answers = iter(['Avery Exampleton', 'avery@example.com', '', '', '', '', '1'])
         with mock.patch('builtins.input', lambda prompt='': next(answers)), contextlib.redirect_stdout(io.StringIO()) as shown:
@@ -1026,7 +1043,7 @@ class Case(unittest.TestCase):
             'a saved password': r'(?i)\b(?:FDB_SMTP_PASS|password|passwd|secret|api[_-]?key)\b\s*[:=]\s*["\'][^"\'\s]{8,}["\']',
         }
         allowed_mail = re.compile(r'@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$|@users\.noreply\.github\.com$')
-        known_mail = {'cai.communications@cai.gouv.qc.ca', 'someone@gmail.com', 'avery@gmail.com'}
+        known_mail = {'cai.communications@cai.gouv.qc.ca', 'oaicintake@oaic.gov.au', 'someone@gmail.com', 'avery@gmail.com'}
         found = []
         for name in names:
             if name.endswith(('.png', '.jpg', '.ico', '.gif')):
