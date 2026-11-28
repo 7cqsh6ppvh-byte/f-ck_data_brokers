@@ -172,6 +172,16 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Cotality Australia (RP Data Pty Ltd, formerly CoreLogic)",
+   "email": "AU-Privacy@cotality.com",
+   "website": "https://www.cotality.com/au",
+   "evidence": "https://www.cotality.com/au/legal/privacy",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Creditsafe (UK Trace)",
    "email": "help@creditsafeuk.com",
    "website": "https://www.creditsafe.com/gb/en.html",
@@ -331,6 +341,17 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Equifax Australia Marketing Services Pty Limited",
+   "email": "customercomplaintsAU@equifax.com",
+   "website": "https://www.equifax.com.au",
+   "rights_url": "https://www.donotcontact.com.au",
+   "evidence": "https://www.equifax.com.au/datadrivenmarketing/node/14",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "ESB Connect Limited (Opt-Me-In)",
    "email": "data@esbconnect.com",
    "website": "https://opt-me-in.com",
@@ -339,6 +360,16 @@
     "uk"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "Experian Australia Pty Ltd (marketing services)",
+   "website": "https://www.experian.com.au",
+   "rights_url": "https://www.experian.com.au/data-and-marketing/consumer-opt-out",
+   "evidence": "https://experian.com.au/consumer-information-portal/consumer-rights",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "Experian Limited (UK marketing services)",
@@ -432,6 +463,26 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Lead Lists (JBCC Enterprises Pty Ltd)",
+   "email": "enquiries@leadlists.com.au",
+   "website": "https://www.leadlists.com.au",
+   "evidence": "https://leadlists.com.au/privacy-policy/",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "List Factory Pty Ltd",
+   "email": "privacy@listfactory.com.au",
+   "website": "https://www.listfactory.com.au",
+   "evidence": "https://listfactory.com.au/privacy-policy/",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Marketing Punch Ltd (OfferX, Active You)",
    "email": "datacompliance@marketingpunch.co.uk",
    "website": "https://www.activeyou.co.uk",
@@ -503,6 +554,17 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Reverse Australia",
+   "email": "residential@reverseaustralia.com",
+   "website": "https://www.reverseaustralia.com",
+   "rights_url": "https://www.reverseaustralia.com/contact.php",
+   "evidence": "https://www.reverseaustralia.com/about.php",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Sagacity Solutions Limited (My Data Choices)",
    "website": "https://www.mydatachoices.co.uk",
    "rights_url": "https://www.mydatachoices.co.uk/Suppress",
@@ -553,6 +615,16 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "smrtr",
+   "website": "https://www.smrtr.com.au",
+   "rights_url": "https://smrtr.com.au/opt-out-form/",
+   "evidence": "https://smrtr.com.au/privacy-policy/",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Soluciones Nodo Norte, S.L.",
    "email": "info@comprarbasesdedatos.com",
    "website": "https://comprarbasesdedatos.com",
@@ -561,6 +633,16 @@
     "eu"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)",
+   "email": "thryvprivacy_au@thryv.com",
+   "website": "https://www.data.thryv.com.au",
+   "evidence": "https://www.data.thryv.com.au/consumer-plus-data-licensing",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "TwentyCi Data Ltd",
@@ -604,6 +686,15 @@
   "TargetData": "Read 2026-11-28. A credit, fraud and compliance data provider; its focus is credit reporting, which this tool does not cover.",
   "Telekall Infoservice": "Read 2026-11-28. A telemarketing microempresa the ANPD fined for selling WhatsApp contact lists; its own pages gave no privacy or data-sale page to link.",
   "Lotame Solutions, Inc.": "Read 2026-11-29. Now part of Epsilon: its privacy requests go to privacy@epsilon.com and Epsilon's request form, both already on the registry list (Epsilon Data Management, LLC).",
-  "NielsenIQ (Nielsen Consumer LLC)": "Read 2026-11-29. Its privacy notice says it may sell or share personal data, but only of people who take part in or use its services, such as its panels."
+  "NielsenIQ (Nielsen Consumer LLC)": "Read 2026-11-29. Its privacy notice says it may sell or share personal data, but only of people who take part in or use its services, such as its panels.",
+  "Acxiom (Australian data products)": "Read 2026-11-29. Its Australian privacy notice is issued by Acxiom LLC, which is already on the registry list.",
+  "Quantium": "Read 2026-11-29. Its privacy policy says it does not sell personal information to third parties and works on data its clients have de-identified.",
+  "Oracle Advertising (Australia)": "Read 2026-11-29. Oracle ended all Oracle Advertising products on 30 September 2024.",
+  "LiveRamp (Australia)": "LiveRamp Holdings is already on the registry list; the ACCC reported in 2024 that its Australian arm closed its third-party data marketplace in 2021.",
+  "Nielsen (Australia)": "The Nielsen Company, LLC is already on the registry list.",
+  "Roy Morgan": "Read 2026-11-29. Its pages say clients get aggregated data and no personal data; Helix Personas are segments, not named people.",
+  "PropTrack (REA Group)": "Read 2026-11-29. Its pages describe property data and valuations; nothing showed named consumer data being sold.",
+  "illion": "Read 2026-11-29. Now part of Experian; its privacy pages redirect to Experian Australia, which is listed.",
+  "Australia Post data services": "Read 2026-11-29. Its movers data is de-identified and aggregated."
  }
 }
