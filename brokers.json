@@ -4850,6 +4850,17 @@
    "source": "california registry",
    "website": "https://www.tracerfy.com"
   },
+  "more-acxiom": {
+   "email": "ukconsumerservices@acxiom.com",
+   "name": "Acxiom Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "same_as": "ca-1175",
+   "source": "reported, with evidence",
+   "website": "https://www.acxiom.co.uk"
+  },
   "more-acxiom-deutschland": {
    "email": "",
    "name": "Acxiom Deutschland GmbH",
@@ -4869,6 +4880,26 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.addressvitt.it"
+  },
+  "more-affilyads-b-v-uk-freebies": {
+   "email": "dpo@affilyads.com",
+   "name": "AffilyAds B.V. (UK Freebies)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://affilyads.com"
+  },
+  "more-aura-media-group-youroffers": {
+   "email": "compliance@auramediagroup.co.uk",
+   "name": "Aura Media Group Limited (YourOffers)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.auramediagroup.co.uk"
   },
   "more-avanci": {
    "email": "dpo@avanci.fr",
@@ -4900,6 +4931,16 @@
    "source": "reported, with evidence",
    "website": "https://at.az-direct.com"
   },
+  "more-blue-volt-marketing-uk-best-offers": {
+   "email": "",
+   "name": "Blue Volt Marketing Ltd (UK Best Offers)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://ukbestoffers.co.uk/unsubscribe.php",
+   "source": "reported, with evidence",
+   "website": "https://ukbestoffers.co.uk"
+  },
   "more-bpost-sa": {
    "email": "",
    "name": "bpost SA",
@@ -4909,6 +4950,16 @@
    "rights_url": "https://www.bpost.be/en/forms/personal_data/step1",
    "source": "reported, with evidence",
    "website": "https://www.bpost.be"
+  },
+  "more-caci": {
+   "email": "",
+   "name": "CACI Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.caci.co.uk/data-privacy/privacy-policy/gdpr-suppression-form-address/",
+   "source": "reported, with evidence",
+   "website": "https://www.caci.co.uk"
   },
   "more-capaneo": {
    "email": "datenschutz@capaneo.de",
@@ -4920,6 +4971,96 @@
    "source": "reported, with evidence",
    "website": "https://capaneo.de"
   },
+  "more-choose-leads": {
+   "email": "compliance@chooseleads.co.uk",
+   "name": "Choose Leads Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.chooseleads.co.uk"
+  },
+  "more-corpdata": {
+   "email": "updates@corpdata.co.uk",
+   "name": "Corpdata Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.corpdata.co.uk"
+  },
+  "more-creditsafe-uk-trace": {
+   "email": "help@creditsafeuk.com",
+   "name": "Creditsafe (UK Trace)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.creditsafe.com/gb/en.html"
+  },
+  "more-data-bubble-consultancy": {
+   "email": "info@databubble.co.uk",
+   "name": "Data Bubble Consultancy Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://databubble.co.uk"
+  },
+  "more-data-hq": {
+   "email": "legal@datahq.co.uk",
+   "name": "Data HQ Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://datahq.co.uk"
+  },
+  "more-data-locator-group-consumer-lifestyles-surveys-uk": {
+   "email": "compliance@dlg.co.uk",
+   "name": "Data Locator Group Ltd (Consumer Lifestyles, Surveys.co.uk)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.surveys.co.uk"
+  },
+  "more-data-mixx-dml-connect": {
+   "email": "compliance@datamixx.co.uk",
+   "name": "Data Mixx Limited (DML Connect)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://dmlconnect.com"
+  },
+  "more-data-od-data-on-demand": {
+   "email": "myinfo@dataondemand.co.uk",
+   "name": "Data OD Ltd (Data on Demand)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://dataondemand.co.uk"
+  },
+  "more-databroker": {
+   "email": "compliance@data-broker.co.uk",
+   "name": "Databroker Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.data-broker.co.uk"
+  },
   "more-datacentric-accumin-intelligence-s-l-u": {
    "email": "privacidad.datacentric@accumin.com",
    "name": "Datacentric (ACCUMIN INTELLIGENCE, S.L.U.)",
@@ -4929,6 +5070,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.datacentric.es"
+  },
+  "more-dbs-datamarketing": {
+   "email": "complianceteam@dbsdata.co.uk",
+   "name": "DBS Datamarketing Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://dbsdata.co.uk/remove-my-details/",
+   "source": "reported, with evidence",
+   "website": "https://dbsdata.co.uk"
   },
   "more-dun-bradstreet-denmark": {
    "email": "",
@@ -4960,6 +5111,16 @@
    "source": "reported, with evidence",
    "website": "https://www.ediscom.it"
   },
+  "more-electric-marketing": {
+   "email": "compliance@electricmarketing.co.uk",
+   "name": "Electric Marketing Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.electricmarketing.co.uk"
+  },
   "more-elenchi-telefonici-s-r-l": {
    "email": "privacy@elenchitelefonici.it",
    "name": "Elenchi Telefonici S.r.l.",
@@ -4969,6 +5130,56 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.indirizzi.it"
+  },
+  "more-epsilon-international-uk-abacus": {
+   "email": "nomail@epsilon.com",
+   "name": "Epsilon International UK Ltd (Abacus)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://legal.epsilon.com/abacus/consumer-data-deletion-requests",
+   "source": "reported, with evidence",
+   "website": "https://legal.epsilon.com"
+  },
+  "more-esb-connect-opt-me-in": {
+   "email": "data@esbconnect.com",
+   "name": "ESB Connect Limited (Opt-Me-In)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://opt-me-in.com"
+  },
+  "more-experian-uk-marketing-services": {
+   "email": "",
+   "name": "Experian Limited (UK marketing services)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.experian.co.uk/privacy/consumer-information-portal/opt-out-options/",
+   "source": "reported, with evidence",
+   "website": "https://www.experian.co.uk"
+  },
+  "more-first-locate-uk-tracegenie": {
+   "email": "",
+   "name": "First Locate UK Limited (Tracegenie)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.tracegenie.com/privacy.html",
+   "source": "reported, with evidence",
+   "website": "https://www.tracegenie.com"
+  },
+  "more-gb-group-gbg": {
+   "email": "privacy.rights@gbg.com",
+   "name": "GB Group plc (GBG)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.gbgplc.com"
   },
   "more-global-group-tda-germany": {
    "email": "",
@@ -5010,6 +5221,16 @@
    "source": "reported, with evidence",
    "website": "https://www.itl.fr"
   },
+  "more-kinesso-uk-services": {
+   "email": "",
+   "name": "Kinesso (UK services)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://kinesso.com/privacy-rights-request-uk/",
+   "source": "reported, with evidence",
+   "website": "https://kinesso.com"
+  },
   "more-la-poste": {
    "email": "",
    "name": "La Poste",
@@ -5019,6 +5240,16 @@
    "rights_url": "https://aide.laposte.fr/mesdonneespersonnelles",
    "source": "reported, with evidence",
    "website": "https://www.laposte.fr"
+  },
+  "more-marketing-punch-offerx-active-you": {
+   "email": "datacompliance@marketingpunch.co.uk",
+   "name": "Marketing Punch Ltd (OfferX, Active You)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.activeyou.co.uk"
   },
   "more-marknadsinformation-analys-mia-ab": {
    "email": "dininfo.se@dnb.com",
@@ -5030,6 +5261,16 @@
    "source": "reported, with evidence",
    "website": "https://www.dnb.com/sv-se/"
   },
+  "more-mdeg": {
+   "email": "compliance@mdeg.co.uk",
+   "name": "Mdeg Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://mdeg.co.uk"
+  },
   "more-mediaposte": {
    "email": "exercicedesdroits@mediaposte.fr",
    "name": "MEDIAPOSTE",
@@ -5039,6 +5280,76 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.mediaposte.fr"
+  },
+  "more-omnis-data": {
+   "email": "dataprotection@omnisdata.co.uk",
+   "name": "Omnis Data Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://omnisdata.co.uk/remove-my-details/",
+   "source": "reported, with evidence",
+   "website": "https://omnisdata.co.uk"
+  },
+  "more-people-trace-uk": {
+   "email": "",
+   "name": "People Trace UK Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.peopletraceuk.com/RequestRecordRemoval.asp",
+   "source": "reported, with evidence",
+   "website": "https://www.peopletraceuk.com"
+  },
+  "more-pmdsc": {
+   "email": "compliance@pmdsc.co.uk",
+   "name": "PMDSC Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://pmdsc.co.uk"
+  },
+  "more-sagacity-solutions-my-data-choices": {
+   "email": "",
+   "name": "Sagacity Solutions Limited (My Data Choices)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.mydatachoices.co.uk/Suppress",
+   "source": "reported, with evidence",
+   "website": "https://www.mydatachoices.co.uk"
+  },
+  "more-seawave-media": {
+   "email": "tulip@seawavemedia.com",
+   "name": "Seawave Media Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://seawavemedia.com"
+  },
+  "more-selectabase": {
+   "email": "",
+   "name": "Selectabase Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.selectabase.co.uk/data-protection/data-optout/",
+   "source": "reported, with evidence",
+   "website": "https://www.selectabase.co.uk"
+  },
+  "more-simunix-ukphonebook-com": {
+   "email": "",
+   "name": "Simunix Limited (ukphonebook.com)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.ukphonebook.com/remove-me",
+   "source": "reported, with evidence",
+   "website": "https://www.ukphonebook.com"
   },
   "more-soluciones-nodo-norte-s-l": {
    "email": "info@comprarbasesdedatos.com",
@@ -5059,6 +5370,16 @@
    "rights_url": "https://www.post.at/datenschutz",
    "source": "reported, with evidence",
    "website": "https://www.post.at"
+  },
+  "more-twentyci-data": {
+   "email": "dataprotection@twentyci.co.uk",
+   "name": "TwentyCi Data Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.twentyci.co.uk"
   },
   "more-zecible-note-bleue-sas": {
    "email": "confidentialite@notebleue.com",
