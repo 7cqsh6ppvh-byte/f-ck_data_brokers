@@ -5001,6 +5001,17 @@
    "source": "reported, with evidence",
    "website": "https://www.caci.co.uk"
   },
+  "more-canada-pages": {
+   "email": "info@canadapages.com",
+   "name": "Canada Pages",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "https://www.canadapages.com/remove-info.php",
+   "source": "reported, with evidence",
+   "website": "https://www.canadapages.com"
+  },
   "more-capaneo": {
    "email": "datenschutz@capaneo.de",
    "name": "Capaneo GmbH",
@@ -5020,6 +5031,17 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.chooseleads.co.uk"
+  },
+  "more-cleanlist-interact-direct": {
+   "email": "privacy@cleanlist.ca",
+   "name": "Cleanlist (Interact Direct, Inc.)",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://cleanlist.ca"
   },
   "more-companydata-com-consumer-data-b-v": {
    "email": "info@companydata.com",
@@ -5495,6 +5517,17 @@
    "source": "reported, with evidence",
    "website": "https://myoffers.co.uk"
   },
+  "more-north-american-direct-marketing": {
+   "email": "jacqueline.collymore@nadminc.com",
+   "name": "North American Direct Marketing Inc.",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://northamericandirectmarketing.com"
+  },
   "more-omnis-data": {
    "email": "dataprotection@omnisdata.co.uk",
    "name": "Omnis Data Limited",
@@ -5585,6 +5618,17 @@
    "source": "reported, with evidence",
    "website": "https://www.mydatachoices.co.uk"
   },
+  "more-scott-s-directories-macrae-s": {
+   "email": "privacyofficer@macraes.com",
+   "name": "Scott's Directories (MacRAE'S)",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.scottsdirectories.com"
+  },
   "more-seawave-media": {
    "email": "tulip@seawavemedia.com",
    "name": "Seawave Media Ltd",
@@ -5664,6 +5708,17 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.twentyci.co.uk"
+  },
+  "more-yellow-pages-digital-media-solutions-canada411": {
+   "email": "privacy@yp.ca",
+   "name": "Yellow Pages Digital & Media Solutions Limited (Canada411)",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "https://www.canada411.ca/help.html?key=profile",
+   "source": "reported, with evidence",
+   "website": "https://www.canada411.ca"
   },
   "more-zecible-note-bleue-sas": {
    "email": "confidentialite@notebleue.com",
