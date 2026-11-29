@@ -156,6 +156,18 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Canada Pages",
+   "email": "info@canadapages.com",
+   "website": "https://www.canadapages.com",
+   "rights_url": "https://www.canadapages.com/remove-info.php",
+   "evidence": "https://www.canadapages.com/wp/on/toronto/",
+   "only": [
+    "quebec",
+    "canada_other"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Capaneo GmbH",
    "email": "datenschutz@capaneo.de",
    "website": "https://capaneo.de",
@@ -174,6 +186,17 @@
     "uk"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "Cleanlist (Interact Direct, Inc.)",
+   "email": "privacy@cleanlist.ca",
+   "website": "https://cleanlist.ca",
+   "evidence": "https://cleanlist.ca/data/response-canada-consumer/",
+   "only": [
+    "quebec",
+    "canada_other"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "CompanyData.com Consumer Data B.V.",
@@ -655,6 +678,17 @@
    "checked": "2026-11-29"
   },
   {
+   "name": "North American Direct Marketing Inc.",
+   "email": "jacqueline.collymore@nadminc.com",
+   "website": "https://northamericandirectmarketing.com",
+   "evidence": "https://northamericandirectmarketing.com/privacy",
+   "only": [
+    "quebec",
+    "canada_other"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Omnis Data Limited",
    "email": "dataprotection@omnisdata.co.uk",
    "website": "https://omnisdata.co.uk",
@@ -749,6 +783,17 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Scott's Directories (MacRAE'S)",
+   "email": "privacyofficer@macraes.com",
+   "website": "https://www.scottsdirectories.com",
+   "evidence": "https://www.scottsdirectories.com/",
+   "only": [
+    "quebec",
+    "canada_other"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Seawave Media Ltd",
    "email": "tulip@seawavemedia.com",
    "website": "https://seawavemedia.com",
@@ -817,6 +862,18 @@
     "uk"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "Yellow Pages Digital & Media Solutions Limited (Canada411)",
+   "email": "privacy@yp.ca",
+   "website": "https://www.canada411.ca",
+   "rights_url": "https://www.canada411.ca/help.html?key=profile",
+   "evidence": "https://www.canada411.ca/help.html?key=starting",
+   "only": [
+    "quebec",
+    "canada_other"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "Zecible (NOTE BLEUE SAS)",
@@ -888,7 +945,19 @@
   "Equifax BoaVista": "Credit reporting, which this tool does not cover.",
   "Quod": "Credit reporting, which this tool does not cover.",
   "SPC Brasil": "Credit reporting, which this tool does not cover.",
-  "TransUnion Brasil": "Credit reporting, which this tool does not cover."
+  "TransUnion Brasil": "Credit reporting, which this tool does not cover.",
+  "Environics Analytics": "Read 2026-11-29. Its consumer contact lists are the ResponseCanada files, which its own page says Cleanlist creates; Cleanlist is listed.",
+  "Data Axle Canada": "Data Axle is already on the registry list.",
+  "Stirista (Andrews Wharton)": "Stirista is already on the registry list.",
+  "AmeriList (Canadian consumers list)": "AmeriList is already on the registry list.",
+  "Melissa (Canada)": "Melissa Data is already on the registry list.",
+  "Canada Post address lists": "Read 2026-11-29. It says its rented residential address files carry no names, only addresses.",
+  "Pelmorex (The Weather Network)": "Read 2026-11-29. It says it sells only aggregated, anonymised audience insights and never individual data.",
+  "Canada Corporation Registry": "Read 2026-11-29. It republishes directors from the federal public record, keeps them out of search engines and says it does not sell or rent personal information.",
+  "Nova Credit Canada": "Credit reporting, which this tool does not cover.",
+  "RentCheck Credit Bureau": "Credit and tenancy reporting, which this tool does not cover.",
+  "Landlord Credit Bureau": "Credit and tenancy reporting, which this tool does not cover.",
+  "Groupecho Canada": "Credit reporting, which this tool does not cover."
  },
  "dead": {
   "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
