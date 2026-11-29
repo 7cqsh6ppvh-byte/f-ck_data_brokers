@@ -345,7 +345,7 @@
    "email": "customercomplaintsAU@equifax.com",
    "website": "https://www.equifax.com.au",
    "rights_url": "https://www.donotcontact.com.au",
-   "evidence": "https://www.equifax.com.au/datadrivenmarketing/node/14",
+   "evidence": "https://www.donotcontact.com.au",
    "only": [
     "australia"
    ],
@@ -635,16 +635,6 @@
    "checked": "2026-11-28"
   },
   {
-   "name": "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)",
-   "email": "thryvprivacy_au@thryv.com",
-   "website": "https://www.data.thryv.com.au",
-   "evidence": "https://www.data.thryv.com.au/consumer-plus-data-licensing",
-   "only": [
-    "australia"
-   ],
-   "checked": "2026-11-29"
-  },
-  {
    "name": "TwentyCi Data Ltd",
    "email": "dataprotection@twentyci.co.uk",
    "website": "https://www.twentyci.co.uk",
@@ -695,6 +685,7 @@
   "Roy Morgan": "Read 2026-11-29. Its pages say clients get aggregated data and no personal data; Helix Personas are segments, not named people.",
   "PropTrack (REA Group)": "Read 2026-11-29. Its pages describe property data and valuations; nothing showed named consumer data being sold.",
   "illion": "Read 2026-11-29. Now part of Experian; its privacy pages redirect to Experian Australia, which is listed.",
-  "Australia Post data services": "Read 2026-11-29. Its movers data is de-identified and aggregated."
+  "Australia Post data services": "Read 2026-11-29. Its movers data is de-identified and aggregated.",
+  "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)": "Read 2026-11-29. Its pages describe a database of over 19 million consumer records, but the evidence page given returned not found and the privacy address could not be read on its own pages. Add it once both are confirmed."
  }
 }
