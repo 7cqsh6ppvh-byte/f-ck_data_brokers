@@ -52,6 +52,17 @@
    "checked": "2026-11-29"
   },
   {
+   "name": "Assertiva Tecnologia da Informacao Ltda",
+   "email": "privacidade@assertivasolucoes.com.br",
+   "website": "https://assertiva.com.br",
+   "rights_url": "https://assertiva.com.br/institucional/lgpd/",
+   "evidence": "https://assertiva.com.br/plataforma/localize-dados/",
+   "only": [
+    "brazil"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Aura Media Group Limited (YourOffers)",
    "email": "compliance@auramediagroup.co.uk",
    "website": "https://www.auramediagroup.co.uk",
@@ -242,6 +253,16 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Data Mailing (Unidata Serviços Processamento de Dados Ltda.)",
+   "email": "privacidade@datamailing.com.br",
+   "website": "https://www.datamailing.com.br",
+   "evidence": "https://www.datamailing.com.br/",
+   "only": [
+    "brazil"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Data Mixx Limited (DML Connect)",
    "email": "compliance@datamixx.co.uk",
    "website": "https://dmlconnect.com",
@@ -368,6 +389,16 @@
     "eu"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "Empresaqui Tecnologia da Informacao Ltda.",
+   "email": "juridico@empresaqui.com",
+   "website": "https://www.empresaqui.com.br",
+   "evidence": "https://www.empresaqui.com.br/politica",
+   "only": [
+    "brazil"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "Epsilon International UK Ltd (Abacus)",
@@ -676,6 +707,17 @@
    "checked": "2026-11-29"
   },
   {
+   "name": "Ramper Desenvolvimento de Software Ltda",
+   "email": "privacidade@ramper.com.br",
+   "website": "https://www.ramper.com.br",
+   "rights_url": "https://www.ramper.com.br/lei-geral-de-protecao-de-dados",
+   "evidence": "https://www.ramper.com.br/dados",
+   "only": [
+    "brazil"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "RB Information Services",
    "email": "ruediger.birkenbach@rbinformationservices.de",
    "website": "https://rbinformationservices.de",
@@ -839,7 +881,14 @@
   "WINDATEN": "Read 2026-11-29. Its pages describe company and location data and did not show records about private people.",
   "yourdata GmbH": "Read 2026-11-29. Works on its customers' own data (migration, data quality, privacy request handling).",
   "Lead 365 Limited": "Read 2026-11-29. It says it acts as a data processor, moving lead data between advertisers and publishers for them.",
-  "Tamoco Limited": "Read 2026-11-29. It handles device and location identifiers; its request form takes a device advertising ID, not a name."
+  "Tamoco Limited": "Read 2026-11-29. It handles device and location identifiers; its request form takes a device advertising ID, not a name.",
+  "Truedata": "Read 2026-11-29. A computer equipment shop in Manaus; its policy says it does not sell data.",
+  "Mercalis": "Read 2026-11-29. It sells company records from the public CNPJ register and says natural persons and CPF records never enter its lists.",
+  "LiveRamp Brazil": "LiveRamp is already on the registry list; its Brazilian policy describes pseudonymised advertising identifiers, not named records.",
+  "Equifax BoaVista": "Credit reporting, which this tool does not cover.",
+  "Quod": "Credit reporting, which this tool does not cover.",
+  "SPC Brasil": "Credit reporting, which this tool does not cover.",
+  "TransUnion Brasil": "Credit reporting, which this tool does not cover."
  },
  "dead": {
   "contact@join5x5.com": "Checked 2026-11-29. join5x5.com has no mail records, so nothing sent there can arrive. Reported with the bounce in issue 23."
