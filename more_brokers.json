@@ -891,6 +891,9 @@
   "TransUnion Brasil": "Credit reporting, which this tool does not cover."
  },
  "dead": {
-  "contact@join5x5.com": "Checked 2026-11-29. join5x5.com has no mail records, so nothing sent there can arrive. Reported with the bounce in issue 23."
+  "consumerrequest@melissa.ccm": "Found by the daily check on 2026-11-29: melissa.ccm has no mail server, so nothing sent there can arrive.",
+  "contact@join5x5.com": "Checked 2026-11-29. join5x5.com has no mail records, so nothing sent there can arrive. Reported with the bounce in issue 23.",
+  "privacy@collectorsdatastore.com": "Found by the daily check on 2026-11-29: collectorsdatastore.com has no mail server, so nothing sent there can arrive.",
+  "privacy@intentisfy.io": "Found by the daily check on 2026-11-29: intentisfy.io has no mail server, so nothing sent there can arrive."
  }
 }
