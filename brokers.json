@@ -4891,6 +4891,26 @@
    "source": "reported, with evidence",
    "website": "https://affilyads.com"
   },
+  "more-arnold-demmerer-partner": {
+   "email": "buchholtz@arnold-demmerer.de",
+   "name": "Arnold, Demmerer & Partner GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://zielgruppenmarketing.de"
+  },
+  "more-assertiva-tecnologia-da-informacao-ltda": {
+   "email": "privacidade@assertivasolucoes.com.br",
+   "name": "Assertiva Tecnologia da Informacao Ltda",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "https://assertiva.com.br/institucional/lgpd/",
+   "source": "reported, with evidence",
+   "website": "https://assertiva.com.br"
+  },
   "more-aura-media-group-youroffers": {
    "email": "compliance@auramediagroup.co.uk",
    "name": "Aura Media Group Limited (YourOffers)",
@@ -4930,6 +4950,16 @@
    "rights_url": "https://at.az-direct.com/links/datenschutz-adressverlag",
    "source": "reported, with evidence",
    "website": "https://at.az-direct.com"
+  },
+  "more-bedirect-kg": {
+   "email": "datenschutz@bedirect.de",
+   "name": "beDirect GmbH & Co. KG",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.bedirect-online.de"
   },
   "more-bigdatacorp": {
    "email": "lgpd@bigdatacorp.com.br",
@@ -5068,6 +5098,16 @@
    "source": "reported, with evidence",
    "website": "https://www.surveys.co.uk"
   },
+  "more-data-mailing-unidata-servi-os-processamento-de-dados-ltda": {
+   "email": "privacidade@datamailing.com.br",
+   "name": "Data Mailing (Unidata Serviços Processamento de Dados Ltda.)",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.datamailing.com.br"
+  },
   "more-data-mixx-dml-connect": {
    "email": "compliance@datamixx.co.uk",
    "name": "Data Mixx Limited (DML Connect)",
@@ -5117,6 +5157,26 @@
    "rights_url": "https://dbsdata.co.uk/remove-my-details/",
    "source": "reported, with evidence",
    "website": "https://dbsdata.co.uk"
+  },
+  "more-deutsche-post-direkt": {
+   "email": "datenschutz@postdirekt.de",
+   "name": "Deutsche Post Direkt GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.postdirekt.de"
+  },
+  "more-dpit": {
+   "email": "auskunft@dp-it.at",
+   "name": "DPIT GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://dp-it.at"
   },
   "more-dun-bradstreet-denmark": {
    "email": "",
@@ -5175,6 +5235,16 @@
    "source": "reported, with evidence",
    "website": "https://www.indirizzi.it"
   },
+  "more-empresaqui-tecnologia-da-informacao-ltda": {
+   "email": "juridico@empresaqui.com",
+   "name": "Empresaqui Tecnologia da Informacao Ltda.",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.empresaqui.com.br"
+  },
   "more-epsilon-international-uk-abacus": {
    "email": "nomail@epsilon.com",
    "name": "Epsilon International UK Ltd (Abacus)",
@@ -5225,6 +5295,16 @@
    "source": "reported, with evidence",
    "website": "https://www.experian.co.uk"
   },
+  "more-fabian-wolf-data-services": {
+   "email": "datenschutz@adressbar.de",
+   "name": "Fabian Wolf – Data Services",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://adressbar.de/datenschutz-anfrage/",
+   "source": "reported, with evidence",
+   "website": "https://adressbar.de"
+  },
   "more-first-locate-uk-tracegenie": {
    "email": "",
    "name": "First Locate UK Limited (Tracegenie)",
@@ -5244,6 +5324,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.gbgplc.com"
+  },
+  "more-geno-media-circle": {
+   "email": "datenschutz@geno-media-circle.de",
+   "name": "Geno Media Circle GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.geno-media-circle.de"
   },
   "more-global-group-tda-germany": {
    "email": "",
@@ -5325,6 +5415,26 @@
    "source": "reported, with evidence",
    "website": "https://www.listfactory.com.au"
   },
+  "more-lloyd-james-media-resident": {
+   "email": "compliance@lloydjames.com",
+   "name": "Lloyd James Media Ltd (RESIDENT)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.lloydjames.com"
+  },
+  "more-marketing-lists": {
+   "email": "compliance@marketinglists.co.uk",
+   "name": "Marketing Lists Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://marketinglists.co.uk"
+  },
   "more-marketing-punch-offerx-active-you": {
    "email": "datacompliance@marketingpunch.co.uk",
    "name": "Marketing Punch Ltd (OfferX, Active You)",
@@ -5355,6 +5465,16 @@
    "source": "reported, with evidence",
    "website": "https://mdeg.co.uk"
   },
+  "more-media-information-systems-deutschland": {
+   "email": "datenschutz@mismail.de",
+   "name": "Media Information Systems Deutschland GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.mediainformationsystems.de"
+  },
   "more-mediaposte": {
    "email": "exercicedesdroits@mediaposte.fr",
    "name": "MEDIAPOSTE",
@@ -5365,6 +5485,16 @@
    "source": "reported, with evidence",
    "website": "https://www.mediaposte.fr"
   },
+  "more-myoffers-2019": {
+   "email": "compliance@myoffersltd.co.uk",
+   "name": "MyOffers 2019 Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://myoffers.co.uk"
+  },
   "more-omnis-data": {
    "email": "dataprotection@omnisdata.co.uk",
    "name": "Omnis Data Limited",
@@ -5374,6 +5504,16 @@
    "rights_url": "https://omnisdata.co.uk/remove-my-details/",
    "source": "reported, with evidence",
    "website": "https://omnisdata.co.uk"
+  },
+  "more-panadress-marketing-intelligence": {
+   "email": "datenschutz@panadress.de",
+   "name": "panadress marketing intelligence GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.panadress.de"
   },
   "more-people-trace-uk": {
    "email": "",
@@ -5394,6 +5534,36 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://pmdsc.co.uk"
+  },
+  "more-quadress": {
+   "email": "datenschutz@quadress.de",
+   "name": "QUADRESS GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.quadress.de/daten-sperren.html",
+   "source": "reported, with evidence",
+   "website": "https://www.quadress.de"
+  },
+  "more-ramper-desenvolvimento-de-software-ltda": {
+   "email": "privacidade@ramper.com.br",
+   "name": "Ramper Desenvolvimento de Software Ltda",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "https://www.ramper.com.br/lei-geral-de-protecao-de-dados",
+   "source": "reported, with evidence",
+   "website": "https://www.ramper.com.br"
+  },
+  "more-rb-information-services": {
+   "email": "ruediger.birkenbach@rbinformationservices.de",
+   "name": "RB Information Services",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://rbinformationservices.de"
   },
   "more-reverse-australia": {
    "email": "residential@reverseaustralia.com",
@@ -6978,6 +7148,7 @@
    "email": "",
    "name": "WEST PUBLISING CORPORATION",
    "rights_url": "https://www.thomsonreuters.com/en/privacy-statement.html",
+   "same_as": "ca-1112",
    "source": "oregon registry",
    "website": "https://www.thomsonreuters.com/en/privacy-statement.html"
   },
