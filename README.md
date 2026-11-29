@@ -10,7 +10,7 @@
 
 I remove people's data from data brokers. It is one of my main part-time jobs, and it has been a wild ride.
 
-All I want to do is help people. In the world of AI that has become next to impossible. From where I sit, data brokers have ramped up production almost 1000x since GPT-4 came out. Every scraper got smarter, every profile got fatter, and every "people search" site got a hundred cousins.
+All I want to do is help people. In the world of AI, that has become next to impossible. From where I sit, data brokers have ramped up production almost 1000x since GPT-4 came out. Every scraper got smarter, every profile got fatter, and every "people search" site got a hundred cousins.
 
 Then it hit me: I do not have a trillion dollars. By my rough estimate that is what it would cost in compute to clean up everyone's data for them, properly and automatically. I cannot do it for everyone.
 
@@ -30,7 +30,7 @@ It costs you one click. It costs them a compliance department.
 
 This tool is free and always will be. It is also work: 600 companies, their excuses, their forms, their silence, and then next month they collect you again.
 
-[Agent Garrett](https://agent.garrettstimpson.ca/remove) is the service I built to do all of it for you. Set it and forget it(you can do it for free with this tool if you cannot afford the subscription!).
+[Agent Garrett](https://agent.garrettstimpson.ca/remove) is the service I built to do all of it for you. Set it and forget it (you can do it for free with this tool if you cannot afford the subscription!).
 
 **Persistence is guaranteed.** Agent Garrett does not get bored, does not get tired and does not take "use our form" for an answer. A broker can stall a person. It cannot outlast a machine that never stops asking, and that is how removal happens: not with one letter, but with the one that never stops coming.
 
@@ -223,7 +223,7 @@ One fair point for the brokers: a company with real doubts about who is asking m
 
 ### Does it actually get me deleted?
 
-It gets the request made properly, answered, chased and escalated. Whether a broker really deleted you is the broker's word, and the tool says so: it reports "they say deleted", not "deleted".
+It gets the request made properly, answered, chased and escalated. You have to take the broker's word for whether it really deleted you, and the tool says so: it reports "they say deleted", not "deleted".
 
 ## Where your data lives
 
