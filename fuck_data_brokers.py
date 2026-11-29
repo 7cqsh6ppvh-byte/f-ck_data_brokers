@@ -334,22 +334,40 @@ def gather(old=None, fetcher=None, conditional=True, files=None):
                         'etag': (seen or {}).get('etag', ''), 'last_modified': (seen or {}).get('last_modified', ''), 'captured': captured}
     brokers.update(read_more())
     # The same company registered in two places is written to once. The first source to list it keeps it.
-    order, first = [source['key'] for source in SOURCES] + ['more'], {}
+    order, first, aliases = [source['key'] for source in SOURCES] + ['more'], {}, corrections().get('same', {})
     for key in sorted(brokers, key=lambda k: (order.index(k.split('-')[0]) if k.split('-')[0] in order else len(order), k)):
         broker = brokers[key]
         broker.pop('same_as', None)
-        same = first.setdefault(name_key(broker['name']) or key, key)
+        name = name_key(broker['name']) or key
+        same = first.setdefault(name, key)
+        # A registry's typo can hide the same company from the name match; "same" in more_brokers.json says so by hand.
+        alias = str((aliases.get(key) or {}).get('as', ''))
+        if alias in brokers and alias != key and not brokers[alias].get('same_as'):
+            same = alias
+            first[name] = alias if first[name] == key else first[name]  # later entries with this name point at the company, not at this copy
         if same != key:
             broker['same_as'] = same
     return {'brokers': brokers, 'sources': sources}, problems
 
 
+def corrections():
+    """What people found when a registry was wrong, kept in more_brokers.json: "dead", "found" and "same"."""
+    return json.loads(MORE_LIST.read_text(encoding='utf-8')) if MORE_LIST.exists() else {}
+
+
 def usable(brokers):
-    """One entry per company. An address in "dead" (more_brokers.json) cannot receive mail: the company keeps the address
-    another registry lists for it, or none, and then its form is the way in."""
-    dead = {a.lower() for a in (json.loads(MORE_LIST.read_text(encoding='utf-8')).get('dead', {}) if MORE_LIST.exists() else {})}
+    """One entry per company. An address in "dead" (more_brokers.json) cannot receive mail, or answers that it is not read
+    for privacy requests: the company keeps the address another registry lists for it, or none, and then its form is the way in.
+    A company left with no address takes the one in "found", read on its own pages; a registry address that works always wins."""
+    fixes = corrections()
+    dead, found = {a.lower() for a in fixes.get('dead', {})}, fixes.get('found', {})
     alive = lambda key: next((b['email'] for b in brokers.values() if b.get('same_as') == key and b.get('email', '').lower() not in dead), '')
-    return {key: {k: alive(key) if k == 'email' and str(v).lower() in dead else v for k, v in broker.items() if k != 'same_as'} for key, broker in brokers.items() if not broker.get('same_as')}
+    out = {key: {k: alive(key) if k == 'email' and str(v).lower() in dead else v for k, v in broker.items() if k != 'same_as'} for key, broker in brokers.items() if not broker.get('same_as')}
+    for key, fix in found.items():
+        email = clean_email(fix.get('email'))
+        if key in out and not out[key].get('email') and email and email not in dead:
+            out[key].update(email=email, **({'rights_url': web_address(fix['rights_url'])} if web_address(fix.get('rights_url')) else {}))
+    return out
 
 
 def write_list(file, files=None):

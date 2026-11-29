@@ -1,5 +1,5 @@
 {
- "about": "Data brokers that are on no official registry. Each entry needs a name, a privacy email or a privacy page, and a link to evidence that the company sells, rents or shares personal information. Every address here was read on the company's own pages on the date in \"checked\". A company that holds people of one place only lists it in \"only\" (the place names this tool uses, such as \"eu\"), and nobody living elsewhere is made to write to it. Entries are reviewed before they are merged. \"looked_at\" names companies that were checked and not added, with the reason, so nobody checks them twice.",
+ "about": "Data brokers that are on no official registry. Each entry needs a name, a privacy email or a privacy page, and a link to evidence that the company sells, rents or shares personal information. Every address here was read on the company's own pages on the date in \"checked\". A company that holds people of one place only lists it in \"only\" (the place names this tool uses, such as \"eu\"), and nobody living elsewhere is made to write to it. Entries are reviewed before they are merged. \"looked_at\" names companies that were checked and not added, with the reason, so nobody checks them twice. \"dead\" lists registry addresses that cannot receive mail, or that answer they are not read for privacy requests, with the reason; the company takes the address another registry lists for it. \"found\" gives, by registry key, the address read on the company's own pages for a company the registries leave with no working address; a working registry address always wins. \"same\" says, by registry key, that two entries are one company when a typo keeps their names from matching.",
  "brokers": [
   {
    "name": "Acxiom Deutschland GmbH",
@@ -891,9 +891,35 @@
   "TransUnion Brasil": "Credit reporting, which this tool does not cover."
  },
  "dead": {
+  "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
   "consumerrequest@melissa.ccm": "Found by the daily check on 2026-11-29: melissa.ccm has no mail server, so nothing sent there can arrive.",
   "contact@join5x5.com": "Checked 2026-11-29. join5x5.com has no mail records, so nothing sent there can arrive. Reported with the bounce in issue 23.",
+  "privacy@6sense.com": "Checked 2026-11-29. It answers that this mailbox is not monitored for data subject requests and names datasubjectrequests@6sense.com, the address Oregon lists for 6sense.",
   "privacy@collectorsdatastore.com": "Found by the daily check on 2026-11-29: collectorsdatastore.com has no mail server, so nothing sent there can arrive.",
   "privacy@intentisfy.io": "Found by the daily check on 2026-11-29: intentisfy.io has no mail server, so nothing sent there can arrive."
+ },
+ "found": {
+  "or-data-00270": {
+   "name": "CARDLYTICS INC",
+   "email": "privacy@cardlytics.com",
+   "rights_url": "https://www.cardlytics.com/privacy-policy",
+   "checked": "2026-11-29",
+   "why": "Oregon lists only https://datagrail.cardlytics.com/, which answers 404. Cardlytics' privacy policy says to exercise data rights by emailing privacy@cardlytics.com."
+  },
+  "tx-20260070": {
+   "name": "American Treasury Tax Solutions Inc",
+   "email": "contact@americantreasurytaxsolutions.com",
+   "rights_url": "https://www.americantreasurytaxsolutions.com/",
+   "checked": "2026-11-29",
+   "why": "Texas lists a Gmail address that does not exist (see \"dead\"). This is the address printed on the company's own site."
+  }
+ },
+ "same": {
+  "or-data-00259": {
+   "name": "WEST PUBLISING CORPORATION",
+   "as": "ca-1112",
+   "checked": "2026-11-29",
+   "why": "Oregon spells it \"PUBLISING\", so the names do not match. Oregon's page for it is the Thomson Reuters privacy statement, and California and Texas list West Publishing at thomsonreuters.com. One company, one letter."
+  }
  }
 }

@@ -855,6 +855,37 @@ class Case(unittest.TestCase):
         self.assertEqual({k: b['email'] for k, b in fdb.usable(twice).items()}, {'ca-1': 'privacy@twice.example.com', 'ca-2': ''})
         self.assertRegex(data['sources']['or']['captured'], r'^\d{4}-\d\d-\d\d$')
 
+    def test_an_address_found_on_the_company_s_pages_fills_a_gap_and_a_typo_does_not_split_a_company(self):
+        fixes = {'dead': {'privacy@brandnew.example.com': 'answers that it is not read for privacy requests'},
+                 'found': {'or-data-00011': {'email': 'Privacy@FormOnly.example.com', 'rights_url': 'formonly.example.com/privacy', 'why': 'its own page'},
+                           'ca-1': {'email': 'other@broker1.example.com', 'why': 'California already gives one that works'},
+                           'or-data-00010': {'email': 'privacy@brandnew.example.com', 'why': 'dead, so never used'}},
+                 'same': {'or-data-00010': {'as': 'ca-3', 'why': 'a typo in the name'}, 'tx-20240002': {'as': 'nobody', 'why': 'no such entry'}}}
+        Path(self.folder.name, 'more.json').write_text(json.dumps(fixes), encoding='utf-8')
+        data, problems = self.gathered({'ca': REGISTRY, 'or': OREGON, 'tx': TEXAS})
+        self.assertEqual(problems, [])
+        brokers = data['brokers']
+        self.assertEqual(brokers['or-data-00010']['same_as'], 'ca-3', '"same" joins two entries the names keep apart')
+        self.assertEqual(brokers['tx-20240001']['same_as'], 'ca-3', 'a later entry with the same name points at the company, never at another duplicate')
+        self.assertNotIn('same_as', brokers['tx-20240002'], 'a "same" naming no entry is ignored')
+        with mock.patch.object(fdb, 'MORE_LIST', Path(self.folder.name, 'more.json')):
+            ready = fdb.usable(brokers)
+        self.assertEqual((ready['or-data-00011']['email'], ready['or-data-00011']['rights_url']), ('privacy@formonly.example.com', 'https://formonly.example.com/privacy'))
+        self.assertEqual(ready['ca-1']['email'], 'privacy@broker1.example.com', 'a registry address that works always wins')
+        self.assertNotIn('or-data-00010', ready)
+        # The shipped corrections name real entries and say why.
+        shipped, bundled = json.loads(self.more.read_text(encoding='utf-8')), json.loads(fdb.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
+        for group in ('found', 'same'):
+            for key, fix in shipped.get(group, {}).items():
+                self.assertIn(key, bundled, group + ' names a registry entry')
+                self.assertEqual(fix['name'], bundled[key]['name'], key)
+                self.assertRegex(fix['checked'], r'^\d{4}-\d\d-\d\d$', key)
+                self.assertTrue(fix['why'], key)
+        for key, fix in shipped.get('found', {}).items():
+            self.assertEqual(fdb.clean_email(fix['email']), fix['email'], key)
+        for key, fix in shipped.get('same', {}).items():
+            self.assertIn(fix['as'], bundled, key)
+
     def test_a_registry_that_is_down_or_nearly_empty_keeps_the_brokers_it_had(self):
         good, _ = self.gathered({'ca': REGISTRY, 'or': OREGON, 'tx': TEXAS})
         down, problems = self.gathered({'ca': OSError('connection refused')}, good)
