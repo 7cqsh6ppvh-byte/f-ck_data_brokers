@@ -1,6 +1,6 @@
 name: Find new data brokers
 
-# Every hour: ask each registry that allows automated fetching for its list, add the brokers that are new, drop the
+# Every hour, and at once when the reported brokers or the platforms change: ask each registry that allows automated fetching for its list, add the brokers that are new, drop the
 # ones that are gone, and commit only when something changed. The commit message names every broker added or removed.
 # Registries that do not allow programs to fetch them are never contacted from here; a person refreshes those.
 #
@@ -12,6 +12,9 @@ name: Find new data brokers
 on:
   schedule:
     - cron: '23 * * * *'
+  push:
+    branches: [main]
+    paths: [more_brokers.json, platforms.json]
   workflow_dispatch:
 
 permissions:

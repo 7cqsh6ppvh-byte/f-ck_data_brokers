@@ -1,0 +1,133 @@
+name: Find addresses that cannot receive mail
+
+# Every day: ask public DNS whether the domain of each broker address can receive mail at all. An address whose
+# domain has no mail server is written to "dead" in more_brokers.json, and the tool then uses the address another
+# registry lists for that company, or the company's form. When mail comes back, the entry this job added is removed.
+#
+# Safe by design:
+# - It asks two public DNS services about domain names. It contacts no broker and sends no email address anywhere.
+# - An address is marked only when both services agree; anything unclear changes nothing.
+# - If a twentieth of the list looks dead at once, that is a lookup fault, and nothing is changed.
+# - Entries a person added by hand are never removed by this job.
+# - The tests run before and after, so a list that breaks the tool is never committed.
+
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: broker-list
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Tests pass before anything changes
+        run: python -m unittest
+      - name: Ask public DNS about every address
+        run: |
+          python - <<'EOF' | tee check.txt
+          import concurrent.futures, datetime, json, sys, urllib.parse, urllib.request
+
+          # Which addresses on the list can never receive mail? Asked of public DNS, never of the companies themselves.
+          # An address is dead only when two independent resolvers both say its domain takes no mail; it is alive again as
+          # soon as either one finds a mail server. Anything unclear changes nothing.
+          RESOLVERS = ('https://cloudflare-dns.com/dns-query', 'https://dns.google/resolve')
+          MARK = 'Found by the daily check'
+
+
+          def ask(resolver, name, kind):
+              url = resolver + '?' + urllib.parse.urlencode({'name': name, 'type': kind})
+              request = urllib.request.Request(url, headers={'accept': 'application/dns-json', 'user-agent': 'broker-list-check'})
+              with urllib.request.urlopen(request, timeout=15) as response:  # nosec B310
+                  return json.load(response)
+
+
+          def verdict(resolver, domain):
+              try:
+                  mx = ask(resolver, domain, 'MX')
+                  if mx.get('Status') == 3:
+                      return 'none'  # the domain does not exist
+                  if mx.get('Status') == 2:
+                      return 'silent'  # its name servers answer nothing
+                  if mx.get('Status') != 0:
+                      return 'unknown'
+                  servers = [str(answer.get('data', '')).split()[-1] for answer in mx.get('Answer', []) if answer.get('type') == 15]
+                  if servers:
+                      return 'mail' if any(server != '.' for server in servers) else 'none'
+                  a = ask(resolver, domain, 'A')  # with no mail record a sender falls back to the address record
+                  return ('mail' if any(answer.get('type') == 1 for answer in a.get('Answer', [])) else 'none') if a.get('Status') == 0 else 'unknown'
+              except Exception:
+                  return 'unknown'
+
+
+          def state(domain):
+              seen = [verdict(resolver, domain) for resolver in RESOLVERS]
+              return 'mail' if 'mail' in seen else 'dead' if all(one in ('none', 'silent') for one in seen) else 'unknown'
+
+
+          def main(today=None):
+              today = today or datetime.date.today().isoformat()
+              more = json.load(open('more_brokers.json', encoding='utf-8'))
+              addresses = set()
+              for file, group in (('brokers.json', 'brokers'), ('more_brokers.json', 'brokers'), ('platforms.json', 'platforms')):
+                  entries = json.load(open(file, encoding='utf-8'))[group]
+                  addresses |= {str(entry.get('email') or '').strip().lower() for entry in (entries.values() if isinstance(entries, dict) else entries)}
+              dead = more.setdefault('dead', {})
+              addresses = {address for address in addresses | set(dead) if address.count('@') == 1}
+              domains = sorted({address.split('@')[1] for address in addresses})
+              with concurrent.futures.ThreadPoolExecutor(8) as pool:
+                  found = dict(zip(domains, pool.map(state, domains)))
+              gone = sorted(address for address in addresses if found[address.split('@')[1]] == 'dead' and address not in dead)
+              back = sorted(address for address, why in dead.items() if why.startswith(MARK) and found.get(address.split('@')[1]) == 'mail')
+              print(str(len(domains)) + ' domains asked: ' + str(sum(1 for one in found.values() if one == 'mail')) + ' take mail, '
+                    + str(sum(1 for one in found.values() if one == 'dead')) + ' take none, ' + str(sum(1 for one in found.values() if one == 'unknown')) + ' unclear.')
+              if len(gone) > max(10, len(addresses) // 20):
+                  print('problem: ' + str(len(gone)) + ' addresses looked dead at once, which is more likely a lookup fault than the truth. Nothing was changed.')
+                  return 0
+              for address in gone:
+                  dead[address] = MARK + ' on ' + today + ': ' + address.split('@')[1] + ' has no mail server, so nothing sent there can arrive.'
+                  print('dead: ' + address)
+              for address in back:
+                  del dead[address]
+                  print('back: ' + address)
+              if gone or back:
+                  more['dead'] = dict(sorted(dead.items()))
+                  open('more_brokers.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(more, indent=1, ensure_ascii=False) + '\n')
+              print('Dead addresses: ' + str(len(dead)) + ', ' + str(len(gone)) + ' new, ' + str(len(back)) + ' back')
+              return 0
+
+
+          if __name__ == '__main__':
+              sys.exit(main())
+          EOF
+      - name: Tests pass with the new list
+        run: python -m unittest
+      - name: Commit if an address died or came back
+        run: |
+          if git diff --quiet -- more_brokers.json; then
+            echo "No address changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add more_brokers.json
+          {
+            tail -n 1 check.txt
+            echo
+            grep -E '^(dead|back|problem): ' check.txt || true
+          } > message.txt
+          git commit -F message.txt
+          git push || { git pull --rebase && git push; }
