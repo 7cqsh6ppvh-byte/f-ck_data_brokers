@@ -315,6 +315,18 @@ class Case(unittest.TestCase):
         self.assertEqual(fdb.inbox(self.state, 'app-password-for-test', Mailbox), [])
         self.assertNotIn('app-password-for-test', json.dumps(self.state))
 
+    def test_form_sheets_can_be_kept_to_brokers_the_person_names(self):
+        self.person()
+        for key, name in (('form-a', 'Alpha Forms Inc'), ('form-b', 'Beta Lookup LLC'), ('form-c', 'Gamma Forms Ltd')):
+            self.state['brokers'][key] = {'name': name, 'email': '', 'website': 'https://' + key + '.example.com'}
+        self.assertEqual([self.state['brokers'][r['broker']]['name'] for r in fdb.prepare_forms(self.state, 10, 'beta')], ['Beta Lookup LLC'])
+        fdb.save(self.state)
+        result = fdb.mcp_reply({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': 'fdb_forms', 'arguments': {'match': 'gamma'}}})['result']
+        self.assertFalse(result['isError'])
+        named = [form['broker'] for form in json.loads(result['content'][0]['text'])['forms']]
+        self.assertEqual(sorted(named), ['Beta Lookup LLC', 'Gamma Forms Ltd'], 'over MCP too, only the named broker gets a new sheet; the earlier one is still waiting')
+        self.assertNotIn('Alpha Forms Inc', named)
+
     def test_a_platform_is_never_written_to_unless_named_and_its_account_is_left_alone_unless_asked(self):
         shipped = json.loads(self.platforms.read_text(encoding='utf-8'))
         self.assertGreater(len(shipped['platforms']), 10)
