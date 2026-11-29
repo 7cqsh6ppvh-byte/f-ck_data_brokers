@@ -8,6 +8,8 @@
 [![License](https://img.shields.io/github/license/gary23w/f-ck_data_brokers)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/gary23w/f-ck_data_brokers)](https://github.com/gary23w/f-ck_data_brokers/commits/main)
 
+[![Join the Agent Garrett Discord](https://img.shields.io/badge/Discord-Join%20Agent%20Garrett-5865F2?logo=discord&logoColor=white)](https://agent.garrettstimpson.ca/discord)
+
 I remove people's data from data brokers. It is one of my main part-time jobs, and it has been a wild ride.
 
 All I want to do is help people. In the world of AI, that has become next to impossible. From where I sit, data brokers have ramped up production almost 1000x since GPT-4 came out. Every scraper got smarter, every profile got fatter, and every "people search" site got a hundred cousins.
