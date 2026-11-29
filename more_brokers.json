@@ -984,11 +984,239 @@
   }
  },
  "same": {
+  "or-data-00031": {
+   "name": "NEUSTAR INC",
+   "as": "ca-1494",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, transunion.com, under the same name. One company, one letter."
+  },
+  "or-data-00042": {
+   "name": "DUN & BRADSTREET INC",
+   "as": "ca-1507",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacyofficer@dnb.com. One company, one letter."
+  },
+  "or-data-00050": {
+   "name": "JD POWER A CORPORATION OF DELAWARE",
+   "as": "ca-1428",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, jdpowerprivacy@jdpa.com. One company, one letter."
+  },
+  "or-data-00068": {
+   "name": "BEEN VERIFIED LLC",
+   "as": "ca-1322",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@beenverified.com. One company, one letter."
+  },
+  "or-data-00111": {
+   "name": "MELISSA DATA CORPORATOIN",
+   "as": "ca-1035",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, melissa.com, under the same name. One company, one letter."
+  },
+  "or-data-00148": {
+   "name": "PUBLICNSA LLC",
+   "as": "ca-1405",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@bigdbm.com. One company, one letter."
+  },
+  "or-data-00152": {
+   "name": "EREPUBLIC LLC",
+   "as": "ca-1377",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@erepublic.com. One company, one letter."
+  },
+  "or-data-00193": {
+   "name": "LOOKIFY LLC",
+   "as": "ca-1018",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, lookify.io, under the same name. One company, one letter."
+  },
+  "or-data-00211": {
+   "name": "CUSTOMER ASSET CONSULTING GROUP INC",
+   "as": "ca-1228",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@datadelivers.com. One company, one letter."
+  },
+  "or-data-00218": {
+   "name": "MOODYS ANALYTICS INC",
+   "as": "ca-1296",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@moodys.com. One company, one letter."
+  },
+  "or-data-00248": {
+   "name": "ALL GOOD MEDIA",
+   "as": "ca-1257",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, compliance@allgoodmediagroup.com. One company, one letter."
+  },
   "or-data-00259": {
    "name": "WEST PUBLISING CORPORATION",
    "as": "ca-1112",
    "checked": "2026-11-29",
    "why": "Oregon spells it \"PUBLISING\", so the names do not match. Oregon's page for it is the Thomson Reuters privacy statement, and California and Texas list West Publishing at thomsonreuters.com. One company, one letter."
+  },
+  "or-data-00301": {
+   "name": "BLIS USA, INC.",
+   "as": "ca-1375",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@blis.com. One company, one letter."
+  },
+  "or-data-00348": {
+   "name": "VISUAL VISITOR LLC",
+   "as": "ca-1406",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@visualvisitor.com. One company, one letter."
+  },
+  "or-data-00350": {
+   "name": "ADEPT ID INC",
+   "as": "ca-1359",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@adept-id.com. One company, one letter."
+  },
+  "or-data-00362": {
+   "name": "LIGHTBOX PARENT LP",
+   "as": "ca-1077",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, lightboxre.com, under the same name. One company, one letter."
+  },
+  "or-data-00371": {
+   "name": "FUSABLE",
+   "as": "ca-1441",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@fusable.com. One company, one letter."
+  },
+  "or-data-00378": {
+   "name": "SHARETHROUGH USA INC",
+   "as": "ca-1438",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, dataprotection@sharethrough.com. One company, one letter."
+  },
+  "or-data-00397": {
+   "name": "INFINITE MEDIA CONCEPTS INCORPORATES",
+   "as": "ca-1218",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, mailinglists.com, under the same name. One company, one letter."
+  },
+  "or-data-00402": {
+   "name": "PLUG INDUSTRIES",
+   "as": "ca-1597",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, blakehogan@plug-industries.com. One company, one letter."
+  },
+  "or-data-00408": {
+   "name": "TRIPLE LIFT INC",
+   "as": "ca-1054",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, triplelift.com, under the same name. One company, one letter."
+  },
+  "or-data-00430": {
+   "name": "RESPONSE AMERICA DATA INC",
+   "as": "ca-1292",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, ncoa@responseamerica.net. One company, one letter."
+  },
+  "or-data-00456": {
+   "name": "INFILLION INC",
+   "as": "ca-1431",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@infillion.com. One company, one letter."
+  },
+  "tx-20240010": {
+   "name": "LexisNexis, a division of RELX Inc.",
+   "as": "ca-1165",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy.inquiries@lexisnexis.com. One company, one letter."
+  },
+  "tx-20240079": {
+   "name": "Address Clearing House, LLC",
+   "as": "ca-1055",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@achcoop.com. One company, one letter."
+  },
+  "tx-20240136": {
+   "name": "ASL Marketing, a Deep Sync Property",
+   "as": "ca-1329",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, deepsync.com, under the same name. One company, one letter."
+  },
+  "tx-20240145": {
+   "name": "The Alesco Group, L.L.C.",
+   "as": "ca-1135",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, alescodata.com, under the same name. One company, one letter."
+  },
+  "tx-20240169": {
+   "name": "Valassis Communications, Inc., an RRD Company",
+   "as": "ca-1031",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, valassisprivacy.request@rrd.com. One company, one letter."
+  },
+  "tx-20240172": {
+   "name": "BeenVerified, LLC",
+   "as": "ca-1322",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, beenverified.com, under the same name. One company, one letter."
+  },
+  "tx-20240179": {
+   "name": "Property Reach LP",
+   "as": "ca-1206",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, compliance@propertyreach.com. One company, one letter."
+  },
+  "tx-20250005": {
+   "name": "Belardi Wong, ALC, LLC",
+   "as": "ca-1348",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy.officer@belardiwong.com. One company, one letter."
+  },
+  "tx-20250051": {
+   "name": "Redmob Limited Liability Company",
+   "as": "ca-1145",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@redmob.io. One company, one letter."
+  },
+  "tx-20250075": {
+   "name": "PrivCo Media, LLC",
+   "as": "ca-1627",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, privco.com, under the same name. One company, one letter."
+  },
+  "tx-20250109": {
+   "name": "Leadpsace Inc",
+   "as": "ca-1229",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, compliance_privacy@leadspace.com. One company, one letter."
+  },
+  "tx-20250129": {
+   "name": "360 Media Direct",
+   "as": "ca-1499",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, privacy@360mediadirect.com. One company, one letter."
+  },
+  "tx-20250160": {
+   "name": "RESONATE NETWORKS, INC.",
+   "as": "ca-1164",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, resonate.com, under the same name. One company, one letter."
+  },
+  "tx-20260046": {
+   "name": "J.D. Power",
+   "as": "ca-1428",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, jdpowerprivacy@jdpa.com. One company, one letter."
+  },
+  "tx-20260119": {
+   "name": "Astoria Company Marketing LLC",
+   "as": "ca-1563",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same privacy address, bizdev@astoriacompany.com. One company, one letter."
+  },
+  "tx-20260170": {
+   "name": "LEMPIRE (TALKUS)",
+   "as": "ca-1869",
+   "checked": "2026-11-29",
+   "why": "Both registries give the same website, lemlist.com, under the same name. One company, one letter."
   }
  }
 }
