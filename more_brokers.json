@@ -84,6 +84,17 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "BigDataCorp",
+   "email": "lgpd@bigdatacorp.com.br",
+   "website": "https://bigdatacorp.com.br",
+   "rights_url": "https://bigdatacorp.com.br/conheca-seus-direitos/",
+   "evidence": "https://bigdatacorp.com.br/etica-e-privacidade/",
+   "only": [
+    "brazil"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
    "name": "Blue Volt Marketing Ltd (UK Best Offers)",
    "website": "https://ukbestoffers.co.uk",
    "rights_url": "https://ukbestoffers.co.uk/unsubscribe.php",
@@ -130,6 +141,16 @@
    "evidence": "https://www.chooseleads.co.uk/img/2025/03/privacy_policy.pdf",
    "only": [
     "uk"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
+   "name": "Contatus",
+   "website": "https://contatus.net.br",
+   "rights_url": "https://contatus.net.br/remover-dados",
+   "evidence": "https://contatus.net.br/comprar-mailing",
+   "only": [
+    "brazil"
    ],
    "checked": "2026-11-28"
   },
@@ -498,6 +519,16 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Serasa",
+   "website": "https://www.serasa.com.br",
+   "rights_url": "https://www.serasa.com.br/protecao-dados-pessoais/conheca-seus-direitos",
+   "evidence": "https://www.serasa.com.br/privacidade",
+   "only": [
+    "brazil"
+   ],
+   "checked": "2026-11-28"
+  },
+  {
    "name": "Simunix Limited (ukphonebook.com)",
    "website": "https://www.ukphonebook.com",
    "rights_url": "https://www.ukphonebook.com/remove-me",
@@ -546,37 +577,6 @@
    "evidence": "https://www.post.at/i/c/datenschutz-marketing",
    "only": [
     "eu"
-   ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "BigDataCorp",
-   "email": "lgpd@bigdatacorp.com.br",
-   "website": "https://bigdatacorp.com.br",
-   "rights_url": "https://bigdatacorp.com.br/conheca-seus-direitos/",
-   "evidence": "https://bigdatacorp.com.br/etica-e-privacidade/",
-   "only": [
-    "brazil"
-   ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "Contatus",
-   "website": "https://contatus.net.br",
-   "rights_url": "https://contatus.net.br/remover-dados",
-   "evidence": "https://contatus.net.br/comprar-mailing",
-   "only": [
-    "brazil"
-   ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "Serasa",
-   "website": "https://www.serasa.com.br",
-   "rights_url": "https://www.serasa.com.br/protecao-dados-pessoais/conheca-seus-direitos",
-   "evidence": "https://www.serasa.com.br/privacidade",
-   "only": [
-    "brazil"
    ],
    "checked": "2026-11-28"
   }
