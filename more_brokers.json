@@ -42,6 +42,16 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Arnold, Demmerer & Partner GmbH",
+   "email": "buchholtz@arnold-demmerer.de",
+   "website": "https://zielgruppenmarketing.de",
+   "evidence": "https://zielgruppenmarketing.de/adressen/privatadressen.html",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Aura Media Group Limited (YourOffers)",
    "email": "compliance@auramediagroup.co.uk",
    "website": "https://www.auramediagroup.co.uk",
@@ -82,6 +92,16 @@
     "eu"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "beDirect GmbH & Co. KG",
+   "email": "datenschutz@bedirect.de",
+   "website": "https://www.bedirect-online.de",
+   "evidence": "https://www.bedirect-online.de/datenschutz/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "BigDataCorp",
@@ -273,6 +293,26 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Deutsche Post Direkt GmbH",
+   "email": "datenschutz@postdirekt.de",
+   "website": "https://www.postdirekt.de",
+   "evidence": "https://www.deutschepost.de/de/d/deutsche-post-direkt/consumer-adressen.html",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "DPIT GmbH",
+   "email": "auskunft@dp-it.at",
+   "website": "https://dp-it.at",
+   "evidence": "https://dp-it.at/datenschutz/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Dun & Bradstreet (Denmark)",
    "website": "https://www.dnb.com/da-dk/",
    "rights_url": "https://www.dnb.com/da-dk/hvorfor-dnb/data-gennemsigtighed/privatpersoner.html",
@@ -382,6 +422,17 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Fabian Wolf – Data Services",
+   "email": "datenschutz@adressbar.de",
+   "website": "https://adressbar.de",
+   "rights_url": "https://adressbar.de/datenschutz-anfrage/",
+   "evidence": "https://adressbar.de",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "First Locate UK Limited (Tracegenie)",
    "website": "https://www.tracegenie.com",
    "rights_url": "https://www.tracegenie.com/privacy.html",
@@ -400,6 +451,16 @@
     "uk"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "Geno Media Circle GmbH",
+   "email": "datenschutz@geno-media-circle.de",
+   "website": "https://www.geno-media-circle.de",
+   "evidence": "https://www.geno-media-circle.de/datenschutz.php",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "Global Group TDA Germany GmbH",
@@ -483,6 +544,26 @@
    "checked": "2026-11-29"
   },
   {
+   "name": "Lloyd James Media Ltd (RESIDENT)",
+   "email": "compliance@lloydjames.com",
+   "website": "https://www.lloydjames.com",
+   "evidence": "https://www.lloydjames.com/Dc/lloyd-james-media-privacy-policy.pdf",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Marketing Lists Limited",
+   "email": "compliance@marketinglists.co.uk",
+   "website": "https://marketinglists.co.uk",
+   "evidence": "https://marketinglists.co.uk/privacy",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "Marketing Punch Ltd (OfferX, Active You)",
    "email": "datacompliance@marketingpunch.co.uk",
    "website": "https://www.activeyou.co.uk",
@@ -513,6 +594,16 @@
    "checked": "2026-11-28"
   },
   {
+   "name": "Media Information Systems Deutschland GmbH",
+   "email": "datenschutz@mismail.de",
+   "website": "https://www.mediainformationsystems.de",
+   "evidence": "https://www.mediainformationsystems.de",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
    "name": "MEDIAPOSTE",
    "email": "exercicedesdroits@mediaposte.fr",
    "website": "https://www.mediaposte.fr",
@@ -521,6 +612,16 @@
     "eu"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "MyOffers 2019 Limited",
+   "email": "compliance@myoffersltd.co.uk",
+   "website": "https://myoffers.co.uk",
+   "evidence": "https://myoffers.co.uk/privacy-statement/",
+   "only": [
+    "uk"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "Omnis Data Limited",
@@ -532,6 +633,16 @@
     "uk"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "panadress marketing intelligence GmbH",
+   "email": "datenschutz@panadress.de",
+   "website": "https://www.panadress.de",
+   "evidence": "https://www.panadress.de/datenschutz/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "People Trace UK Ltd",
@@ -552,6 +663,27 @@
     "uk"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "QUADRESS GmbH",
+   "email": "datenschutz@quadress.de",
+   "website": "https://www.quadress.de",
+   "rights_url": "https://www.quadress.de/daten-sperren.html",
+   "evidence": "https://www.quadress.de/leistungen/daten/zielgruppendaten.html",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "RB Information Services",
+   "email": "ruediger.birkenbach@rbinformationservices.de",
+   "website": "https://rbinformationservices.de",
+   "evidence": "https://rbinformationservices.de/Das-Unternehmen/Datenschutz",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
   },
   {
    "name": "Reverse Australia",
@@ -686,6 +818,27 @@
   "PropTrack (REA Group)": "Read 2026-11-29. Its pages describe property data and valuations; nothing showed named consumer data being sold.",
   "illion": "Read 2026-11-29. Now part of Experian; its privacy pages redirect to Experian Australia, which is listed.",
   "Australia Post data services": "Read 2026-11-29. Its movers data is de-identified and aggregated.",
-  "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)": "Read 2026-11-29. Its pages describe a database of over 19 million consumer records, but the evidence page given returned not found and the privacy address could not be read on its own pages. Add it once both are confirmed."
+  "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)": "Read 2026-11-29. Its pages describe a database of over 19 million consumer records, but the evidence page given returned not found and the privacy address could not be read on its own pages. Add it once both are confirmed.",
+  "ABIS GmbH": "The directory lists no website for it, so there are no pages of its own to read.",
+  "E2Ma GmbH": "The directory lists no website for it, so there are no pages of its own to read.",
+  "Active Leads AB": "Read 2026-11-29. Its site sells consumer leads and telemarketing lists, but shows no privacy policy and no address for privacy requests.",
+  "Add Conti GmbH": "Read 2026-11-29. It passes prize draw entrants to named sponsors, but the company is in Switzerland, outside the European Union.",
+  "B2B Monster UG haftungsbeschränkt": "Read 2026-11-29. adressmonster.de sells company addresses only; its pages did not show named people in them.",
+  "Aspirantic": "Checked 2026-11-29. The website the directory lists did not load.",
+  "B2B Adressenmarketing GmbH": "Checked 2026-11-29. The website the directory lists did not load.",
+  "Deutsche Post Adress GmbH & Co. KG": "Read 2026-11-29. Its pages describe updating addresses in a customer's own list against its relocation database; they do not show lists of people being rented or sold.",
+  "Dun & Bradstreet Deutschland GmbH": "Dun & Bradstreet is already on the registry list.",
+  "EURO-PRO Ges. für Data Processing mbH": "Read 2026-11-29. A credit agency that traces addresses for creditors; credit reporting is not covered by this tool.",
+  "Evocate Inkasso GmbH": "Read 2026-11-29. A debt collection agency; its policy says it does not pass data on for advertising.",
+  "Talenthai e.U.": "Read 2026-11-29. Firmenhai sells Austrian company address records; the fields it lists name no people.",
+  "Italiaonline S.p.A.": "Read 2026-11-29. The pages read describe marketing services for businesses and list only processors as recipients.",
+  "MMF UG": "Read 2026-11-29. A market research firm; its policy says personal data is not passed to third parties.",
+  "Regis24 GmbH": "Read 2026-11-29. A credit agency doing address tracing and credit checks; credit reporting is not covered by this tool.",
+  "SkyHire GmbH": "Read 2026-11-29. A recruiting agency; its pages show no sale or rental of address data.",
+  "Uniserv GmbH": "Read 2026-11-29. Data quality software that cleans and matches a customer's own records.",
+  "WINDATEN": "Read 2026-11-29. Its pages describe company and location data and did not show records about private people.",
+  "yourdata GmbH": "Read 2026-11-29. Works on its customers' own data (migration, data quality, privacy request handling).",
+  "Lead 365 Limited": "Read 2026-11-29. It says it acts as a data processor, moving lead data between advertisers and publishers for them.",
+  "Tamoco Limited": "Read 2026-11-29. It handles device and location identifiers; its request form takes a device advertising ID, not a name."
  }
 }
