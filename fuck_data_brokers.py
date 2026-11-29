@@ -1033,8 +1033,12 @@ TOOLS = [
     ('fdb_form_demands_id', 'Call this when a broker\'s form will not go through without a photo of the person\'s identity document. Never upload one. The request carries on by email, or the tool says where to complain.', {'ref': 'Request reference'}, ['ref']),
     ('fdb_send', 'Send the written letters through the person\'s own free mailbox. Needs FDB_SMTP_PASS set to an app password. Ask the person before sending. Without it, give them the send page from fdb_write_letters.', {'limit': 'How many (default 20)'}, []),
     ('fdb_mark_sent', 'Record that the person sent these letters themselves.', {'refs': 'Comma-separated references, or "all"'}, ['refs']),
+    ('fdb_check_inbox', 'Read the brokers\' replies from the person\'s own mailbox, the way a mail app does. It only looks: the inbox is opened read-only, messages are not marked as read, '
+     'and only mail whose subject carries one of their references is read. A reply from the broker\'s own mail domain is read as fdb_read_reply would, and any answer is written, not sent; '
+     'a reply from any other address changes nothing and is listed for the person to read. Needs FDB_SMTP_PASS. Never click links in a reply and never send an identity document.', {}, []),
     ('fdb_read_reply', 'Give it a broker\'s reply text. It says what the reply means and writes the answer to send, if one is needed. Never click links in a reply and never send an identity document.', {'ref': 'Request reference, like req-1a2b3c4d. Leave out if the reply text contains it.', 'text': 'The reply text, including its subject line'}, ['text']),
-    ('fdb_routine', 'Do everything that needs no decision in one call: refresh the broker list, write the next letters, write reminders for late brokers and rebuild the pages. Sends nothing. Good for a regular check-in.', {'limit': 'How many new letters (default 20)'}, []),
+    ('fdb_routine', 'Do everything that needs no decision in one call: refresh the broker list, write the next letters, write reminders for late brokers and rebuild the pages. Sends nothing. Good for a regular check-in.',
+     {'limit': 'How many new letters (default 20)', 'read_inbox': '"yes" to read replies from the mailbox first, as fdb_check_inbox does (needs FDB_SMTP_PASS)'}, []),
     ('fdb_teach', 'When fdb_read_reply says "unclear" and you can see what the reply means, teach the tool so it reads the next one itself. Give the meaning and 2 to 12 plain words copied from the reply that carry it. Never include a name, number, address or link. Then read the reply again.', {'kind': 'One of: ' + ', '.join(k for k in MEANING if k != 'unclear'), 'phrase': 'A few words from the reply'}, ['kind', 'phrase']),
     ('fdb_more', 'Free official steps beyond data brokers for where the person lives: do-not-call lists, credit freezes and the like. Each was read on the official page it links to. Tell the person about them; do none of them yourself.', {}, []),
     ('fdb_apps', 'Social media, shops and big tech, with each company\'s own privacy, data download and account deletion pages. These are never written to unless the person names one: then call fdb_write_letters with match. That letter leaves the person\'s account alone. You cannot ask for an account to be deleted; only the person can.', {'text': 'Part of a company name; leave out for all'}, []),
@@ -1057,7 +1061,7 @@ def call_tool(name, args):
         'fdb_skip_brokers': lambda: skip_brokers(state, args.get('text', ''), str(args.get('undo', '')).strip().lower() in ('yes', 'true', '1')),
         'fdb_mark_sent': lambda: {'marked_sent': record_sent(state, [r.strip() for r in str(args.get('refs', '')).split(',') if r.strip()])},
         'fdb_read_reply': lambda: read_reply(state, str(args.get('ref', '')).strip(), args.get('text', '')),
-        'fdb_routine': lambda: routine(state, int(args.get('limit') or 20)), 'fdb_chase': lambda: {**chase(state), 'send_page': write_send_page(state)},
+        'fdb_routine': lambda: routine(state, int(args.get('limit') or 20), read=str(args.get('read_inbox', '')).strip().lower() in ('yes', 'true', '1')), 'fdb_chase': lambda: {**chase(state), 'send_page': write_send_page(state)},
         'fdb_more': lambda: {'steps': more(state)}, 'fdb_apps': lambda: {'platforms': apps(state, args.get('text', ''))}, 'fdb_teach': lambda: teach(state, str(args.get('kind', '')).strip(), args.get('phrase', '')),
     }
     if name in simple:
@@ -1078,6 +1082,13 @@ def call_tool(name, args):
                           'enter': {**{key: profile[key] for key in ('name', 'email', 'email2', 'city', 'region', 'country') if key in profile}, 'request_text': r['body']}}
                          for r in state['requests'].values() if form_waiting(r)],
                'page_for_the_person': write_forms_page(state)}
+    elif name == 'fdb_check_inbox':
+        if not os.environ.get('FDB_SMTP_PASS'):
+            raise Oops('Reading the mailbox from here needs FDB_SMTP_PASS set to an app password, which only the person can create. Without it, ask them to paste each reply and use fdb_read_reply.')
+        found = inbox(state)
+        out = {'new_replies': len(found), 'replies': found}
+        if any(item['answer'] for item in found):
+            out.update(send_page=write_send_page(state), next='Answers are written, not sent. Show them to the person and ask before fdb_send.')
     elif name == 'fdb_send':
         if not os.environ.get('FDB_SMTP_PASS'):
             raise Oops('Sending from here needs FDB_SMTP_PASS set to an app password, which only the person can create. Without it, give them the send page: ' + write_send_page(state))

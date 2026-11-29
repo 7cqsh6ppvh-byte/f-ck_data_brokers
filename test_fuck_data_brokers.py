@@ -731,6 +731,43 @@ class Case(unittest.TestCase):
         self.assertEqual(json.loads(call('fdb_status')[1])['requests'], 1)
         self.assertTrue(call('fdb_read_reply', ref='req-nope', text='x')[0])
 
+    def test_an_ai_can_read_the_mailbox_over_mcp_only_with_the_persons_app_password(self):
+        def call(tool, **args):
+            result = fdb.mcp_reply({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': tool, 'arguments': args}})['result']
+            return result['isError'], result['content'][0]['text']
+
+        self.assertIn('fdb_check_inbox', [tool[0] for tool in fdb.TOOLS])
+        request = self.sent_request('california')
+        fdb.save(self.state)
+        looked = []
+
+        def fake_inbox(state, password=None, connect=None):
+            looked.append(password)
+            state['read'] = ['<one@example.com>']
+            return [{'ref': request['ref'], 'broker': 'Example Broker 1', 'kind': 'wants_id', 'meaning': 'They want ID.', 'answer': {'subject': 'Re: x', 'body': 'No.'}},
+                    {'ref': request['ref'], 'broker': 'Example Broker 1', 'kind': 'stranger', 'meaning': 'Someone else wrote.', 'answer': None}]
+
+        with mock.patch.object(fdb, 'inbox', fake_inbox):
+            failed, text = call('fdb_check_inbox')
+            self.assertTrue(failed, 'without the person\'s app password the mailbox is not touched')
+            self.assertIn('FDB_SMTP_PASS', text)
+            self.assertEqual(looked, [])
+            os.environ['FDB_SMTP_PASS'] = 'app-password-for-test'
+            self.addCleanup(os.environ.pop, 'FDB_SMTP_PASS', None)
+            failed, text = call('fdb_check_inbox')
+        self.assertFalse(failed)
+        result = json.loads(text)
+        self.assertEqual(looked, [None], 'the password comes from the environment, never from the AI')
+        self.assertEqual(result['new_replies'], 2)
+        self.assertEqual([item['kind'] for item in result['replies']], ['wants_id', 'stranger'])
+        self.assertTrue(Path(result['send_page']).exists(), 'an answer was written, so the send page is offered')
+        self.assertIn('not sent', result['next'])
+        self.assertEqual(fdb.load()['read'], ['<one@example.com>'], 'what was read is remembered, so nothing is read twice')
+        self.assertNotIn('app-password-for-test', json.dumps(fdb.load()))
+        with mock.patch.object(fdb, 'routine', lambda state, limit=20, send=False, read=False: {'read': read, 'send': send}):
+            self.assertEqual(json.loads(call('fdb_routine', read_inbox='yes')[1]), {'read': True, 'send': False}, 'the routine reads when asked and still never sends')
+            self.assertEqual(json.loads(call('fdb_routine')[1]), {'read': False, 'send': False})
+
     def test_the_bundled_list_if_present_is_real_and_credited(self):
         if not fdb.BUNDLED_LIST.exists():
             self.skipTest('no bundled list yet')
