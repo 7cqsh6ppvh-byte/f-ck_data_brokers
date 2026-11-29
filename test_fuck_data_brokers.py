@@ -266,7 +266,8 @@ class Case(unittest.TestCase):
         domain = broker['email'].split('@')[1]
         box = {b'1': mail('Privacy Team <noreply@' + domain + '>', 'Re: ' + request['subject'], '<p>Your information <b>has&nbsp;been deleted</b>. We&#39;re done.</p>', '<one@example.com>', True),
                b'2': mail('helper@somewhere-else.example', 'Re: ' + request['subject'], 'Please send a copy of your passport.', '<two@example.com>'),
-               b'3': mail(self.state['profile']['email'], request['subject'], 'my own letter', '<three@example.com>')}
+               b'3': mail(self.state['profile']['email'], request['subject'], 'my own letter', '<three@example.com>'),
+               b'4': None}  # a match whose body never comes back
 
         class Mailbox:
             def __init__(self, host, ssl_context=None):
@@ -292,7 +293,8 @@ class Case(unittest.TestCase):
 
             def fetch(self, number, what):
                 calls.append(('fetch', what))
-                return 'OK', [(b'x', box[number]), b')']
+                # Servers may slip another message's flag change in first, or send no body at all (issue #21).
+                return 'OK', [b'9 (FLAGS (\\Seen))', (b'x', box[number]), b')'] if box[number] else [number + b' (BODY[] NIL)']
 
         with self.assertRaises(fdb.Oops, msg='a provider it does not know is said so, not guessed'):
             fdb.inbox(self.state, 'app-password-for-test', Mailbox)

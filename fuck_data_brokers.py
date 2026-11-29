@@ -899,7 +899,10 @@ def inbox(state, password=None, connect=imaplib.IMAP4_SSL):
             box.select('INBOX', readonly=True)
             for ref, request in list(state['requests'].items()):
                 for number in (box.search(None, 'SUBJECT', '"' + ref + '"')[1][0] or b'').split() if request['sent_at'] and request['state'] != 'draft' else []:
-                    message = email.message_from_bytes(box.fetch(number, '(BODY.PEEK[])')[1][0][1], policy=email.policy.default)
+                    raw = next((item[1] for item in box.fetch(number, '(BODY.PEEK[])')[1] if isinstance(item, tuple)), None)
+                    if raw is None:  # a server may slip another message's flag change in first, or send no body: try again next time
+                        continue
+                    message = email.message_from_bytes(raw, policy=email.policy.default)
                     sender, ident, part, broker = clean_email(message['From']), str(message['Message-ID']), message.get_body(('plain', 'html')), state['brokers'][request['broker']]
                     if ident in seen or sender in {address.lower() for address in own_emails(profile)}:
                         continue
