@@ -840,5 +840,8 @@
   "yourdata GmbH": "Read 2026-11-29. Works on its customers' own data (migration, data quality, privacy request handling).",
   "Lead 365 Limited": "Read 2026-11-29. It says it acts as a data processor, moving lead data between advertisers and publishers for them.",
   "Tamoco Limited": "Read 2026-11-29. It handles device and location identifiers; its request form takes a device advertising ID, not a name."
+ },
+ "dead": {
+  "contact@join5x5.com": "Checked 2026-11-29. join5x5.com has no mail records, so nothing sent there can arrive. Reported with the bounce in issue 23."
  }
 }

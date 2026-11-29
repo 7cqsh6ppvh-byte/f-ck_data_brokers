@@ -345,7 +345,11 @@ def gather(old=None, fetcher=None, conditional=True, files=None):
 
 
 def usable(brokers):
-    return {key: {k: v for k, v in broker.items() if k != 'same_as'} for key, broker in brokers.items() if not broker.get('same_as')}
+    """One entry per company. An address in "dead" (more_brokers.json) cannot receive mail: the company keeps the address
+    another registry lists for it, or none, and then its form is the way in."""
+    dead = {a.lower() for a in (json.loads(MORE_LIST.read_text(encoding='utf-8')).get('dead', {}) if MORE_LIST.exists() else {})}
+    alive = lambda key: next((b['email'] for b in brokers.values() if b.get('same_as') == key and b.get('email', '').lower() not in dead), '')
+    return {key: {k: alive(key) if k == 'email' and str(v).lower() in dead else v for k, v in broker.items() if k != 'same_as'} for key, broker in brokers.items() if not broker.get('same_as')}
 
 
 def write_list(file, files=None):

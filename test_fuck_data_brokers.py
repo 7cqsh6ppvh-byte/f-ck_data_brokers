@@ -845,6 +845,14 @@ class Case(unittest.TestCase):
         self.assertEqual(data['brokers']['tx-20240001']['same_as'], 'or-data-00010', 'Oregon listed it before Texas')
         self.assertNotIn('same_as', data['brokers']['ca-7'])
         self.assertEqual(len(fdb.usable(data['brokers'])), 33, '30 from California, 2 only Oregon has, 1 only Texas has')
+        # An address known to be dead gives way to the one another registry lists for the same company, or to none.
+        twice = {'ca-1': {'name': 'Twice Listed LLC', 'email': 'gone@dead.example.com', 'website': 'https://twice.example.com'},
+                 'or-1': {'name': 'Twice Listed', 'email': 'privacy@twice.example.com', 'website': 'https://twice.example.com', 'same_as': 'ca-1'},
+                 'ca-2': {'name': 'Once Listed LLC', 'email': 'Gone@Other.example.com', 'website': 'https://once.example.com'}}
+        self.assertEqual([b['email'] for b in fdb.usable(twice).values()], ['gone@dead.example.com', 'Gone@Other.example.com'], 'nothing changes while no address is marked dead')
+        fdb.MORE_LIST = Path(self.folder.name, 'dead.json')
+        fdb.MORE_LIST.write_text(json.dumps({'dead': {'gone@dead.example.com': 'no mail records', 'gone@other.example.com': 'no mail records'}}), encoding='utf-8')
+        self.assertEqual({k: b['email'] for k, b in fdb.usable(twice).items()}, {'ca-1': 'privacy@twice.example.com', 'ca-2': ''})
         self.assertRegex(data['sources']['or']['captured'], r'^\d{4}-\d\d-\d\d$')
 
     def test_a_registry_that_is_down_or_nearly_empty_keeps_the_brokers_it_had(self):
