@@ -131,6 +131,16 @@ def save(state):
         os.chmod(file, 0o600)
     except OSError:
         pass
+    refresh_pages(state)
+
+
+def refresh_pages(state):
+    """A page that was written once is written again whenever what it shows changes, so it never offers a letter
+    that already went out, or one with details you have since changed."""
+    if state.get('profile'):
+        for name, write in (('send.html', write_send_page), ('forms.html', write_forms_page)):
+            if (home() / 'outbox' / name).exists():
+                write(state)
 
 
 def now():

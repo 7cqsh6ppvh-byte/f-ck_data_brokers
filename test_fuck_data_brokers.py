@@ -85,6 +85,24 @@ class Case(unittest.TestCase):
         cleared = fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', 'california', '')
         self.assertNotIn('email2', cleared)
 
+    def test_the_pages_never_offer_a_letter_that_went_out(self):
+        self.person('california')
+        letters = fdb.prepare(self.state, 3)
+        self.state['brokers']['form-a'] = {'name': 'Alpha Forms Inc', 'email': '', 'website': 'https://form-a.example.com'}
+        sheet = fdb.prepare_forms(self.state, 1)[0]
+        send_page, forms_page = Path(fdb.write_send_page(self.state)), Path(fdb.write_forms_page(self.state))
+        self.assertIn(letters[0]['ref'], send_page.read_text(encoding='utf-8'))
+        # Sent by the tool, or by hand and marked: the pages already written follow without being asked.
+        fdb.mark_sent(self.state, [letters[0]['ref'], sheet['ref']])
+        fdb.save(self.state)
+        self.assertNotIn(letters[0]['ref'], send_page.read_text(encoding='utf-8'), 'a letter that went out is not offered again')
+        self.assertIn(letters[1]['ref'], send_page.read_text(encoding='utf-8'))
+        self.assertNotIn(sheet['ref'], forms_page.read_text(encoding='utf-8'))
+        # A person who never opened a page does not get one.
+        send_page.unlink()
+        fdb.save(self.state)
+        self.assertFalse(send_page.exists())
+
     def test_registry_import_reads_real_columns_and_invents_nothing(self):
         counts = fdb.import_registry(self.state, REGISTRY)
         self.assertEqual(counts, {'in_registry': 30, 'new': 30, 'with_email': 30})
