@@ -5885,6 +5885,7 @@
    "email": "",
    "name": "NEUSTAR INC",
    "rights_url": "https://www.transunion.com/privacy/neustar",
+   "same_as": "ca-1494",
    "source": "oregon registry",
    "website": "https://www.transunion.com/privacy/neustar"
   },
@@ -5947,6 +5948,7 @@
    "email": "privacyofficer@dnb.com",
    "name": "DUN & BRADSTREET INC",
    "rights_url": "www.dnb.com",
+   "same_as": "ca-1507",
    "source": "oregon registry",
    "website": "www.dnb.com"
   },
@@ -6002,6 +6004,7 @@
    "email": "jdpowerprivacy@jdpa.com",
    "name": "JD POWER A CORPORATION OF DELAWARE",
    "rights_url": "www.jdpower.com",
+   "same_as": "ca-1428",
    "source": "oregon registry",
    "website": "www.jdpower.com"
   },
@@ -6081,6 +6084,7 @@
    "email": "privacy@beenverified.com",
    "name": "BEEN VERIFIED LLC",
    "rights_url": "https://www.beenverified.com/svc/optout/search/comprehensive_optouts",
+   "same_as": "ca-1322",
    "source": "oregon registry",
    "website": "https://www.beenverified.com/svc/optout/search/comprehensive_optouts"
   },
@@ -6351,6 +6355,7 @@
    "email": "consumerrequest@melissa.ccm",
    "name": "MELISSA DATA CORPORATOIN",
    "rights_url": "https://apps.melissa.com/user/consumerprivacy.aspx",
+   "same_as": "ca-1035",
    "source": "oregon registry",
    "website": "https://www.melissa.com/state-law-privacy-notice"
   },
@@ -6549,6 +6554,7 @@
    "email": "privacy@bigdbm.com",
    "name": "PUBLICNSA LLC",
    "rights_url": "https://bigdbm.com/privacy-policy/",
+   "same_as": "ca-1405",
    "source": "oregon registry",
    "website": "https://bigdbm.com/privacy-policy/"
   },
@@ -6572,6 +6578,7 @@
    "email": "privacy@erepublic.com",
    "name": "EREPUBLIC LLC",
    "rights_url": "https://www.erepublic.com/",
+   "same_as": "ca-1377",
    "source": "oregon registry",
    "website": "https://www.erepublic.com/"
   },
@@ -6826,6 +6833,7 @@
    "email": "",
    "name": "LOOKIFY LLC",
    "rights_url": "https://lookify.io/opt-out",
+   "same_as": "ca-1018",
    "source": "oregon registry",
    "website": "https://lookify.io/opt-out"
   },
@@ -6880,6 +6888,7 @@
    "email": "privacy@datadelivers.com",
    "name": "CUSTOMER ASSET CONSULTING GROUP INC",
    "rights_url": "https://trustsuperset.com/dsrs?orgId=275d6c62-eb0f-4f8a-80c2-b72573902714",
+   "same_as": "ca-1228",
    "source": "oregon registry",
    "website": "https://trustsuperset.com/dsrs?orgId=275d6c62-eb0f-4f8a-80c2-b72573902714"
   },
@@ -6935,6 +6944,7 @@
    "email": "privacy@moodys.com",
    "name": "MOODYS ANALYTICS INC",
    "rights_url": "https://www.moodys.com/web/en/us/legal/privacy-policy.html",
+   "same_as": "ca-1296",
    "source": "oregon registry",
    "website": "https://www.moodys.com/web/en/us/legal/privacy-policy.html"
   },
@@ -7124,6 +7134,7 @@
    "email": "compliance@allgoodmediagroup.com",
    "name": "ALL GOOD MEDIA",
    "rights_url": "attribits.com",
+   "same_as": "ca-1257",
    "source": "oregon registry",
    "website": "attribits.com"
   },
@@ -7446,6 +7457,7 @@
    "email": "privacy@blis.com",
    "name": "BLIS USA, INC.",
    "rights_url": "https://blis.com/privacy-centre/",
+   "same_as": "ca-1375",
    "source": "oregon registry",
    "website": "https://blis.com/privacy-centre/"
   },
@@ -7779,6 +7791,7 @@
    "email": "privacy@visualvisitor.com",
    "name": "VISUAL VISITOR LLC",
    "rights_url": "https://www.visualvisitor.com/opt-out/",
+   "same_as": "ca-1406",
    "source": "oregon registry",
    "website": "https://www.visualvisitor.com/opt-out/"
   },
@@ -7794,6 +7807,7 @@
    "email": "privacy@adept-id.com",
    "name": "ADEPT ID INC",
    "rights_url": "https://www.adept-id.com/opt-out-preferences/",
+   "same_as": "ca-1359",
    "source": "oregon registry",
    "website": "https://www.adept-id.com/opt-out-preferences/"
   },
@@ -7864,6 +7878,7 @@
    "email": "",
    "name": "LIGHTBOX PARENT LP",
    "rights_url": "https://www.lightboxre.com/lightbox-individual-data-rights-request/",
+   "same_as": "ca-1077",
    "source": "oregon registry",
    "website": "https://www.lightboxre.com/lightbox-individual-data-rights-request/"
   },
@@ -7919,6 +7934,7 @@
    "email": "privacy@fusable.com",
    "name": "FUSABLE",
    "rights_url": "www.fusable.com",
+   "same_as": "ca-1441",
    "source": "oregon registry",
    "website": "www.fusable.com"
   },
@@ -7966,6 +7982,7 @@
    "email": "dataprotection@sharethrough.com",
    "name": "SHARETHROUGH USA INC",
    "rights_url": "www.sharethrough.com",
+   "same_as": "ca-1438",
    "source": "oregon registry",
    "website": "www.sharethrough.com"
   },
@@ -8093,6 +8110,7 @@
    "email": "mail@mailinglists.com",
    "name": "INFINITE MEDIA CONCEPTS INCORPORATES",
    "rights_url": "www.mailinglists.com",
+   "same_as": "ca-1218",
    "source": "oregon registry",
    "website": "www.mailinglists.com"
   },
@@ -8131,6 +8149,7 @@
    "email": "blakehogan@plug-industries.com",
    "name": "PLUG INDUSTRIES",
    "rights_url": "www.plug-industries.com",
+   "same_as": "ca-1597",
    "source": "oregon registry",
    "website": "www.plug-industries.com"
   },
@@ -8169,6 +8188,7 @@
    "email": "platformprivacy@triplelift.com",
    "name": "TRIPLE LIFT INC",
    "rights_url": "https://triplelift.com/user-rights-policy-and-opt-out/",
+   "same_as": "ca-1054",
    "source": "oregon registry",
    "website": "https://triplelift.com/user-rights-policy-and-opt-out/"
   },
@@ -8310,6 +8330,7 @@
    "email": "ncoa@responseamerica.net",
    "name": "RESPONSE AMERICA DATA INC",
    "rights_url": "https://responseamerica.net/optout.html",
+   "same_as": "ca-1292",
    "source": "oregon registry",
    "website": "https://responseamerica.net/optout.html"
   },
@@ -8513,6 +8534,7 @@
    "email": "privacy@infillion.com",
    "name": "INFILLION INC",
    "rights_url": "www.infillion.com",
+   "same_as": "ca-1431",
    "source": "oregon registry",
    "website": "www.infillion.com"
   },
@@ -8873,6 +8895,7 @@
    "email": "privacy.inquiries@lexisnexis.com",
    "name": "LexisNexis, a division of RELX Inc.",
    "rights_url": "https://www.lexisnexis.com/en-us/terms/us-privacy-notice.page",
+   "same_as": "ca-1165",
    "source": "texas registry",
    "website": "https://www.lexisnexis.com/global/privacy/en/privacy-center-us.page"
   },
@@ -9163,6 +9186,7 @@
    "email": "privacy@achcoop.com",
    "name": "Address Clearing House, LLC",
    "rights_url": "https://www.achcoop.com/privacy-policy",
+   "same_as": "ca-1055",
    "source": "texas registry",
    "website": "https://www.achcoop.com/"
   },
@@ -9336,6 +9360,7 @@
    "email": "privacy.compliance@deepsync.com",
    "name": "ASL Marketing, a Deep Sync Property",
    "rights_url": "https://deepsync.com/privacy-policy/",
+   "same_as": "ca-1329",
    "source": "texas registry",
    "website": "https://deepsync.com/student-marketing-data/"
   },
@@ -9367,6 +9392,7 @@
    "email": "steve@alescodata.com",
    "name": "The Alesco Group, L.L.C.",
    "rights_url": "https://mydataprivacy.com/upload-csv",
+   "same_as": "ca-1135",
    "source": "texas registry",
    "website": "https://alescodata.com"
   },
@@ -9485,6 +9511,7 @@
    "email": "valassisprivacy.request@rrd.com",
    "name": "Valassis Communications, Inc., an RRD Company",
    "rights_url": "https://www.rrd.com/privacy-policy/valassis",
+   "same_as": "ca-1031",
    "source": "texas registry",
    "website": "rrd.com"
   },
@@ -9492,6 +9519,7 @@
    "email": "legal@ltvco.com",
    "name": "BeenVerified, LLC",
    "rights_url": "https://www.beenverified.com/svc/optout/search/comprehensive_optouts",
+   "same_as": "ca-1322",
    "source": "texas registry",
    "website": "beenverified.com, peoplesmart.com, peoplelooker.com, numberguru.com, reversephone.com, neighborwho.com, ownerly.com, bumper.com, moneybot5000.com, famfinder.com"
   },
@@ -9515,6 +9543,7 @@
    "email": "compliance@propertyreach.com",
    "name": "Property Reach LP",
    "rights_url": "https://www.propertyreach.com/privacy",
+   "same_as": "ca-1206",
    "source": "texas registry",
    "website": "propertyreach.com"
   },
@@ -9745,7 +9774,7 @@
    "email": "privacyofficer@dnb.com",
    "name": "Dun & Bradstreet, Inc.",
    "rights_url": "https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082",
-   "same_as": "or-data-00042",
+   "same_as": "ca-1507",
    "source": "texas registry",
    "website": "www.dnb.com"
   },
@@ -9753,6 +9782,7 @@
    "email": "privacy.officer@belardiwong.com",
    "name": "Belardi Wong, ALC, LLC",
    "rights_url": "https://belardiwong.com/privacy-policy/",
+   "same_as": "ca-1348",
    "source": "texas registry",
    "website": "https://belardiwong.com/"
   },
@@ -9952,6 +9982,7 @@
    "email": "privacy@redmob.io",
    "name": "Redmob Limited Liability Company",
    "rights_url": "www.redmob.io/privacy-policy",
+   "same_as": "ca-1145",
    "source": "texas registry",
    "website": "www.redmob.io"
   },
@@ -10047,6 +10078,7 @@
    "email": "basil@privco.com",
    "name": "PrivCo Media, LLC",
    "rights_url": "https://www.privco.com/",
+   "same_as": "ca-1627",
    "source": "texas registry",
    "website": "https://www.privco.com/"
   },
@@ -10205,6 +10237,7 @@
    "email": "compliance_privacy@leadspace.com",
    "name": "Leadpsace Inc",
    "rights_url": "https://www.leadspace.com/do-not-sell-form",
+   "same_as": "ca-1229",
    "source": "texas registry",
    "website": "www.leadspace.com"
   },
@@ -10212,7 +10245,7 @@
    "email": "privacy@adept-id.com",
    "name": "Adept ID, Inc.",
    "rights_url": "https://www.adept-id.com/opt-out-preferences/",
-   "same_as": "or-data-00350",
+   "same_as": "ca-1359",
    "source": "texas registry",
    "website": "www.adept-id.com"
   },
@@ -10283,6 +10316,7 @@
    "email": "privacy@360mediadirect.com",
    "name": "360 Media Direct",
    "rights_url": "https://360mediadirect.com/privacy-policy/",
+   "same_as": "ca-1499",
    "source": "texas registry",
    "website": "360mediadirect.com"
   },
@@ -10482,6 +10516,7 @@
    "email": "privacy@resonate.com",
    "name": "RESONATE NETWORKS, INC.",
    "rights_url": "https://www.resonate.com/privacy-policy/",
+   "same_as": "ca-1164",
    "source": "texas registry",
    "website": "www.resonate.com"
   },
@@ -10497,7 +10532,7 @@
    "email": "privacy@infillion.com",
    "name": "Infillion Inc.",
    "rights_url": "https://privacyportal.onetrust.com/webform/7665c53e-aae8-4a03-9dd3-66fb6bce8f55/22033015-0970-44c0-b5a5-8b180f7e4ef1",
-   "same_as": "or-data-00456",
+   "same_as": "ca-1431",
    "source": "texas registry",
    "website": "www.infillion.com"
   },
@@ -10647,7 +10682,7 @@
    "email": "support@lookify.io",
    "name": "Lookify, LLC",
    "rights_url": "https://lookify.io/privacy-policy",
-   "same_as": "or-data-00193",
+   "same_as": "ca-1018",
    "source": "texas registry",
    "website": "lookify.io"
   },
@@ -10742,7 +10777,7 @@
    "email": "brad@bigdbm.com",
    "name": "PublicNSA LLC",
    "rights_url": "https://bigdbm.com/privacy-policy/",
-   "same_as": "or-data-00148",
+   "same_as": "ca-1405",
    "source": "texas registry",
    "website": "WWW.BIGDBM.COM"
   },
@@ -10978,7 +11013,7 @@
    "email": "ncoa@responseamerica.net",
    "name": "Response America Data, Inc.",
    "rights_url": "https://responseamerica.net/privacy_dec.html",
-   "same_as": "or-data-00430",
+   "same_as": "ca-1292",
    "source": "texas registry",
    "website": "responseamerica.net"
   },
@@ -11033,7 +11068,7 @@
    "email": "privacy@visualvisitor.com",
    "name": "Visual Visitor LLC",
    "rights_url": "https://www.visualvisitor.com/legal-agreements/",
-   "same_as": "or-data-00348",
+   "same_as": "ca-1406",
    "source": "texas registry",
    "website": "visualvisitor.com"
   },
@@ -11247,6 +11282,7 @@
    "email": "jdpowerprivacy@jdpa.com",
    "name": "J.D. Power",
    "rights_url": "https://www.jdpower.com/privacy/dsar",
+   "same_as": "ca-1428",
    "source": "texas registry",
    "website": "https://www.jdpower.com/"
   },
@@ -11813,6 +11849,7 @@
    "email": "bizdev@astoriacompany.com",
    "name": "Astoria Company Marketing LLC",
    "rights_url": "https://astoriacompany.com/privacy-policy/",
+   "same_as": "ca-1563",
    "source": "texas registry",
    "website": "https://AstoriaCompany.com"
   },
@@ -12213,6 +12250,7 @@
    "email": "privacy@lemlist.com",
    "name": "LEMPIRE (TALKUS)",
    "rights_url": "lemlist.com",
+   "same_as": "ca-1869",
    "source": "texas registry",
    "website": "lemlist.com"
   },
