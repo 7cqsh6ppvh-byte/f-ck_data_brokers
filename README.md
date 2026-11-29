@@ -178,10 +178,14 @@ The letter quotes the law of the place you live. You pick it once, in setup.
 | Another US state | Your state's privacy law | Your state attorney general |
 | Canada, outside Quebec | PIPEDA | Office of the Privacy Commissioner of Canada |
 | Quebec | Law 25 | Commission d'accès à l'information |
-| European Union | GDPR, Articles 17 and 21 | Your national data protection authority |
+| European Union, Norway, Iceland or Liechtenstein | GDPR, Articles 17 and 21 | Your national data protection authority |
 | United Kingdom | UK GDPR | Information Commissioner's Office |
 | Brazil | LGPD, Article 18 | ANPD |
 | Australia | Privacy Act 1988, Australian Privacy Principles 7 and 11 | Office of the Australian Information Commissioner |
+| Switzerland | Federal Act on Data Protection, Articles 25, 30 and 32 | Federal Data Protection and Information Commissioner |
+| Mexico | LFPDPPP, Articles 7 and 24 | Secretaría Anticorrupción y Buen Gobierno |
+| South Africa | POPIA, sections 11 and 24 | Information Regulator |
+| Japan | Act on the Protection of Personal Information, Articles 27 and 35 | Personal Information Protection Commission |
 | Anywhere else | The broker's own privacy policy | Nobody, sadly |
 
 **In the EU, UK or Brazil?** The broker list comes from US registries, because the US is where brokers are made to register. Your law still reaches them: the GDPR covers a company outside the EU that offers services to people in the EU or tracks what they do there (Article 3(2)), and Brazil's law covers a company that processes the data of people in Brazil (Article 3). Add any broker from your own country with the `add` command.

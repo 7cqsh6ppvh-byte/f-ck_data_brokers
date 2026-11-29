@@ -118,7 +118,9 @@ class Case(unittest.TestCase):
 
     def test_each_place_gets_its_own_law_and_the_letter_carries_no_street_address(self):
         cites = {'california': '1798.105', 'us_other': 'my state of residence', 'quebec': 'section 28.1', 'canada_other': 'Principle 4.3.8', 'eu': 'Article 17(1) of the General Data Protection Regulation',
-                 'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6', 'other': 'your privacy policy'}
+                 'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6',
+                 'switzerland': 'Article 30 paragraph 2 letter b', 'mexico': 'Article 24 of Mexico', 'south_africa': 'section 11(3)(b)', 'japan': 'Article 27, paragraph (2)',
+                 'other': 'your privacy policy'}
         for place, cite in cites.items():
             state = {'profile': None, 'brokers': {}, 'requests': {}}
             fdb.set_profile(state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', place)
@@ -231,7 +233,7 @@ class Case(unittest.TestCase):
             steps = fdb.more(self.state)
             seen.update(steps)
             self.assertTrue(all('https://' in step for step in steps), place)
-            self.assertEqual(bool(steps), place not in ('brazil', 'other'), place)
+            self.assertEqual(bool(steps), place not in ('brazil', 'switzerland', 'mexico', 'south_africa', 'japan', 'other'), place)
         self.assertEqual(len(seen), len(fdb.MORE))
         self.assertTrue(all(place in fdb.PLACES for places, _ in fdb.MORE for place in places))
         fdb.set_profile(self.state, 'Sample Person', 'sample@example.com', 'Town', '', '', 'uk')
@@ -674,7 +676,7 @@ class Case(unittest.TestCase):
         self.assertEqual(self.state['profile']['name'], 'Avery Exampleton', 'nothing they typed was thrown away')
         self.assertIn('Pick one number from the list', shown.getvalue())
         # A bad name keeps the other answers and asks again.
-        answers = iter(['Avery', 'avery@example.com', '', '', '', '', '9', 'Avery Exampleton', '', '', '', '', '', ''])
+        answers = iter(['Avery', 'avery@example.com', '', '', '', '', str(list(fdb.PLACES).index('other') + 1), 'Avery Exampleton', '', '', '', '', '', ''])
         with mock.patch('builtins.input', lambda prompt='': next(answers)), contextlib.redirect_stdout(io.StringIO()):
             fdb.do_setup(self.state)
         self.assertEqual((self.state['profile']['name'], self.state['profile']['place']), ('Avery Exampleton', 'other'))
@@ -1076,6 +1078,42 @@ class Case(unittest.TestCase):
         steps = fdb.more(self.state)
         self.assertTrue(any('donotcall.gov.au' in step for step in steps) and any('idcare.org' in step for step in steps))
         self.assertTrue(all('National Do Not Call Registry' not in step and 'FTC' not in step for step in steps), 'no US advice for Australians')
+
+    def test_switzerland_and_mexico_quote_their_own_law_and_the_eea_shares_the_gdpr(self):
+        self.assertEqual((fdb.PLACES['switzerland'], fdb.PLACES['mexico']), (('Switzerland', 'fadp'), ('Mexico', 'lfpdppp')))
+        self.assertEqual(list(fdb.PLACES)[-1], 'other', 'the catch-all stays last')
+        self.assertTrue(all(country in fdb.PLACES['eu'][0] for country in ('Norway', 'Iceland', 'Liechtenstein')), 'the GDPR applies in the whole EEA')
+        swiss = self.sent_request('switzerland')
+        for words in ('Federal Act on Data Protection', 'Article 30 paragraph 2 letter b', 'Article 32 paragraph 2', 'Article 25 paragraph 6', 'within 30 days', 'Article 3'):
+            self.assertIn(words, swiss['body'])
+        self.assertNotIn('General Data Protection Regulation', swiss['body'], 'Swiss law is the FADP, not the GDPR')
+        self.assertIn('edoeb.admin.ch/en/report-form-data-subjects', fdb.REGULATOR['fadp'][1])
+        mexico = self.sent_request('mexico')
+        for words in ('Article 24', 'Article 7', 'twenty business days', 'fifteen business days', 'Article 34', 'Article 28'):
+            self.assertIn(words, mexico['body'])
+        self.assertNotRegex(mexico['body'], r'\b(20|twenty|15|fifteen) days', 'the law counts business days (Article 2), so the letter never says plain days')
+        self.assertNotRegex(mexico['body'].lower(), r'attach|enclos|copy of my (id|passport)', 'the letter offers no identity document; the company has to ask')
+        self.assertNotIn('INAI', mexico['body'], 'the 2025 law gave the INAI\'s role to the Secretaría')
+        self.assertNotIn('General Data Protection Regulation', mexico['body'])
+        fdb.read_reply(self.state, mexico['ref'], 'Your request has been denied.')
+        notice = fdb.read_reply(self.state, mexico['ref'], 'Your request has been denied.')['answer']
+        self.assertIn('Secretaría Anticorrupción y Buen Gobierno', notice['body'])
+        self.assertEqual((fdb.DEADLINE_DAYS['fadp'], fdb.DEADLINE_DAYS['lfpdppp']), (30, 30))
+
+    def test_south_africa_and_japan_quote_the_rights_they_have_and_no_deadline_their_law_does_not_set(self):
+        self.assertEqual((fdb.PLACES['south_africa'], fdb.PLACES['japan']), (('South Africa', 'popia'), ('Japan', 'appi')))
+        self.assertEqual(list(fdb.PLACES)[-1], 'other', 'the catch-all stays last')
+        south_africa = self.sent_request('south_africa')
+        for words in ('Protection of Personal Information Act, 2013', 'section 11(3)(b)', 'section 11(4)', 'section 11(2)(b)', 'section 24(1)', 'as soon as reasonably practicable'):
+            self.assertIn(words, south_africa['body'])
+        japan = self.sent_request('japan')
+        for words in ('Act No. 57 of 2003', 'Article 27, paragraph (2)', 'Article 35, paragraph (5)', 'without delay', 'Article 37'):
+            self.assertIn(words, japan['body'])
+        for body in (south_africa['body'], japan['body']):
+            self.assertNotRegex(body, r'within (one month|\d+ days)', 'neither law fixes a number of days, so neither letter claims one')
+            self.assertNotIn('General Data Protection Regulation', body)
+        self.assertIn('eservices.inforegulator.org.za', fdb.REGULATOR['popia'][1])
+        self.assertIn('two weeks', fdb.REGULATOR['appi'][1], 'Article 39: a court case can start two weeks after the request arrives')
 
     def test_a_californian_is_told_about_the_states_own_service(self):
         answers = iter(['Avery Exampleton', 'avery@example.com', '', '', '', '', '1'])

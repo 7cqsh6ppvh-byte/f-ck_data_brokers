@@ -55,17 +55,23 @@ PLACES = {
     'us_other': ('Another US state', 'us_other'),
     'quebec': ('Quebec', 'quebec'),
     'canada_other': ('Canada, outside Quebec', 'pipeda'),
-    'eu': ('European Union', 'gdpr'),
+    'eu': ('European Union, Norway, Iceland or Liechtenstein', 'gdpr'),  # the GDPR applies in all of the EEA
     'uk': ('United Kingdom', 'uk_gdpr'),
     'brazil': ('Brazil', 'lgpd'),
     'australia': ('Australia', 'au_privacy'),
+    'switzerland': ('Switzerland', 'fadp'),
+    'mexico': ('Mexico', 'lfpdppp'),
+    'south_africa': ('South Africa', 'popia'),
+    'japan': ('Japan', 'appi'),
     'other': ('Anywhere else', 'policy'),
 }
 
 # Days a broker gets before you chase it.
 # For Brazil and for requests under a broker's own policy no law fixes the time; 30 days is how long this tool waits.
 # Australia's APP 7.7 says "a reasonable period"; the OAIC's guidance says generally 30 days.
-DEADLINE_DAYS = {'ccpa': 45, 'us_other': 45, 'pipeda': 30, 'quebec': 30, 'gdpr': 30, 'uk_gdpr': 30, 'lgpd': 30, 'au_privacy': 30, 'policy': 30}
+# Switzerland: FADP Article 25(7), in general 30 days. Mexico: twenty business days (LFPDPPP Articles 2 and 31); the tool waits 30.
+# South Africa: "as soon as reasonably practicable" (POPIA section 24(2)). Japan: "without delay" (APPI Article 35(7)); the tool waits 30 for both.
+DEADLINE_DAYS = {'ccpa': 45, 'us_other': 45, 'pipeda': 30, 'quebec': 30, 'gdpr': 30, 'uk_gdpr': 30, 'lgpd': 30, 'au_privacy': 30, 'fadp': 30, 'lfpdppp': 30, 'popia': 30, 'appi': 30, 'policy': 30}
 
 LAW_NAME = {
     'ccpa': 'California Consumer Privacy Act deletion and opt-out request',
@@ -76,6 +82,10 @@ LAW_NAME = {
     'uk_gdpr': 'UK GDPR Article 17 erasure and Article 21 objection',
     'lgpd': 'LGPD Article 18 elimination and objection request',
     'au_privacy': 'Privacy Act 1988 direct marketing opt-out and destruction request',
+    'fadp': 'Swiss FADP objection, deletion and access request',
+    'lfpdppp': 'LFPDPPP Article 24 cancellation request and withdrawal of consent',
+    'popia': 'POPIA section 11 objection and section 24 deletion request',
+    'appi': 'APPI request to stop third-party provision and delete (Articles 27 and 35)',
     'policy': 'Deletion request under your privacy policy',
 }
 
@@ -88,6 +98,10 @@ LAW_TEXT = {
     'uk_gdpr': 'Under Article 17(1) of the UK General Data Protection Regulation and the Data Protection Act 2018, I request erasure of the personal data you hold about me, and under Article 21 I object to further processing, including for direct marketing. A response is required within one month of receipt.',
     'lgpd': 'Under Article 18 of Brazil\'s General Data Protection Law (LGPD, Law No. 13,709/2018), I request the anonymization, blocking or elimination of my personal data that is unnecessary, excessive or processed in non-compliance with the Law (item IV), and the elimination of any personal data processed with my consent (item VI). I revoke any such consent (item IX). I also request information on the public and private entities with which you have shared my data (item VII). Under paragraph 2 of Article 18, I object to any processing carried out without my consent that does not comply with the Law. Under paragraph 4, if you cannot act on this at once, please reply stating that you are not the processing agent and naming that agent where possible, or giving the reasons of fact or law that prevent you.',
     'au_privacy': 'Under Australian Privacy Principle 7.6 in Schedule 1 of the Privacy Act 1988 (Cth), I request that you send me no direct marketing communications, that you not use or disclose my personal information to facilitate direct marketing by other organisations, and that you tell me the source of my personal information. APP 7.7 requires you to do this free of charge and within a reasonable period, which the Office of the Australian Information Commissioner generally treats as 30 days. I withdraw any consent I may have given to the collection, use or disclosure of my personal information, including its disclosure for a benefit, service or advantage (section 6D(4)). If, once this request takes effect, you no longer need my personal information for any purpose permitted by the Australian Privacy Principles, APP 11.2 requires you to take reasonable steps to destroy it or ensure it is de-identified; I ask you to do so and to confirm in writing. If you carry on business in Australia, the Act applies to you wherever you hold my information (section 5B).',
+    'fadp': 'Under the Swiss Federal Act on Data Protection (FADP), I expressly object to any further processing of my personal data, including its disclosure to third parties and its use for marketing. Processing personal data against the express wishes of the person concerned breaches their personality rights (Article 30 paragraph 2 letter b), and Article 32 paragraph 2 allows such processing and disclosure to be prohibited and the data to be deleted. I ask you to delete my personal data, stop disclosing it, and tell those to whom you disclosed it (Article 32 paragraph 4). Under Article 25 I also ask what personal data you hold about me and where it came from; Article 25 paragraph 6 makes this free of charge, and paragraph 7 says it is in general provided within 30 days. The Act applies to circumstances that have an effect in Switzerland, even if they were initiated abroad (Article 3).',
+    'lfpdppp': 'Under Article 24 of Mexico\'s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP), I request the cancellation of my personal data from your files, records and systems, and that you inform any third party to which you transmitted it, so that it cancels it too. I revoke any consent I gave to the processing of my personal data (Article 7). Article 31 requires you to communicate your decision within twenty business days of receiving this request and, if it is granted, to carry it out within the following fifteen business days; Article 34 makes this free of charge. If you need proof of my identity under Article 28, reply and say exactly what you need.',
+    'popia': 'Under section 11(3)(b) of South Africa\'s Protection of Personal Information Act, 2013 (POPIA), I object to the processing of my personal information for purposes of direct marketing; once I object, section 11(4) says you may no longer process it. I withdraw any consent I gave to its processing (section 11(2)(b)). Under section 24(1) I request that you delete personal information about me that is irrelevant, excessive, out of date or obtained unlawfully, and destroy or delete any record of it that you are no longer authorised to retain; section 24(2) requires you to act as soon as reasonably practicable. If you require the prescribed form for this request, send it to me.',
+    'appi': 'Under Japan\'s Act on the Protection of Personal Information (Act No. 57 of 2003), I request that you stop providing personal data that identifies me to any third party; if you provide it under Article 27, paragraph (2), you have undertaken to stop at my request. Under Article 35, paragraph (5), I also request that you cease to use and delete the personal data you hold about me, because its handling is likely to harm my rights and interests. Article 35, paragraph (7) requires you to tell me without delay what you have done or decided. If you have set a method for receiving requests under Article 37, tell me what it is.',
     'policy': 'Under your privacy policy and any privacy law that applies where I live, I request that you delete the personal information you hold about me, stop publishing it, and confirm the action taken or the reason it is declined.',
 }
 
@@ -100,6 +114,10 @@ REGULATOR = {
     'gdpr': ('your national data protection authority', 'GDPR Article 77 gives you the right to complain to the data protection authority of the country where you live or work. Every authority and its contact details are listed at https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'),
     'lgpd': ('the Autoridade Nacional de Proteção de Dados (ANPD)', 'Read https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd . A petition has to name you and include proof that you asked the company first; your letter is that proof. It is filed with a gov.br login. The ANPD says it usually does not reply to each person.'),
     'au_privacy': ('the Office of the Australian Information Commissioner (OAIC)', 'Complain to the company first (your letter is that complaint) and give it 30 days to respond. Then lodge a written complaint at https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us . Name the company, say what happened and when, attach your request and their replies, and say what outcome you want. If the online form does not work, email the downloadable form to oaicintake@oaic.gov.au .'),
+    'fadp': ('the Federal Data Protection and Information Commissioner (FDPIC)', 'Report it with the form for data subjects at https://www.edoeb.admin.ch/en/report-form-data-subjects once the company has not answered within a month, or answered incompletely and did not fix it when you said so. Do not send a copy of your ID. The FDPIC may remind the company of its duties or open an investigation (Article 49) and tells you what it did. It does not decide your own claim: that goes to a civil court (Article 32), and the FDPIC says court fees are waived there.'),
+    'lfpdppp': ('the Secretaría Anticorrupción y Buen Gobierno', 'Under Articles 40 and 41 of the LFPDPPP you file a "solicitud de protección de datos" with the Secretaría within fifteen business days of the company\'s answer or, if it never answered, once its twenty business days have passed. It may be written freely: give your name, an address for notices, the company and what it did, and attach your request and any answer. The Secretaría is at https://www.gob.mx/buengobierno ; no online form for this was found there in November 2026.'),
+    'popia': ('the Information Regulator', 'Register on its eService Portal and lodge the complaint there: https://eservices.inforegulator.org.za/complaints/default.aspx . Its complaints page lists a failure to respond to a POPIA rights request, such as deletion or objection, as something you can report: https://inforegulator.org.za/complaints/ . A complaint must be in writing (section 75); attach your request and any reply.'),
+    'appi': ('the Personal Information Protection Commission (PPC)', 'Its consultation line takes complaints about how a business handles personal information, by phone and in Japanese, and gives advice from its guidelines; it does not rule on whether the law was broken: https://www.ppc.go.jp/personalinfo/pipldial/ . Under Article 39 you may sue once two weeks have passed since your request arrived, or at once if it was refused.'),
     'us_other': ('your state attorney general', 'Most US state privacy laws are enforced by the state attorney general. Search for your state attorney general\'s consumer complaint form.'),
     'policy': ('', 'No privacy law backs this request, so there is no regulator to complain to. The broker was asked nicely and said no. Classy.'),
 }

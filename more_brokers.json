@@ -896,11 +896,177 @@
     "eu"
    ],
    "checked": "2026-11-28"
+  },
+  {
+   "name": "Iper Direkte AS",
+   "email": "kildeservice@iper.no",
+   "website": "https://iper.no",
+   "rights_url": "https://iper.no/en/",
+   "evidence": "https://iper.no/gdpr-policy/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Selekt Markedsdata AS",
+   "email": "kildeservice@selekt.no",
+   "website": "https://selekt.no",
+   "evidence": "https://selekt.no/personvern/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Portalen Gruppen AS (Markedsdata)",
+   "email": "slett@reply.varsel.markedsdata.no",
+   "website": "https://markedsdata.no",
+   "rights_url": "https://markedsdata.no/slett-mine-opplysninger/",
+   "evidence": "https://markedsdata.no/aksjonaeropplysninger/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Dun & Bradstreet Norway AS",
+   "email": "ksp.no@dnb.com",
+   "website": "https://www.dnb.com/no/",
+   "rights_url": "https://www.dnb.com/no/hvorfor-dnb/data-transparens/dette-kan-du-gjore.html",
+   "evidence": "https://www.dnb.com/no/hvorfor-dnb/data-transparens/personvern-privat.html",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Já hf.",
+   "email": "ja@ja.is",
+   "website": "https://ja.is",
+   "evidence": "https://um.ja.is/skraning-hja-ja-og-medferd-personuupplysinga",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "1819 miðlar",
+   "email": "1819@1819.is",
+   "website": "https://1819.is",
+   "evidence": "https://1819.is/um/fyrirtaekid/personuverndarstefna/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Gutenberg AG (adressen.li)",
+   "email": "office@adressen.li",
+   "website": "https://adressen.li",
+   "evidence": "https://adressen.li/datenschutz",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "AZ Direct AG",
+   "email": "datenschutz@az-direct.ch",
+   "website": "https://www.az-direct.ch",
+   "evidence": "https://www.az-direct.ch/faq-fuer-konsumentinnen",
+   "only": [
+    "switzerland"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "KünzlerBachmann Directmarketing AG",
+   "email": "datenschutz@kbdirect.ch",
+   "website": "https://kbdirect.ch",
+   "evidence": "https://kbdirect.ch/asset/files/KBDM_Datenschutzerkl%C3%A4rung_DE.pdf",
+   "only": [
+    "switzerland"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "SAZ Services AG",
+   "email": "datenschutz.ch@saz.com",
+   "website": "https://www.saz.com",
+   "rights_url": "https://www.saz.com/de/datenschutz",
+   "evidence": "https://www.saz.com/de/datenschutz",
+   "only": [
+    "switzerland"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Moneyhouse (Neue Zürcher Zeitung AG)",
+   "email": "contact@moneyhouse.ch",
+   "website": "https://www.moneyhouse.ch",
+   "rights_url": "https://www.moneyhouse.ch/de/privacy",
+   "evidence": "https://address.moneyhouse.ch/",
+   "only": [
+    "switzerland"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Swisscom Directories AG (localsearch)",
+   "email": "dataprivacy@localsearch.ch",
+   "website": "https://www.localsearch.ch",
+   "rights_url": "https://www.localsearch.ch/en/your-listing/",
+   "evidence": "https://www.localsearch.ch/de/datenschutz",
+   "only": [
+    "switzerland"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "BatchData (Entree, LLC)",
+   "website": "https://batchdata.io",
+   "rights_url": "https://batchdata.io/your-privacy-choices",
+   "evidence": "https://batchdata.io/contact-enrichment",
+   "only": [
+    "california",
+    "us_other"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Directline Holdings",
+   "website": "https://www.dlhsa.co.za",
+   "rights_url": "https://www.dlhsa.co.za/opt-out.html",
+   "evidence": "https://www.dlhsa.co.za/opt-out.html",
+   "only": [
+    "south_africa"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "List SA",
+   "email": "info@listsa.co.za",
+   "website": "https://listsa.co.za",
+   "evidence": "https://listsa.co.za/",
+   "only": [
+    "south_africa"
+   ],
+   "checked": "2026-11-29"
+  },
+  {
+   "name": "Teikoku Databank (TDB)",
+   "email": "privacy@mail.tdb.co.jp",
+   "website": "https://www.tdb.co.jp",
+   "evidence": "https://www.tdb.co.jp/privacy/",
+   "only": [
+    "japan"
+   ],
+   "checked": "2026-11-29"
   }
  ],
  "looked_at": {
   "HEROLD Business Data GmbH": "Read 2026-11-28. A phone directory; its privacy notice says changes and deletions of entries go through the telephone provider.",
-  "SAZ Services AG": "Read 2026-11-28. The address business is the Swiss company, outside the European Union.",
   "CRIF GmbH": "Credit reporting, which this tool does not cover.",
   "Nexiga GmbH": "Read 2026-11-28. Its own pages did not show named consumer data being passed on.",
   "Black Tiger Belgium SA/NV": "Read 2026-11-28. Its own policy describes working on its customers' data and says it does not sell personal data.",
@@ -921,7 +1087,7 @@
   "ABIS GmbH": "The directory lists no website for it, so there are no pages of its own to read.",
   "E2Ma GmbH": "The directory lists no website for it, so there are no pages of its own to read.",
   "Active Leads AB": "Read 2026-11-29. Its site sells consumer leads and telemarketing lists, but shows no privacy policy and no address for privacy requests.",
-  "Add Conti GmbH": "Read 2026-11-29. It passes prize draw entrants to named sponsors, but the company is in Switzerland, outside the European Union.",
+  "Add Conti GmbH": "Read 2026-11-28: it passed prize draw entrants to named sponsors. Read again 2026-11-29 now that Switzerland is a place: the privacy policy on addconti.ch covers only its website, and the page showing the prize draws was not found again.",
   "B2B Monster UG haftungsbeschränkt": "Read 2026-11-29. adressmonster.de sells company addresses only; its pages did not show named people in them.",
   "Aspirantic": "Checked 2026-11-29. The website the directory lists did not load.",
   "B2B Adressenmarketing GmbH": "Checked 2026-11-29. The website the directory lists did not load.",
@@ -957,7 +1123,144 @@
   "Nova Credit Canada": "Credit reporting, which this tool does not cover.",
   "RentCheck Credit Bureau": "Credit and tenancy reporting, which this tool does not cover.",
   "Landlord Credit Bureau": "Credit and tenancy reporting, which this tool does not cover.",
-  "Groupecho Canada": "Credit reporting, which this tool does not cover."
+  "Groupecho Canada": "Credit reporting, which this tool does not cover.",
+  "Opplysningen 1881": "Read 2026-11-29. A phone directory; its privacy notice says a secret number or a hidden listing in 1881 and other directories goes through your telephone provider.",
+  "Gule Sider": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "Experian Norway": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Creditsafe Norway": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Bislab": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Creditinfo Lánstraust": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRIF AG": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Creditreform Switzerland": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "ZEK": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "IKO": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Dun & Bradstreet Switzerland": "Read 2026-11-29. Its own page describes a register of firms and private persons kept for business and credit information, which this tool does not cover.",
+  "infoscore AG": "Read 2026-11-29. Debt collection, whose records go to CRIF; collections and credit reporting are not covered by this tool.",
+  "Swiss Post": "Read 2026-11-29. Its delivery address page says it does not trade addresses and discloses them only when the law requires it, when you consented, or to deliver a service.",
+  "Goldbach": "Read 2026-11-29. An advertising sales house; its data onboarding matches an advertiser's own customer list to audiences, and nothing read says it sells data about people. Deletion requests go to oba@ch.goldbach.com.",
+  "Cleverness GmbH (Schweizer-Adressen.ch)": "Read 2026-11-29. It sells a database of 4.4 million people in Switzerland, but neither its privacy page nor its imprint prints an email address or a request route.",
+  "LiveRamp Mexico": "Read 2026-11-29. LiveRamp is already on the list.",
+  "Epsilon / Retargetly": "Read 2026-11-29. Its notice sends privacy requests to Epsilon, which is already on the list.",
+  "Lotame": "Read 2026-11-29. An Epsilon company; its services notice sends privacy requests to privacy@epsilon.com, and Epsilon is already on the list.",
+  "NielsenIQ": "Read 2026-11-29. Its GeoPurchase product sells audience segments; nothing read shows a list of named people. Its privacy statement gives connect.privacy@nielseniq.com.",
+  "Datamex": "Read 2026-11-29. It sells a database of Mexican companies; its pages load by script and nothing read shows named people. Its privacy policy covers its website users.",
+  "CIAL Dun & Bradstreet": "Read 2026-11-29. A commercial database of Latin American companies with a privacy request form (https://es.cialdnb.com/privacy-request); nothing read says what it holds about people.",
+  "Sección Amarilla": "Read 2026-11-29. A business advertising directory; its privacy page is the advertising contract and prints no privacy address.",
+  "Cosmos Online": "Read 2026-11-29. A directory of industrial suppliers; its ARCO route is for its own registered users.",
+  "EUREK": "Read 2026-11-29. A directory of supplier companies; it holds a person's details only when a listing is a sole trader's, and removal goes by the listing's address (hola@eurek.com.mx).",
+  "B2BHint": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "ATIA Buró": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "Revisame": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "Buró de Crédito": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Círculo de Crédito": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "TransUnion Central America": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Equifax Costa Rica": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Equifax El Salvador": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Credid": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "APC Buró (APC Experian)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRIF Belize": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "TransUnion República Dominicana": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Equifax Dominicana (DataCrédito)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Kalifika": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "EveryData Jamaica": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRIF Information Bureau Jamaica": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "EveryData Barbados": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "TransUnion of Trinidad and Tobago": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Caribbean Credit Bureau Ltd. (CCBL)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRIF Information Services Bahamas": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "EveryData ECCU": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Caribbean Credit Bureau (CCB)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Yello Media Group (FindYello)": "Read 2026-11-29. Its privacy page turned the reader away, and the tool has no place for the Caribbean yet.",
+  "TSTT / bmobile": "Read 2026-11-29. A phone company's directory: an unlisted number is asked of the phone company by its own customer.",
+  "TodosBiz": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "ServiYaPR": "Read 2026-11-29. A Puerto Rico directory of service businesses; its removal page is for business listings.",
+  "First Advantage": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "Greenlight Background Checks": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "RentGrow": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "SafeRent Solutions": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "AppFolio Screening": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "Mintz Global Screening": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "Triton Canada": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "Certn": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "Oligny & Thibodeau": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
+  "CGI (Consumer AutoPlus)": "Read 2026-11-29. Insurance claims history, a consumer report like credit reporting, which this tool does not cover.",
+  "Insurance Bureau of Canada (DASH)": "Read 2026-11-29. Insurance claims history, a consumer report like credit reporting, which this tool does not cover.",
+  "Association of Serbian Banks (Kreditni biro)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Macedonian Credit Bureau (MKB)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Biroul de Credit SRL": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Infodebit Credit Report SRL": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Ukrainian Bureau of Credit Histories (UBKI)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "First All-Ukrainian Bureau of Credit Histories (PVBKI)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "International Bureau of Credit Histories (MBKI)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CompanyWall Business": "Read 2026-11-29. Company records that can name owners and managers. The tool has no place for the Western Balkans yet.",
+  "LRC BIS": "Read 2026-11-29. Business reports about companies; nothing read shows data about private people.",
+  "Open Corporates Albania": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "Kerko": "Read 2026-11-29. It republishes the owners named in the Kosovo business registry; a person named there can use the \"Request name removal\" button on the profile, or write to info@kerko.com. The tool has no place for Kosovo yet.",
+  "InfoBiz": "Read 2026-11-29. Business information reports. The tool has no place for Moldova yet.",
+  "YouControl": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "Opendatabot": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "BH Telecom": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
+  "Telekom Srbija (11811)": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
+  "Orion Telekom Crna Gora": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
+  "Kyivstar": "Read 2026-11-29. A mobile operator's targeted SMS product built on its own subscribers' data. The tool has no place for Ukraine yet.",
+  "Vodafone Ukraine (Big Data Scoring)": "Read 2026-11-29. A mobile operator's scoring product built on its own subscribers' data. The tool has no place for Ukraine yet.",
+  "Intimate Merger (IM-DMP)": "Read 2026-11-29. An advertising audience platform keyed to browsers; its opt-out page offers browser tracking refusal, which a letter cannot do.",
+  "Tokyo Shoko Research (TSR)": "Read 2026-11-29. It sells data on company executives and stops third-party provision on request, but its request address is shown only as an image and the request must come with an identity document. The tool never hands over ID.",
+  "SK Planet (Planet AD DMP)": "Read 2026-11-29. An advertising data platform. The tool has no place for South Korea yet.",
+  "Data-IQ": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "Data Insight": "Read 2026-11-29. It works on its clients' own customer data; nothing read shows it selling data about people.",
+  "Dun & Bradstreet Singapore": "Read 2026-11-29. A business database with professional contacts. The tool has no place for Singapore yet.",
+  "RecordOwl": "Read 2026-11-29. Company profiles naming corporate roles from Singapore records. The tool has no place for Singapore yet.",
+  "SGPBusiness / HKGBusiness": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "Taiwan Economic Journal (TEJ)": "Read 2026-11-29. A financial database of directors' holdings; its pages failed the secure connection check. The tool has no place for Taiwan yet.",
+  "HKT (1081 directory)": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
+  "Chunghwa Yellow Pages": "Read 2026-11-29. A telephone and business directory. The tool has no place for Taiwan yet.",
+  "White Pages and Yellow (New Zealand)": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
+  "CIC (Japan)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Japan Credit Information Reference Centre (JICC)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Japanese Bankers Association (Personal Credit Information Centre)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "NICE Information Service": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Korea Credit Bureau (KCB)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "SCI Information Service (Siren24)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Credit Bureau (Singapore)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Experian Singapore": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "TransUnion Hong Kong": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Ping An OneConnect Credit Reference Agency": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Joint Credit Information Center (JCIC)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRIF Taiwan (China Credit Information Service)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Centrix": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Equifax New Zealand": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Experian New Zealand": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "UAEBusiness.ae": "Read 2026-11-29. A business directory. The tool has no place for the United Arab Emirates yet.",
+  "Bezeq (B144)": "Read 2026-11-29. A phone company's directory; Israel is not a place yet (issue 20).",
+  "TransUnion South Africa": "Read 2026-11-29. Credit reporting, which this tool does not cover; its separate marketing services notice could not be read (the site turned the reader away).",
+  "Experian South Africa (Compuscan)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "XDS South Africa": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "MRI TPN": "Read 2026-11-29. Credit and tenancy reporting, which this tool does not cover.",
+  "Creditinfo Kenya": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Metropol Credit Reference Bureau": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "TransUnion Kenya (Nipashe)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRC Credit Bureau": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "FirstCentral Credit Bureau": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CreditRegistry": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "XDS Data Ghana": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Dun & Bradstreet Credit Bureau Ghana": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Creditinfo Maroc": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Etihad Credit Bureau (AECB)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "SIMAH": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Bayan Credit Bureau": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CofaceBdi": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Dun & Bradstreet Israel (Captain Credit)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Kredi Kayıt Bürosu (KKB, Findeks)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "First Credit Bureau (1CB)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "State Credit Bureau (GKB)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "KATM (Infokredit)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRIF Kredit-Axborot Xizmatlari": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Fininfo Rating Centre": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Ishenim": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Safe and Sound (S&S)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "CRIF Tajikistan": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
+  "Credit Histories Bureau Somoniyon": "Read 2026-11-29. Credit reporting, which this tool does not cover."
  },
  "dead": {
   "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
