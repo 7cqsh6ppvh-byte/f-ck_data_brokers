@@ -871,6 +871,11 @@ class Case(unittest.TestCase):
         fdb.MORE_LIST = Path(self.folder.name, 'dead.json')
         fdb.MORE_LIST.write_text(json.dumps({'dead': {'gone@dead.example.com': 'no mail records', 'gone@other.example.com': 'no mail records'}}), encoding='utf-8')
         self.assertEqual({k: b['email'] for k, b in fdb.usable(twice).items()}, {'ca-1': 'privacy@twice.example.com', 'ca-2': ''})
+        # A registrant that has closed, or that its own pages show is no broker, is written to by nobody.
+        fdb.MORE_LIST.write_text(json.dumps({'left_out': {'ca-2': {'name': 'Once Listed LLC', 'checked': '2026-11-29', 'why': 'closed'}}}), encoding='utf-8')
+        self.assertEqual(list(fdb.usable(twice)), ['ca-1'])
+        shipped = json.loads(self.more.read_text(encoding='utf-8'))
+        self.assertTrue(shipped['left_out'] and all(entry.get('name') and entry.get('checked') and len(entry.get('why', '')) > 20 for entry in shipped['left_out'].values()), 'every registrant left out says when it was read and why')
         self.assertRegex(data['sources']['or']['captured'], r'^\d{4}-\d\d-\d\d$')
 
     def test_an_address_found_on_the_company_s_pages_fills_a_gap_and_a_typo_does_not_split_a_company(self):

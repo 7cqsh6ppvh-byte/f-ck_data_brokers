@@ -368,11 +368,12 @@ def corrections():
 def usable(brokers):
     """One entry per company. An address in "dead" (more_brokers.json) cannot receive mail, or answers that it is not read
     for privacy requests: the company keeps the address another registry lists for it, or none, and then its form is the way in.
-    A company left with no address takes the one in "found", read on its own pages; a registry address that works always wins."""
+    A company left with no address takes the one in "found", read on its own pages; a registry address that works always wins.
+    A registrant in "left_out" is not written to: it has closed, or its own pages show a business that does not trade people's data."""
     fixes = corrections()
     dead, found = {a.lower() for a in fixes.get('dead', {})}, fixes.get('found', {})
     alive = lambda key: next((b['email'] for b in brokers.values() if b.get('same_as') == key and b.get('email', '').lower() not in dead), '')
-    out = {key: {k: alive(key) if k == 'email' and str(v).lower() in dead else v for k, v in broker.items() if k != 'same_as'} for key, broker in brokers.items() if not broker.get('same_as')}
+    out = {key: {k: alive(key) if k == 'email' and str(v).lower() in dead else v for k, v in broker.items() if k != 'same_as'} for key, broker in brokers.items() if not broker.get('same_as') and key not in fixes.get('left_out', {})}
     for key, fix in found.items():
         email = clean_email(fix.get('email'))
         if key in out and not out[key].get('email') and email and email not in dead:

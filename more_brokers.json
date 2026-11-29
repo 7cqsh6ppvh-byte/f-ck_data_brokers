@@ -1,5 +1,5 @@
 {
- "about": "Data brokers that are on no official registry. Each entry needs a name, a privacy email or a privacy page, and a link to evidence that the company sells, rents or shares personal information. Every address here was read on the company's own pages on the date in \"checked\". A company that holds people of one place only lists it in \"only\" (the place names this tool uses, such as \"eu\"), and nobody living elsewhere is made to write to it. Entries are reviewed before they are merged. \"looked_at\" names companies that were checked and not added, with the reason, so nobody checks them twice. \"dead\" lists registry addresses that cannot receive mail, or that answer they are not read for privacy requests, with the reason; the company takes the address another registry lists for it. \"found\" gives, by registry key, the address read on the company's own pages for a company the registries leave with no working address; a working registry address always wins. \"same\" says, by registry key, that two entries are one company when a typo keeps their names from matching.",
+ "about": "Data brokers that are on no official registry. Each entry needs a name, a privacy email or a privacy page, and a link to evidence that the company sells, rents or shares personal information. Every address here was read on the company's own pages on the date in \"checked\". A company that holds people of one place only lists it in \"only\" (the place names this tool uses, such as \"eu\"), and nobody living elsewhere is made to write to it. Entries are reviewed before they are merged. \"looked_at\" names companies that were checked and not added, with the reason, so nobody checks them twice. \"dead\" lists registry addresses that cannot receive mail, or that answer they are not read for privacy requests, with the reason; the company takes the address another registry lists for it. \"found\" gives, by registry key, the address read on the company's own pages for a company the registries leave with no working address; a working registry address always wins. \"same\" says, by registry key, that two entries are one company when a typo keeps their names from matching. \"left_out\" names, by registry key, a registrant nobody is written to, with the reason: it has closed, or its own pages show a business that does not trade people's data, so a letter would only hand it a name it never had.",
  "brokers": [
   {
    "name": "Acxiom Deutschland GmbH",
@@ -975,6 +975,20 @@
    "checked": "2026-11-29",
    "why": "Oregon lists only https://datagrail.cardlytics.com/, which answers 404. Cardlytics' privacy policy says to exercise data rights by emailing privacy@cardlytics.com."
   },
+  "or-data-00399": {
+   "name": "COLLECTORS DATASTORE LLC",
+   "email": "support@collectorsdata.com",
+   "rights_url": "https://fanalyticsiq.com/privacy-request/",
+   "checked": "2026-11-29",
+   "why": "Oregon lists an address on a domain with no mail server (see \"dead\") and an opt-out page that returns not found. Its privacy policy at fanalyticsiq.com gives this address and this request page."
+  },
+  "or-data-00482": {
+   "name": "FULLENRICH CORP",
+   "email": "support@fullenrich.com",
+   "rights_url": "https://fullenrich.com/optout",
+   "checked": "2026-11-29",
+   "why": "Oregon lists no email. FullEnrich's privacy policy says data subjects may exercise their rights at support@fullenrich.com or through its request portal."
+  },
   "tx-20260070": {
    "name": "American Treasury Tax Solutions Inc",
    "email": "contact@americantreasurytaxsolutions.com",
@@ -1217,6 +1231,38 @@
    "as": "ca-1869",
    "checked": "2026-11-29",
    "why": "Both registries give the same website, lemlist.com, under the same name. One company, one letter."
+  }
+ },
+ "left_out": {
+  "or-data-00266": {
+   "name": "PEEKYOU LLC",
+   "checked": "2026-11-29",
+   "why": "Read 2026-11-29. peekyou.com now shows only a notice that the domain is controlled by Atlas Data Privacy Corporation after a lawsuit. The people search and its opt-out page are gone."
+  },
+  "or-data-00223": {
+   "name": "VENPATH INC",
+   "checked": "2026-11-29",
+   "why": "Read 2026-11-29. Its website, venpath.net, no longer exists, and its only address is on that domain."
+  },
+  "or-data-00358": {
+   "name": "WINR DATA B V",
+   "checked": "2026-11-29",
+   "why": "Read 2026-11-29. The registry gives no website, no address and no privacy page for it, so there is nowhere to write."
+  },
+  "tx-20260010": {
+   "name": "Lara Agency Inc",
+   "checked": "2026-11-29",
+   "why": "Read 2026-11-29. Its page is a Farmers Insurance agent's office in Houston selling insurance, and its address is a personal mailbox. Nothing on it shows data about people being traded."
+  },
+  "tx-20260070": {
+   "name": "American Treasury Tax Solutions Inc",
+   "checked": "2026-11-29",
+   "why": "Read 2026-11-29. Its site is a Dallas tax preparation office with no privacy policy and no data product. Nothing on it shows data about people being traded."
+  },
+  "tx-20260071": {
+   "name": "JJGarrett Holdings LLC dba Community Impact Printing",
+   "checked": "2026-11-29",
+   "why": "Read 2026-11-29. Its site is a commercial printer, and its privacy policy says it does not sell, trade or rent personal information. Community Impact, the publisher that says it sells data, has its own entry."
   }
  }
 }
