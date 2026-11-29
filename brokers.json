@@ -4850,6 +4850,16 @@
    "source": "california registry",
    "website": "https://www.tracerfy.com"
   },
+  "more-1819-mi-lar": {
+   "email": "1819@1819.is",
+   "name": "1819 miðlar",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://1819.is"
+  },
   "more-acxiom": {
    "email": "ukconsumerservices@acxiom.com",
    "name": "Acxiom Limited",
@@ -4941,6 +4951,16 @@
    "source": "reported, with evidence",
    "website": "https://www.az-direct.com/site/"
   },
+  "more-az-direct-ag": {
+   "email": "datenschutz@az-direct.ch",
+   "name": "AZ Direct AG",
+   "only": [
+    "switzerland"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.az-direct.ch"
+  },
   "more-az-direct-sterreich": {
    "email": "datenschutz@bertelsmann.at",
    "name": "AZ Direct Österreich GmbH",
@@ -4950,6 +4970,17 @@
    "rights_url": "https://at.az-direct.com/links/datenschutz-adressverlag",
    "source": "reported, with evidence",
    "website": "https://at.az-direct.com"
+  },
+  "more-batchdata-entree": {
+   "email": "",
+   "name": "BatchData (Entree, LLC)",
+   "only": [
+    "california",
+    "us_other"
+   ],
+   "rights_url": "https://batchdata.io/your-privacy-choices",
+   "source": "reported, with evidence",
+   "website": "https://batchdata.io"
   },
   "more-bedirect-kg": {
    "email": "datenschutz@bedirect.de",
@@ -5190,6 +5221,16 @@
    "source": "reported, with evidence",
    "website": "https://www.postdirekt.de"
   },
+  "more-directline-holdings": {
+   "email": "",
+   "name": "Directline Holdings",
+   "only": [
+    "south_africa"
+   ],
+   "rights_url": "https://www.dlhsa.co.za/opt-out.html",
+   "source": "reported, with evidence",
+   "website": "https://www.dlhsa.co.za"
+  },
   "more-dpit": {
    "email": "auskunft@dp-it.at",
    "name": "DPIT GmbH",
@@ -5219,6 +5260,16 @@
    "rights_url": "https://submit-irm.trustarc.eu/services/validation/ba81b98f-997d-4216-b4cc-d64cf261b082",
    "source": "reported, with evidence",
    "website": "https://www.dnb.com/fi-fi/"
+  },
+  "more-dun-bradstreet-norway-as": {
+   "email": "ksp.no@dnb.com",
+   "name": "Dun & Bradstreet Norway AS",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.dnb.com/no/hvorfor-dnb/data-transparens/dette-kan-du-gjore.html",
+   "source": "reported, with evidence",
+   "website": "https://www.dnb.com/no/"
   },
   "more-ediscom-s-p-a": {
    "email": "responsabileprivacy@ediscom.com",
@@ -5367,6 +5418,16 @@
    "source": "reported, with evidence",
    "website": "https://www.global-group.de"
   },
+  "more-gutenberg-ag-adressen-li": {
+   "email": "office@adressen.li",
+   "name": "Gutenberg AG (adressen.li)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://adressen.li"
+  },
   "more-idaia-easyfichiers-cartegie": {
    "email": "dpo@idaia.group",
    "name": "IDAIA (EasyFichiers, Cartegie)",
@@ -5387,6 +5448,16 @@
    "source": "reported, with evidence",
    "website": "https://www.informa.es"
   },
+  "more-iper-direkte-as": {
+   "email": "kildeservice@iper.no",
+   "name": "Iper Direkte AS",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://iper.no/en/",
+   "source": "reported, with evidence",
+   "website": "https://iper.no"
+  },
   "more-itl": {
    "email": "rgpd@itl.fr",
    "name": "ITL",
@@ -5396,6 +5467,26 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.itl.fr"
+  },
+  "more-j-hf": {
+   "email": "ja@ja.is",
+   "name": "Já hf.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://ja.is"
+  },
+  "more-k-nzlerbachmann-directmarketing-ag": {
+   "email": "datenschutz@kbdirect.ch",
+   "name": "KünzlerBachmann Directmarketing AG",
+   "only": [
+    "switzerland"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://kbdirect.ch"
   },
   "more-kinesso-uk-services": {
    "email": "",
@@ -5436,6 +5527,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.listfactory.com.au"
+  },
+  "more-list-sa": {
+   "email": "info@listsa.co.za",
+   "name": "List SA",
+   "only": [
+    "south_africa"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://listsa.co.za"
   },
   "more-lloyd-james-media-resident": {
    "email": "compliance@lloydjames.com",
@@ -5507,6 +5608,16 @@
    "source": "reported, with evidence",
    "website": "https://www.mediaposte.fr"
   },
+  "more-moneyhouse-neue-z-rcher-zeitung-ag": {
+   "email": "contact@moneyhouse.ch",
+   "name": "Moneyhouse (Neue Zürcher Zeitung AG)",
+   "only": [
+    "switzerland"
+   ],
+   "rights_url": "https://www.moneyhouse.ch/de/privacy",
+   "source": "reported, with evidence",
+   "website": "https://www.moneyhouse.ch"
+  },
   "more-myoffers-2019": {
    "email": "compliance@myoffersltd.co.uk",
    "name": "MyOffers 2019 Limited",
@@ -5568,6 +5679,16 @@
    "source": "reported, with evidence",
    "website": "https://pmdsc.co.uk"
   },
+  "more-portalen-gruppen-as-markedsdata": {
+   "email": "slett@reply.varsel.markedsdata.no",
+   "name": "Portalen Gruppen AS (Markedsdata)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://markedsdata.no/slett-mine-opplysninger/",
+   "source": "reported, with evidence",
+   "website": "https://markedsdata.no"
+  },
   "more-quadress": {
    "email": "datenschutz@quadress.de",
    "name": "QUADRESS GmbH",
@@ -5618,6 +5739,16 @@
    "source": "reported, with evidence",
    "website": "https://www.mydatachoices.co.uk"
   },
+  "more-saz-services-ag": {
+   "email": "datenschutz.ch@saz.com",
+   "name": "SAZ Services AG",
+   "only": [
+    "switzerland"
+   ],
+   "rights_url": "https://www.saz.com/de/datenschutz",
+   "source": "reported, with evidence",
+   "website": "https://www.saz.com"
+  },
   "more-scott-s-directories-macrae-s": {
    "email": "privacyofficer@macraes.com",
    "name": "Scott's Directories (MacRAE'S)",
@@ -5648,6 +5779,16 @@
    "rights_url": "https://www.selectabase.co.uk/data-protection/data-optout/",
    "source": "reported, with evidence",
    "website": "https://www.selectabase.co.uk"
+  },
+  "more-selekt-markedsdata-as": {
+   "email": "kildeservice@selekt.no",
+   "name": "Selekt Markedsdata AS",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://selekt.no"
   },
   "more-serasa": {
    "email": "",
@@ -5698,6 +5839,26 @@
    "rights_url": "https://www.post.at/datenschutz",
    "source": "reported, with evidence",
    "website": "https://www.post.at"
+  },
+  "more-swisscom-directories-ag-localsearch": {
+   "email": "dataprivacy@localsearch.ch",
+   "name": "Swisscom Directories AG (localsearch)",
+   "only": [
+    "switzerland"
+   ],
+   "rights_url": "https://www.localsearch.ch/en/your-listing/",
+   "source": "reported, with evidence",
+   "website": "https://www.localsearch.ch"
+  },
+  "more-teikoku-databank-tdb": {
+   "email": "privacy@mail.tdb.co.jp",
+   "name": "Teikoku Databank (TDB)",
+   "only": [
+    "japan"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.tdb.co.jp"
   },
   "more-twentyci-data": {
    "email": "dataprotection@twentyci.co.uk",
