@@ -4931,6 +4931,16 @@
    "source": "reported, with evidence",
    "website": "https://at.az-direct.com"
   },
+  "more-bigdatacorp": {
+   "email": "lgpd@bigdatacorp.com.br",
+   "name": "BigDataCorp",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "https://bigdatacorp.com.br/conheca-seus-direitos/",
+   "source": "reported, with evidence",
+   "website": "https://bigdatacorp.com.br"
+  },
   "more-blue-volt-marketing-uk-best-offers": {
    "email": "",
    "name": "Blue Volt Marketing Ltd (UK Best Offers)",
@@ -4981,6 +4991,23 @@
    "source": "reported, with evidence",
    "website": "https://www.chooseleads.co.uk"
   },
+  "more-companydata-com-consumer-data-b-v": {
+   "email": "info@companydata.com",
+   "name": "CompanyData.com Consumer Data B.V.",
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://companydata.com"
+  },
+  "more-contatus": {
+   "email": "",
+   "name": "Contatus",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "https://contatus.net.br/remover-dados",
+   "source": "reported, with evidence",
+   "website": "https://contatus.net.br"
+  },
   "more-corpdata": {
    "email": "updates@corpdata.co.uk",
    "name": "Corpdata Ltd",
@@ -4990,6 +5017,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.corpdata.co.uk"
+  },
+  "more-cotality-australia-rp-data-pty-formerly-corelogic": {
+   "email": "au-privacy@cotality.com",
+   "name": "Cotality Australia (RP Data Pty Ltd, formerly CoreLogic)",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.cotality.com/au"
   },
   "more-creditsafe-uk-trace": {
    "email": "help@creditsafeuk.com",
@@ -5111,6 +5148,13 @@
    "source": "reported, with evidence",
    "website": "https://www.ediscom.it"
   },
+  "more-egentic": {
+   "email": "info@egentic.com",
+   "name": "eGENTIC GmbH",
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.egentic.com"
+  },
   "more-electric-marketing": {
    "email": "compliance@electricmarketing.co.uk",
    "name": "Electric Marketing Ltd",
@@ -5141,6 +5185,16 @@
    "source": "reported, with evidence",
    "website": "https://legal.epsilon.com"
   },
+  "more-equifax-australia-marketing-services-pty": {
+   "email": "customercomplaintsau@equifax.com",
+   "name": "Equifax Australia Marketing Services Pty Limited",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "https://www.donotcontact.com.au",
+   "source": "reported, with evidence",
+   "website": "https://www.equifax.com.au"
+  },
   "more-esb-connect-opt-me-in": {
    "email": "data@esbconnect.com",
    "name": "ESB Connect Limited (Opt-Me-In)",
@@ -5150,6 +5204,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://opt-me-in.com"
+  },
+  "more-experian-australia-pty-marketing-services": {
+   "email": "",
+   "name": "Experian Australia Pty Ltd (marketing services)",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "https://www.experian.com.au/data-and-marketing/consumer-opt-out",
+   "source": "reported, with evidence",
+   "website": "https://www.experian.com.au"
   },
   "more-experian-uk-marketing-services": {
    "email": "",
@@ -5241,6 +5305,26 @@
    "source": "reported, with evidence",
    "website": "https://www.laposte.fr"
   },
+  "more-lead-lists-jbcc-enterprises-pty": {
+   "email": "enquiries@leadlists.com.au",
+   "name": "Lead Lists (JBCC Enterprises Pty Ltd)",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.leadlists.com.au"
+  },
+  "more-list-factory-pty": {
+   "email": "privacy@listfactory.com.au",
+   "name": "List Factory Pty Ltd",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.listfactory.com.au"
+  },
   "more-marketing-punch-offerx-active-you": {
    "email": "datacompliance@marketingpunch.co.uk",
    "name": "Marketing Punch Ltd (OfferX, Active You)",
@@ -5311,6 +5395,16 @@
    "source": "reported, with evidence",
    "website": "https://pmdsc.co.uk"
   },
+  "more-reverse-australia": {
+   "email": "residential@reverseaustralia.com",
+   "name": "Reverse Australia",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "https://www.reverseaustralia.com/contact.php",
+   "source": "reported, with evidence",
+   "website": "https://www.reverseaustralia.com"
+  },
   "more-sagacity-solutions-my-data-choices": {
    "email": "",
    "name": "Sagacity Solutions Limited (My Data Choices)",
@@ -5341,6 +5435,16 @@
    "source": "reported, with evidence",
    "website": "https://www.selectabase.co.uk"
   },
+  "more-serasa": {
+   "email": "",
+   "name": "Serasa",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "https://www.serasa.com.br/protecao-dados-pessoais/conheca-seus-direitos",
+   "source": "reported, with evidence",
+   "website": "https://www.serasa.com.br"
+  },
   "more-simunix-ukphonebook-com": {
    "email": "",
    "name": "Simunix Limited (ukphonebook.com)",
@@ -5350,6 +5454,16 @@
    "rights_url": "https://www.ukphonebook.com/remove-me",
    "source": "reported, with evidence",
    "website": "https://www.ukphonebook.com"
+  },
+  "more-smrtr": {
+   "email": "",
+   "name": "smrtr",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "https://smrtr.com.au/opt-out-form/",
+   "source": "reported, with evidence",
+   "website": "https://www.smrtr.com.au"
   },
   "more-soluciones-nodo-norte-s-l": {
    "email": "info@comprarbasesdedatos.com",
