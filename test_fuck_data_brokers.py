@@ -514,7 +514,7 @@ class Case(unittest.TestCase):
             fdb.send_all(self.state)
         self.assertIn('app password', str(caught.exception))
 
-    def mail_server(self, fail_after=None):
+    def mail_server(self, fail_after=None, refuse=()):
         """A stand-in for the mail provider: records what the tool does with it and sends nothing anywhere."""
         seen = {'messages': [], 'tls': None, 'login': None, 'host': None, 'implicit': False}
 
@@ -537,6 +537,8 @@ class Case(unittest.TestCase):
             def send_message(self, message):
                 if fail_after is not None and len(seen['messages']) >= fail_after:
                     raise fdb.smtplib.SMTPServerDisconnected('connection lost')
+                if message['To'] in refuse:  # what a server says at RCPT TO for an address it knows does not exist
+                    raise fdb.smtplib.SMTPRecipientsRefused({message['To']: (550, b'5.1.1 The email account that you tried to reach does not exist')})
                 seen['messages'].append(message)
 
         class Implicit(Server):  # SMTPS: encrypted from the first byte, so the server offers no STARTTLS
@@ -605,6 +607,20 @@ class Case(unittest.TestCase):
             fdb.send_all(self.state, 20, 'x')
         self.assertEqual(len(again['messages']), 3, 'only the three that never went are sent')
         self.assertEqual({m['To'] for m in again['messages']} & {m['To'] for m in seen['messages']}, set())
+
+    def test_an_address_the_mail_server_refuses_is_a_bounce_and_the_rest_still_go(self):
+        fdb.set_profile(self.state, 'Avery Exampleton', 'avery@gmail.com', '', '', '', 'other')
+        fdb.import_registry(self.state, REGISTRY)
+        made = fdb.prepare(self.state, 4)
+        dead = self.state['brokers'][made[1]['broker']]['email']
+        seen, server, no_wait = self.mail_server(refuse=[dead])
+        with server, no_wait:
+            done = fdb.send_all(self.state, 20, 'x')
+        self.assertEqual(len(seen['messages']), 3, 'one refused address never holds up the others')
+        self.assertIn(made[1]['ref'] + ' (bounced: ' + dead + ' does not exist)', done)
+        self.assertIn(self.state['requests'][made[1]['ref']]['state'], ('form', 'bounced'), 'handled like a bounce reply')
+        with server, no_wait:
+            self.assertEqual(fdb.send_all(self.state, 20, 'x'), [], 'and never tried again')
 
     def test_answers_reminders_and_notices_wait_on_the_send_page_and_go_out_with_send(self):
         request = self.sent_request('california')
@@ -680,6 +696,16 @@ class Case(unittest.TestCase):
         fdb.mark_sent(state, [quiet['ref']])
         quiet.update(due_at=fdb.now() - 40 * fdb.DAY, reminded=fdb.now() - 30 * fdb.DAY)
         self.assertEqual(fdb.chase(state)['complaints'], [])
+
+    def test_a_broker_that_wrote_back_is_never_told_it_did_not_answer(self):
+        request = self.sent_request('california')
+        fdb.read_reply(self.state, request['ref'], 'To process your request, please provide a copy of a government-issued photo ID.')
+        request['due_at'] = fdb.now() - 1
+        reminder = fdb.chase(self.state)['reminders'][0]
+        self.assertNotIn('no answer', reminder['body'], 'they did answer: a broker could wave the reminder away on that')
+        self.assertIn('you have not confirmed that it was carried out', reminder['body'])
+        request['reminded'] = fdb.now() - 40 * fdb.DAY
+        self.assertEqual(fdb.chase(self.state)['complaints'][0]['why'], 'did not carry it out, even after a reminder')
 
     def test_without_a_connection_the_list_shipped_with_the_tool_is_used(self):
         if not fdb.BUNDLED_LIST.exists():

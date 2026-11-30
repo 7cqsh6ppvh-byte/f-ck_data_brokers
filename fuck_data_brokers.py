@@ -492,7 +492,7 @@ def first_letter(profile, broker, law, ref, everything=None):
 def reminder_letter(profile, broker, law, request):
     return 'Re: ' + request['subject'], '\n\n'.join([
         'To the privacy contact at ' + broker['name'] + ',',
-        'I sent you a privacy request on ' + day(request['sent_at']) + ' (reference ' + request['ref'] + '). That was ' + str(max(1, (now() - request['sent_at']) // DAY)) + ' days ago and I have no answer.',
+        'I sent you a privacy request on ' + day(request['sent_at']) + ' (reference ' + request['ref'] + '). That was ' + str(max(1, (now() - request['sent_at']) // DAY)) + ' days ago' + (' and I have no answer.' if request['state'] == 'sent' else ', and you have not confirmed that it was carried out.'),
         'Please act on it now and confirm the action taken and the date, or state the specific reason any part is declined. If you hold no record matching the details in that request, a reply saying so settles it.',
         profile['name'],
     ])
@@ -626,10 +626,11 @@ def mail_link(to, subject, body):
     return 'mailto:' + urllib.parse.quote(to) + '?subject=' + urllib.parse.quote(subject), True
 
 
-def smtp_send(profile, items, password=None, sent=lambda item: None):
+def smtp_send(profile, items, password=None, sent=lambda item, bounced=False: None):
     """Send through your own mailbox. The password is read from the environment or asked for, and never saved.
     The connection is encrypted and the server's identity is checked before the password is given.
-    `sent` is called after each email the server accepts, so a failure half way never causes a second copy."""
+    `sent` is called after each email the server accepts, so a failure half way never causes a second copy,
+    and with bounced=True for one whose address the server says does not exist; the rest still go."""
     if not smtp_host(profile):
         raise Oops(SMTP_HELP)
     host, port = smtp_host(profile), int(os.environ.get('FDB_SMTP_PORT') or 587)
@@ -646,8 +647,11 @@ def smtp_send(profile, items, password=None, sent=lambda item: None):
             # A mail app adds these to a draft; sent from here they are ours to add. Without them mail is spam or refused.
             # The Message-ID uses the sender's own domain, so the computer's name is never given.
             message['Date'], message['Message-ID'] = email.utils.formatdate(), email.utils.make_msgid(domain=profile['email'].rsplit('@', 1)[-1])
-            server.send_message(message)
-            sent(item)
+            try:
+                server.send_message(message)
+                sent(item)
+            except smtplib.SMTPRecipientsRefused:
+                sent(item, bounced=True)
 
 
 # ---------------------------------------------------------------- the work
@@ -782,18 +786,24 @@ def mark_sent(state, refs):
 
 def send_all(state, limit=20, password=None):
     """Send what is waiting: follow-ups first, then first letters, up to the limit. Each one is recorded the moment
-    the mail server accepts it and the record is saved, so stopping half way never sends anything twice."""
+    the mail server accepts it and the record is saved, so stopping half way never sends anything twice.
+    An address the server refuses is a bounce, as if they had written back, and never holds up the rest."""
     profile = need_profile(state)
     items, done = unsent(state), []
     items = [i for i in items if i['label'] != 'request'] + [i for i in items if i['label'] == 'request'][:limit]
 
-    def accepted(item):
-        if item['label'] == 'request':
+    def accepted(item, bounced=False):
+        request = state['requests'][item['ref']]
+        if bounced:  # as a bounce reply: their form if they have one, otherwise the address is dead
+            state['mail'] = [m for m in state.get('mail', []) if m['ref'] != item['ref']]
+            request.update(state='form', via='form', body=form_text(profile, request['law'], item['ref'])) if form_url(state['brokers'][request['broker']]) else request.update(state='bounced')
+            log(request, 'Bounced: ' + item['to'] + ' does not exist.')
+        elif item['label'] == 'request':
             mark_sent(state, [item['ref']])
         else:
             state['mail'] = [m for m in state.get('mail', []) if not (m['ref'] == item['ref'] and m['label'] == item['label'])]
-            log(state['requests'][item['ref']], item['label'].replace('-', ' ').replace('_', ' ').capitalize() + ' sent.')
-        done.append(item['ref'] + (' (' + item['label'] + ')' if item['label'] != 'request' else ''))
+            log(request, item['label'].replace('-', ' ').replace('_', ' ').capitalize() + ' sent.')
+        done.append(item['ref'] + (' (bounced: ' + item['to'] + ' does not exist)' if bounced else ' (' + item['label'] + ')' if item['label'] != 'request' else ''))
         save(state)
 
     try:
@@ -1027,7 +1037,7 @@ def chase(state):
             continue
         regulator, how = REGULATOR[request['law']]
         why = ('refused twice and ignored the final notice' if 'final_notice' in request['answers'] and request.get('notice_due', 0) < now() and request['state'] not in ('done', 'no_record') else
-               'never answered, even after a reminder' if waiting and request.get('reminded') and request['reminded'] + SILENCE_DAYS * DAY < now() else WALL_WHY if request['state'] == 'id_wall' else '')
+               ('never answered' if request['state'] == 'sent' else 'did not carry it out') + ', even after a reminder' if waiting and request.get('reminded') and request['reminded'] + SILENCE_DAYS * DAY < now() else WALL_WHY if request['state'] == 'id_wall' else '')
         if why and regulator:
             out['complaints'].append({'ref': request['ref'], 'broker': broker['name'], 'why': why, 'regulator': regulator, 'how': how,
                                       'include': 'A screenshot of the form demanding the document, and the address of that page.' if why == WALL_WHY else
@@ -1261,7 +1271,7 @@ def do_letters(state, limit=20, match=None, everything=False):
     if everything and made:
         print('\nYou asked for everything. A platform that gets one of these letters is asked to close your account and delete all of it. Download your data first: run "apps".')
     if not made:
-        print('\nNo new letters to write. Either everyone ' + ('matching "' + match + '" ' if match else '') + 'has been asked, or you have no brokers yet (run "brokers").')
+        print('\nNo new letters to write. Everyone ' + ('matching "' + match + '" ' if match else '') + 'has been asked, publishes no email address (see "forms", or "apps" for a platform), or you have no brokers yet (run "brokers").')
         return
     print('\nEach letter gives the broker your name, your email address' + ('es' if need_profile(state).get('email2') else '') + ' and your city. Nothing else.')
     print('\nWrote ' + str(len(made)) + ' letters. Drafts are in ' + str(home() / 'outbox') + '\n')
@@ -1431,7 +1441,7 @@ def do_noid(state, ref):
 def do_auto(state, limit, send, read):
     done = routine(state, limit, send, read)
     for label, value, page in [('Brokers new to the list: ', done['new_brokers'], None), ('Letters written:         ', done['letters_written'], None), ('Reminders written:       ', done['reminders_written'], None),
-                               ('Sent:                    ', len(done['sent']), None), ('Waiting for you to send: ', done['waiting_to_send'], 'send_page'), ('Forms waiting for you:   ', done['forms_waiting'], 'forms_page')]:
+                               ('Sent:                    ', sum('(bounced' not in s for s in done['sent']), None), ('Waiting for you to send: ', done['waiting_to_send'], 'send_page'), ('Forms waiting for you:   ', done['forms_waiting'], 'forms_page')]:
         print(label + str(value) + ('   ' + done[page] if page and value else ''))
     if done['complaints_ready']:
         print('Brokers to complain about: ' + str(done['complaints_ready']) + '   run "chase" to see where')
