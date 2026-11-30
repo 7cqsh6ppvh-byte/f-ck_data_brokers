@@ -30,7 +30,7 @@ It costs you one click. It costs them a compliance department.
 
 ## The platinum option: let Agent Garrett do it
 
-This tool is free and always will be. It is also work: 600 companies, their excuses, their forms, their silence, and then next month they collect you again.
+This tool is free and always will be. It is also work: nearly 900 companies, their excuses, their forms, their silence, and then next month they collect you again.
 
 [Agent Garrett](https://agent.garrettstimpson.ca/remove) is the service I built to do all of it for you. Set it and forget it (you can do it for free with this tool if you cannot afford the subscription!).
 
@@ -40,7 +40,7 @@ This tool is free and always will be. It is also work: 600 companies, their excu
 
 Data brokers are companies you have never heard of. They collect your name, your address, your phone number, your relatives and your habits, without asking. They sell all of it to anyone with a credit card. Then they write "we value your privacy" at the bottom of the page and expect you to keep a straight face.
 
-More than 600 of them signed a government registry admitting, in writing, that selling people is their business. That makes them very easy to find.
+More than 700 of them signed a government registry admitting, in writing, that selling people is their business. That makes them very easy to find.
 
 ## What this does to them
 
@@ -246,7 +246,7 @@ The list comes from official public registries, where companies have to register
 - the [Oregon Division of Financial Regulation](https://dfr.oregon.gov/business/licensing/data-broker-registry)
 - the [Texas Secretary of State](https://www.sos.state.tx.us/statdoc/data-brokers.shtml)
 
-Together that is more than 750 companies. You do not have to live in any of those states to write to them. A company registered in more than one place is written to once.
+Together that is more than 700 companies. You do not have to live in any of those states to write to them. A company registered in more than one place is written to once.
 
 A job in this repository checks California's registry every hour. When a new broker registers there, it is on the list within the hour, and the commit says who it was. Oregon and Texas do not allow programs to fetch their lists, so those are downloaded by hand from the official pages and added with `update-list --from`.
 
