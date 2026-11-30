@@ -214,6 +214,10 @@ class Case(unittest.TestCase):
         self.assertEqual(fdb.classify(portal), 'use_form')
         for offer in ('For more information, please see our privacy policy.', 'For further details about our practices, visit our site.'):
             self.assertNotEqual(fdb.classify(offer), 'wants_details', offer)
+        for demand in ('If you want us to process this request please provide your full address and date of birth.',
+                       'If you require us to delete your data please provide the email address associated with your account.',
+                       'For further details on your request we will need your date of birth and postal address.'):
+            self.assertEqual(fdb.classify(demand), 'wants_details', demand)  # no comma to stop at, and still a demand
 
     def test_a_reply_it_cannot_read_is_taught_once_and_read_from_then_on(self):
         request = self.sent_request('california')

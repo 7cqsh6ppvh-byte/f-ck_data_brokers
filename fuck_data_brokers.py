@@ -842,8 +842,8 @@ NOT_NEEDED = r'\b(?:(?:do|does|did) not|don\'?t|doesn\'?t|no) need to\b[^.!?;]*'
 # "We will write once all actions have been completed" is not done; "after review, it has been deleted" still is.
 NOT_YET = r'\b(?:once|when|after|until|as soon as|if)\b[^,.!?;]*'
 # "We will be in touch if we need any additional information" is not a request for more details,
-# and nor is "if you require further details ... please visit our privacy policy": that offers details, it does not ask for them.
-IF_WE_NEED = r'\bif (?:we|they|our team|you) (?:need|require|want)s?\b[^,.!?;]*|\bfor (?:any )?(?:additional|more|further) (?:information|details)\b[^,.!?;]*'
+# and nor is "if you require further details ... please visit our privacy policy": that offers details and points to a page.
+IF_WE_NEED = r'\bif (?:we|they|our team) (?:need|require)s?\b[^,.!?;]*|\b(?:if you (?:need|require|want)|for) (?:any )?(?:additional|more|further) (?:information|details)\b[^.!?;]*?\b(?:see|visit|refer|consult|click|go to)\b'
 SET_ASIDE = {'done': NOT_YET, 'wants_details': IF_WE_NEED}
 
 
