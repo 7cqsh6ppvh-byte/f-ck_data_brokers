@@ -27,6 +27,7 @@ import email
 import email.policy
 import email.utils
 import getpass
+import hashlib
 import html
 import imaplib
 import io
@@ -232,6 +233,11 @@ def law_of(state):
 def clean_email(value):
     found = re.search(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', str(value or ''))
     return found.group(0).lower() if found else ''
+
+
+def email_domain(address):
+    found = clean_email(address)
+    return found.rsplit('@', 1)[1] if '@' in found else ''
 
 
 def rows_of(text):
@@ -550,7 +556,7 @@ SMTP_HELP = ('Sending from here uses your own free mailbox. Create an "app passw
 
 
 def smtp_host(profile):
-    return os.environ.get('FDB_SMTP_HOST') or FREE_MAIL.get(profile['email'].rsplit('@', 1)[-1].lower(), '')
+    return os.environ.get('FDB_SMTP_HOST') or FREE_MAIL.get(email_domain(profile['email']), '')
 
 
 # The copy buttons. Browsers differ: the modern clipboard can be missing or refused, so there is an older method
@@ -574,6 +580,10 @@ def unsent(state):
     return [dict(item, to=broker(item)['email'], broker=broker(item)['name']) for item in items + [m for m in state.get('mail', []) if m['ref'] in state['requests']]]
 
 
+def mail_label(label):
+    return label.replace('-', ' ').replace('_', ' ')
+
+
 def write_send_page(state):
     """One page with every unsent email: a button that opens it in your mail program, and copy buttons if that fails.
     Free, works with any mailbox, needs no password and no setup."""
@@ -581,7 +591,7 @@ def write_send_page(state):
     for item in unsent(state):
         to, subject, body = item['to'], item['subject'], item['body']
         link, paste = mail_link(to, subject, body)
-        kind = '' if item['label'] == 'request' else ' <small>' + e(item['label'].replace('-', ' ').replace('_', ' ')) + '</small>'
+        kind = '' if item['label'] == 'request' else ' <small>' + e(mail_label(item['label'])) + '</small>'
         cards.append('<section><h2>' + e(item['broker']) + ' <small>' + e(item['ref']) + '</small>' + kind + '</h2>'
                      '<p><a class="go" href="' + e(link) + '">Open in my mail app</a> '
                      '<a class="go" href="' + e(gmail_link(to, subject, body)) + '" target="_blank" rel="noopener">Open in Gmail</a></p>'
@@ -762,7 +772,8 @@ def write_forms_page(state):
         if not form_waiting(request):
             continue
         broker = state['brokers'][request['broker']]
-        cards.append('<section><h2>' + e(broker['name']) + ' <small>' + e(request['ref']) + '</small></h2>'
+        kind = ' <small>reminder</small>' if request.get('reminded') else ''
+        cards.append('<section><h2>' + e(broker['name']) + ' <small>' + e(request['ref']) + '</small>' + kind + '</h2>'
                      '<p><a class="go" href="' + e(form_url(broker)) + '" target="_blank" rel="noopener noreferrer">Open their form</a></p>'
                      '<p>Paste as needed: <button data-copy="' + e(profile['name']) + '">Copy name</button> <button data-copy="' + e(profile['email']) + '">Copy email</button> '
                      + ('<button data-copy="' + e(profile['email2']) + '">Copy other email</button> ' if profile.get('email2') else '')
@@ -780,17 +791,31 @@ def queue(state, profile, broker, ref, label, subject, body):
     return write_draft(profile, broker['email'], subject, body, ref, label)
 
 
+def clear_mail(state, match):
+    done, kept = [], []
+    for item in state.get('mail', []):
+        if match(item):
+            if item['ref'] in state['requests']:
+                log(state['requests'][item['ref']], mail_label(item['label']).capitalize() + ' sent.')
+            done.append(item['ref'] + ' (' + item['label'] + ')')
+        else:
+            kept.append(item)
+    state['mail'] = kept
+    return done
+
+
 def mark_sent(state, refs):
     done = []
-    state['mail'] = [item for item in state.get('mail', []) if item['ref'] not in refs]
     for ref in refs:
         request = state['requests'].get(ref)
         if request and request['state'] in ('draft', 'form'):
-            words = 'Form submitted' if form_waiting(request) else 'Sent'
-            request.update(state='sent', sent_at=request['sent_at'] or now(), due_at=now() + DEADLINE_DAYS[request['law']] * DAY)
+            reminder = bool(request.get('reminded'))
+            words = ('Reminder form' if reminder else 'Form') + ' submitted' if form_waiting(request) else 'Sent'
+            days = SILENCE_DAYS if reminder else DEADLINE_DAYS[request['law']]
+            request.update(state='sent', sent_at=request['sent_at'] or now(), due_at=now() + days * DAY, **({'reminded': now()} if reminder else {}))
             log(request, words + '. They have until ' + day(request['due_at']) + '.')
             done.append(ref)
-    return done
+    return done + clear_mail(state, lambda item: item['ref'] in refs)
 
 
 def send_all(state, limit=20, password=None):
@@ -807,12 +832,12 @@ def send_all(state, limit=20, password=None):
             state['mail'] = [m for m in state.get('mail', []) if m['ref'] != item['ref']]
             request.update(state='form', via='form', body=form_text(profile, request['law'], item['ref'])) if form_url(state['brokers'][request['broker']]) else request.update(state='bounced')
             log(request, 'Bounced: ' + item['to'] + ' does not exist.')
+            done.append(item['ref'] + ' (bounced: ' + item['to'] + ' does not exist)')
         elif item['label'] == 'request':
             mark_sent(state, [item['ref']])
+            done.append(item['ref'])
         else:
-            state['mail'] = [m for m in state.get('mail', []) if not (m['ref'] == item['ref'] and m['label'] == item['label'])]
-            log(request, item['label'].replace('-', ' ').replace('_', ' ').capitalize() + ' sent.')
-        done.append(item['ref'] + (' (bounced: ' + item['to'] + ' does not exist)' if bounced else ' (' + item['label'] + ')' if item['label'] != 'request' else ''))
+            done.extend(clear_mail(state, lambda m: m['ref'] == item['ref'] and m['label'] == item['label']))
         save(state)
 
     try:
@@ -922,7 +947,8 @@ def read_reply(state, ref, text):
     log(request, 'Reply: ' + kind + '.')
     if kind == 'unclear':
         result['meaning'] += ' Then teach me, so I read the next one myself: teach KIND "a few words from it". KIND is one of: ' + ', '.join(k for k in MEANING if k != 'unclear') + '.'
-    moved = next((a for a in re.findall(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', str(text).lower()) if kind == 'moved' and a != broker['email'] and a.split('@')[1] == broker['email'].split('@')[-1]), '')
+    broker_domain = email_domain(broker.get('email'))
+    moved = next((a for a in re.findall(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', str(text).lower()) if kind == 'moved' and a != broker.get('email', '').lower() and broker_domain and email_domain(a) == broker_domain), '')
     if moved:  # only an address on the broker's own domain is believed; anything else could be anyone
         broker['email'] = moved
         request.update(state='draft', draft=write_draft(profile, moved, request['subject'], request['body'], ref, 'request'))
@@ -982,14 +1008,18 @@ def inbox(state, password=None, connect=imaplib.IMAP4_SSL):
                     if raw is None:  # a server may slip another message's flag change in first, or send no body: try again next time
                         continue
                     message = email.message_from_bytes(raw, policy=email.policy.default)
-                    sender, ident, part, broker = clean_email(message['From']), str(message['Message-ID']), message.get_body(('plain', 'html')), state['brokers'][request['broker']]
+                    sender, part, broker = clean_email(message['From']), message.get_body(('plain', 'html')), state['brokers'][request['broker']]
+                    body = part.get_content() if part else ''
+                    stable = '\0'.join(str(v or '') for v in (message['From'], message['Date'], message['Subject'], body))
+                    ident = (message['Message-ID'] or '').strip() or ('sha256:' + hashlib.sha256(stable.encode('utf-8') if stable.strip('\0') else raw).hexdigest())
                     if ident in seen or sender in {address.lower() for address in own_emails(profile)}:
                         continue
                     seen.add(ident)
-                    body = part.get_content() if part else ''
-                    text = str(message['Subject']) + '\n' + (html.unescape(re.sub(r'<[^>]+>', ' ', body)) if part and part.get_content_subtype() == 'html' else body)
-                    out.append(read_reply(state, ref, text) if sender.split('@')[-1] == broker['email'].split('@')[-1] or classify(text) == 'bounced' else
-                               {'ref': ref, 'broker': broker['name'], 'kind': 'stranger', 'answer': None, 'meaning': 'A reply came from ' + sender + ', which is not the broker\'s own address, so I changed nothing. Read it yourself; if it is theirs, paste it with "reply".'})
+                    text = str(message['Subject'] or '') + '\n' + (html.unescape(re.sub(r'<[^>]+>', ' ', body)) if part and part.get_content_subtype() == 'html' else body)
+                    sender_domain, broker_domain = email_domain(sender), email_domain(broker.get('email'))
+                    same_domain = bool(sender_domain and sender_domain == broker_domain)
+                    out.append(read_reply(state, ref, text) if same_domain or classify(text) == 'bounced' else
+                               {'ref': ref, 'broker': broker['name'], 'kind': 'stranger', 'answer': None, 'meaning': 'A reply came from ' + (sender or 'an unknown address') + ', which is not the broker\'s own address, so I changed nothing. Read it yourself; if it is theirs, paste it with "reply".'})
     except imaplib.IMAP4.error as problem:
         raise Oops('Your mailbox said no (' + str(problem)[:120] + '). It wants an app password, and mail-app access (IMAP) switched on in your email settings.')
     state['read'] = sorted(seen)
@@ -1039,10 +1069,15 @@ def chase(state):
         broker, waiting = state['brokers'][request['broker']], request['state'] in ('sent', 'acknowledged', 'answered')
         if waiting and request['due_at'] and request['due_at'] < now() and not request.get('reminded'):
             subject, body = reminder_letter(profile, broker, request['law'], request)
-            request['reminded'] = now()
-            log(request, 'Reminder written.')
-            out['reminders'].append({'ref': request['ref'], 'broker': broker['name'], 'to': broker['email'], 'subject': subject, 'body': body,
-                                     'draft': queue(state, profile, broker, request['ref'], 'reminder', subject, body)})
+            if broker.get('email'):
+                request['reminded'] = now()
+                log(request, 'Reminder written.')
+                out['reminders'].append({'ref': request['ref'], 'broker': broker['name'], 'to': broker['email'], 'subject': subject, 'body': body,
+                                         'draft': queue(state, profile, broker, request['ref'], 'reminder', subject, body)})
+            elif form_url(broker):
+                request.update(state='form', via='form', body=body, reminded=now())
+                log(request, 'Reminder placed on your forms page.')
+                out['reminders'].append({'ref': request['ref'], 'broker': broker['name'], 'form': form_url(broker), 'body': body})
             continue
         regulator, how = REGULATOR[request['law']]
         why = ('refused twice and ignored the final notice' if 'final_notice' in request['answers'] and request.get('notice_due', 0) < now() and request['state'] not in ('done', 'no_record') else
@@ -1066,13 +1101,13 @@ def routine(state, limit=20, send=False, read=False):
         done['notes'].append('The broker list was not refreshed: ' + (str(problem) or type(problem).__name__)[:120])
     done['letters_written'] = len(prepare(state, limit))
     prepare_forms(state, limit)
-    done['forms_waiting'] = sum(1 for r in state['requests'].values() if form_waiting(r))
     if read:
         try:
             done['notes'].append(str(len(inbox(state))) + ' new replies read from your mailbox.')
         except (Oops, OSError) as problem:
             done['notes'].append('Your mailbox was not read: ' + str(problem)[:200])
     chased = chase(state)
+    done['forms_waiting'] = sum(1 for r in state['requests'].values() if form_waiting(r))
     done['reminders_written'], done['complaints_ready'] = len(chased['reminders']), len(chased['complaints'])
     done['waiting_to_send'], done['send_page'], done['forms_page'] = len(unsent(state)), write_send_page(state), write_forms_page(state)
     if send:
@@ -1130,7 +1165,8 @@ TOOLS = [
 
 def record_sent(state, refs):
     if refs == ['all']:
-        refs, state['mail'] = [r['ref'] for r in state['requests'].values() if r['state'] == 'draft' and r.get('via') != 'form'], []
+        drafts = [r['ref'] for r in state['requests'].values() if r['state'] == 'draft' and r.get('via') != 'form']
+        return mark_sent(state, drafts) + clear_mail(state, lambda item: True)
     return mark_sent(state, refs)
 
 
@@ -1143,11 +1179,16 @@ def call_tool(name, args):
         'fdb_skip_brokers': lambda: skip_brokers(state, args.get('text', ''), str(args.get('undo', '')).strip().lower() in ('yes', 'true', '1')),
         'fdb_mark_sent': lambda: {'marked_sent': record_sent(state, [r.strip() for r in str(args.get('refs', '')).split(',') if r.strip()])},
         'fdb_read_reply': lambda: read_reply(state, str(args.get('ref', '')).strip(), args.get('text', '')),
-        'fdb_routine': lambda: routine(state, int(args.get('limit') or 20), read=str(args.get('read_inbox', '')).strip().lower() in ('yes', 'true', '1')), 'fdb_chase': lambda: {**chase(state), 'send_page': write_send_page(state)},
+        'fdb_routine': lambda: routine(state, int(args.get('limit') or 20), read=str(args.get('read_inbox', '')).strip().lower() in ('yes', 'true', '1')),
         'fdb_more': lambda: {'steps': more(state)}, 'fdb_apps': lambda: {'platforms': apps(state, args.get('text', ''))}, 'fdb_teach': lambda: teach(state, str(args.get('kind', '')).strip(), args.get('phrase', '')),
     }
     if name in simple:
         out = simple[name]()
+    elif name == 'fdb_chase':
+        out = chase(state)
+        out['send_page'] = write_send_page(state)
+        if any(item.get('form') for item in out['reminders']):
+            out['forms_page'] = write_forms_page(state)
     elif name == 'fdb_setup':
         out = dict(set_profile(state, args.get('name', ''), args.get('email', ''), args.get('city', ''), args.get('region', ''), args.get('country', ''), args.get('place', ''), args.get('email2', '')))
         if out['place'] == 'california':
@@ -1296,11 +1337,11 @@ def do_letters(state, limit=20, match=None, everything=False):
     print('\nTip: a separate free address just for this keeps their replies out of your real inbox.')
 
 
-def do_forms(state, limit=10):
-    made = prepare_forms(state, limit)
+def do_forms(state, limit=10, match=''):
+    prepare_forms(state, limit, match)
     waiting = [r for r in state['requests'].values() if form_waiting(r)]
     if not waiting:
-        print('\nNo form-only brokers waiting. Either you did them all, or run "brokers" first.')
+        print('\nNo form-only brokers' + (' matching "' + match + '"' if match else '') + ' waiting. Either you did them all, or run "brokers" first.')
         return
     print('\n' + str(len(waiting)) + ' brokers insist on their own form. Of course they do.')
     print('Open this page. It has each form and your details ready to paste:\n  ' + write_forms_page(state))
@@ -1335,9 +1376,11 @@ def do_chase(state):
     out = chase(state)
     if not out['reminders'] and not out['complaints']:
         print('\nNobody to chase today. Come back when they are late. They will be late.')
-    print(''.join('\nReminder for ' + item['broker'] + ' written.\n' for item in out['reminders']), end='')
-    if out['reminders']:
+    print(''.join('\nReminder for ' + item['broker'] + (' placed on your forms page.\n' if item.get('form') else ' written.\n') for item in out['reminders']), end='')
+    if any(item.get('to') for item in out['reminders']):
         print('\nSend the reminders from your send page, or run "send":\n  ' + write_send_page(state))
+    if any(item.get('form') for item in out['reminders']):
+        print('\nSubmit the form reminders from your forms page, then run "sent" with their references:\n  ' + write_forms_page(state))
     for item in out['complaints']:
         print('\n' + item['broker'] + ' ' + item['why'] + '.\nComplain to ' + item['regulator'] + '. ' + item['how'] + '\nInclude: ' + item['include'])
 
@@ -1404,7 +1447,7 @@ COMMANDS = [
     ('skip', 'never write to brokers whose name contains this text', [('text', {}), ('--undo', dict(action='store_true', help='stop skipping them'))]),
     ('noid', 'a form demanded your ID: carry the request on without it', [('ref', {})]),
     ('send', 'send the drafts from your own mailbox', [('--limit', dict(type=int, default=20))]),
-    ('forms', 'brokers with no email: their form and your details, ready to paste', [('--limit', dict(type=int, default=10))]),
+    ('forms', 'brokers with no email: their form and your details, ready to paste', [('--limit', dict(type=int, default=10)), ('--match', dict(default='', help='only brokers whose name contains this text'))]),
     ('update-list', '(maintainers) write the bundled brokers.json', [('file', dict(nargs='?', default=str(BUNDLED_LIST))), ('--from', dict(dest='files', action='append', default=[], metavar='KEY=FILE', help='a registry file downloaded by hand, for example or=oregon.csv'))]),
     ('sent', 'record that you sent drafts yourself', [('refs', dict(nargs='+', help='references, or "all"'))]),
     ('reply', 'read a broker reply and get your answer', [('ref', dict(nargs='?', help='the req-... reference; leave out if the reply contains it')), ('file', dict(nargs='?', help='file with the reply text; otherwise paste it'))]),
@@ -1477,7 +1520,7 @@ def main(argv=None):
         'setup': lambda: do_setup(state), 'brokers': lambda: do_import(state), 'chase': lambda: do_chase(state), 'status': lambda: show(status(state)), 'more': lambda: do_more(state),
         'add': lambda: print('Added ' + add_broker(state, args.name, args.email, args.website)),
         'letters': lambda: do_letters(state, args.limit, args.match, args.everything), 'apps': lambda: show(apps(state, args.text)), 'find': lambda: do_find(state, args.text), 'skip': lambda: do_skip(state, args.text, args.undo),
-        'noid': lambda: do_noid(state, args.ref), 'send': lambda: do_send(state, args.limit), 'forms': lambda: do_forms(state, args.limit),
+        'noid': lambda: do_noid(state, args.ref), 'send': lambda: do_send(state, args.limit), 'forms': lambda: do_forms(state, args.limit, args.match),
         'sent': lambda: print('Marked as sent: ' + (', '.join(record_sent(state, args.refs)) or 'nothing')), 'reply': lambda: do_reply(state, args.ref, args.file), 'auto': lambda: do_auto(state, args.limit, args.send, args.inbox), 'inbox': lambda: do_inbox(state),
         'teach': lambda: print('Learned. Rules you taught it: ' + str(teach(state, args.kind, args.phrase)['rules_you_taught']) + '. Run "share" to give them to everyone.'),
         'share': lambda: print('\n'.join(share(state)) or 'Nothing taught yet.'),
