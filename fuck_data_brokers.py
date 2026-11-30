@@ -536,7 +536,7 @@ FREE_MAIL = {'gmail.com': 'smtp.gmail.com', 'googlemail.com': 'smtp.gmail.com', 
              'live.com': 'smtp-mail.outlook.com', 'yahoo.com': 'smtp.mail.yahoo.com', 'icloud.com': 'smtp.mail.me.com', 'me.com': 'smtp.mail.me.com'}
 SMTP_HELP = ('Sending from here uses your own free mailbox. Create an "app password" in your email account\'s security settings '
              '(the provider needs two-step sign-in turned on first), then run "send" and paste it when asked. It is never saved. '
-             'For a provider this tool does not know, set FDB_SMTP_HOST. No app password? Use the send page instead; it needs nothing.')
+             'For a provider this tool does not know, set FDB_SMTP_HOST (and FDB_SMTP_PORT=465 if it only takes encrypted connections there). No app password? Use the send page instead; it needs nothing.')
 
 
 def smtp_host(profile):
@@ -632,8 +632,11 @@ def smtp_send(profile, items, password=None, sent=lambda item: None):
     if not smtp_host(profile):
         raise Oops(SMTP_HELP)
     host, port = smtp_host(profile), int(os.environ.get('FDB_SMTP_PORT') or 587)
-    with smtplib.SMTP(host, port, local_hostname='localhost', timeout=60) as server:  # your computer's name is never given; outlook.com also refuses some names
-        server.starttls(context=ssl.create_default_context())
+    context, implicit = ssl.create_default_context(), port == 465 or os.environ.get('FDB_SMTP_SSL') == '1'  # 465 is encrypted from the first byte (SMTPS); 587 upgrades with STARTTLS
+    with (smtplib.SMTP_SSL(host, port, local_hostname='localhost', timeout=60, context=context) if implicit
+          else smtplib.SMTP(host, port, local_hostname='localhost', timeout=60)) as server:  # your computer's name is never given; outlook.com also refuses some names
+        if not implicit:
+            server.starttls(context=context)
         server.login(os.environ.get('FDB_SMTP_USER') or profile['email'], password or os.environ.get('FDB_SMTP_PASS') or '')
         for number, item in enumerate(items):
             if number:

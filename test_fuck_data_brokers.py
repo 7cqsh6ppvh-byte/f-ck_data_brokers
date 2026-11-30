@@ -46,7 +46,7 @@ class Case(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         os.environ['FDB_HOME'] = self.folder.name
-        for key in ('FDB_SMTP_HOST', 'FDB_SMTP_PASS', 'FDB_SMTP_USER'):
+        for key in ('FDB_SMTP_HOST', 'FDB_SMTP_PASS', 'FDB_SMTP_USER', 'FDB_SMTP_PORT', 'FDB_SMTP_SSL'):
             os.environ.pop(key, None)
         self.state = fdb.load()
         # The tests build their own lists; the platform file shipped with the tool is used only by the tests that say so.
@@ -502,7 +502,7 @@ class Case(unittest.TestCase):
 
     def mail_server(self, fail_after=None):
         """A stand-in for the mail provider: records what the tool does with it and sends nothing anywhere."""
-        seen = {'messages': [], 'tls': None, 'login': None, 'host': None}
+        seen = {'messages': [], 'tls': None, 'login': None, 'host': None, 'implicit': False}
 
         class Server:
             def __init__(self, host, port, local_hostname=None, timeout=None):
@@ -525,7 +525,31 @@ class Case(unittest.TestCase):
                     raise fdb.smtplib.SMTPServerDisconnected('connection lost')
                 seen['messages'].append(message)
 
-        return seen, mock.patch.object(fdb.smtplib, 'SMTP', Server), mock.patch.object(fdb.time, 'sleep', lambda seconds: None)
+        class Implicit(Server):  # SMTPS: encrypted from the first byte, so the server offers no STARTTLS
+            def __init__(self, host, port, local_hostname=None, timeout=None, context=None):
+                super().__init__(host, port, local_hostname, timeout)
+                seen['tls'], seen['implicit'] = context, True
+
+            def starttls(self, context=None):
+                raise fdb.smtplib.SMTPNotSupportedError('STARTTLS extension not supported by server.')
+
+        return seen, mock.patch.multiple(fdb.smtplib, SMTP=Server, SMTP_SSL=Implicit), mock.patch.object(fdb.time, 'sleep', lambda seconds: None)
+
+    def test_port_465_is_encrypted_from_the_first_byte(self):
+        """Self-hosted mail often takes letters only on 465 (implicit TLS, SMTPS); FDB_SMTP_SSL=1 asks for it on any other port."""
+        fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.org', '', '', '', 'other')
+        fdb.import_registry(self.state, REGISTRY)
+        fdb.prepare(self.state, 2)
+        for settings, port in (({'FDB_SMTP_PORT': '465'}, 465), ({'FDB_SMTP_PORT': '2465', 'FDB_SMTP_SSL': '1'}, 2465)):
+            seen, server, no_wait = self.mail_server()
+            with server, no_wait, mock.patch.dict(os.environ, {'FDB_SMTP_HOST': 'mail.example.org', **settings}):
+                fdb.send_all(self.state, 1, 'app-password-for-test')
+            self.assertEqual(seen['host'], ('mail.example.org', port))
+            self.assertTrue(seen['implicit'])
+            self.assertEqual(seen['tls'].verify_mode, ssl.CERT_REQUIRED, 'the server is checked before the password is given')
+            self.assertTrue(seen['tls'].check_hostname)
+            self.assertEqual(seen['login'], ('avery@example.org', 'app-password-for-test'))
+            self.assertEqual(len(seen['messages']), 1)
 
     def test_sending_goes_through_an_encrypted_checked_connection_and_records_each_letter(self):
         fdb.set_profile(self.state, 'Avery Exampleton', 'avery@gmail.com', 'Sampleville', 'CA', 'USA', 'california')
