@@ -17,8 +17,10 @@ on:
     paths: [more_brokers.json, platforms.json]
   workflow_dispatch:
 
+# main is protected, and the job's own token may not push to it. The list is pushed with a deploy key kept in the
+# list-jobs environment, which only a run on main can open.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: broker-list
@@ -27,10 +29,12 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment: list-jobs
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
+          ssh-key: ${{ secrets.LIST_DEPLOY_KEY }}
           persist-credentials: true
       - uses: actions/setup-python@v7
         with:

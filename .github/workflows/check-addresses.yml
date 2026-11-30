@@ -16,8 +16,10 @@ on:
     - cron: '47 5 * * *'
   workflow_dispatch:
 
+# main is protected, and the job's own token may not push to it. The list is pushed with a deploy key kept in the
+# list-jobs environment, which only a run on main can open. That push also starts "Find new data brokers".
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: broker-list
@@ -26,10 +28,12 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    environment: list-jobs
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
+          ssh-key: ${{ secrets.LIST_DEPLOY_KEY }}
           persist-credentials: true
       - uses: actions/setup-python@v7
         with:
