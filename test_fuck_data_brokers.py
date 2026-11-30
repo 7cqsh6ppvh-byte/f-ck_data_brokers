@@ -732,6 +732,27 @@ class Case(unittest.TestCase):
         self.assertEqual(counts['from'], 'the list shipped with this tool')
         self.assertGreater(len(self.state['brokers']), 100)
 
+    def test_a_company_merged_or_left_out_later_leaves_a_copy_of_the_list_made_before(self):
+        self.person('california')
+        self.state['brokers'] = {key: {'name': name, 'email': 'privacy@' + key + '.example.com', 'website': ''}
+                                 for key, name in (('ca-1', 'Alpha Data'), ('tx-2', 'Alpha Data Marketing'), ('tx-3', 'Beta Data Corp'), ('or-data-4', 'Gamma Tax Office'))}
+        written = {r['broker']: r for r in fdb.prepare(self.state, 10)}
+        fdb.mark_sent(self.state, [written['tx-3']['ref']])  # written to before the list learned Beta is Alpha's copy
+        later = {'ca-1': {'name': 'Alpha Data', 'email': 'privacy@ca-1.example.com', 'website': ''},
+                 'tx-2': {'name': 'Alpha Data Marketing', 'email': 'privacy@ca-1.example.com', 'website': '', 'same_as': 'ca-1'},
+                 'tx-3': {'name': 'Beta Data Corp', 'email': 'privacy@tx-3.example.com', 'website': '', 'same_as': 'ca-5'},
+                 'ca-5': {'name': 'Beta Data', 'email': 'privacy@ca-5.example.com', 'website': ''},
+                 'or-data-4': {'name': 'Gamma Tax Office', 'email': 'privacy@or-data-4.example.com', 'website': ''}}
+        with mock.patch.object(fdb, 'gather', return_value=({'brokers': later, 'sources': {}}, [])), \
+                mock.patch.object(fdb, 'corrections', return_value={'left_out': {'or-data-4': {'why': 'a tax office'}}}):
+            counts = fdb.load_brokers(self.state)
+        self.assertEqual(counts['dropped'], 2)
+        self.assertNotIn('tx-2', self.state['brokers'], 'the second copy of Alpha is gone, and so is its unsent letter')
+        self.assertNotIn('or-data-4', self.state['brokers'])
+        self.assertEqual({r['broker'] for r in self.state['requests'].values()}, {'ca-1', 'tx-3'})
+        self.assertEqual(self.state['brokers']['tx-3']['same_as'], 'ca-5', 'a letter that went out keeps its broker, for the replies')
+        self.assertEqual(fdb.prepare(self.state, 10), [], 'Beta was asked through its other copy; nobody gets a second letter')
+
     def test_an_ai_cannot_send_without_the_persons_app_password(self):
         self.person()
         fdb.prepare(self.state, 1)

@@ -460,7 +460,29 @@ def load_brokers(state):
         raise Oops('Could not reach any registry and there is no bundled list. Check your connection and try again.')
     live = [source for source in SOURCES if source['url']]
     where = 'the live registry and the list shipped with this tool' if len(problems) < len(live) else 'the list shipped with this tool'
-    return {**take(state, found), 'from': where}
+    taken = take(state, found)
+    gone = {key: broker.get('same_as', '') for key, broker in data['brokers'].items() if broker.get('same_as')}
+    gone.update({key: '' for key in corrections().get('left_out', {}) if key not in gone})
+    return {**taken, 'dropped': forget(state, gone), 'from': where}
+
+
+def forget(state, gone):
+    """A company found to be one already listed, or left out on purpose, after your copy of the list was made leaves
+    your copy too, so it is not written to twice. A letter for it not yet sent is thrown away. One that already went out
+    keeps the broker's record, for its replies, and marks the company it is one with as asked."""
+    dropped = 0
+    for key, same in sorted(gone.items()):
+        if key not in state['brokers']:
+            continue
+        for ref in [ref for ref, r in state['requests'].items() if r['broker'] == key and r['state'] == 'draft' and not r['sent_at']]:
+            del state['requests'][ref]
+        if any(r['broker'] == key for r in state['requests'].values()):
+            if same:
+                state['brokers'][key]['same_as'] = same
+        else:
+            del state['brokers'][key]
+            dropped += 1
+    return dropped
 
 
 def add_broker(state, name, email, website=''):
@@ -723,6 +745,7 @@ def prepare(state, limit=20, match='', forms=False, everything=False):
     profile, law = need_profile(state), law_of(state)
     # A broker that said "done" or "nothing here" is asked again after AGAIN_DAYS: they buy the same data again. No law sets the number.
     asked = {r['broker'] for r in state['requests'].values() if forms or r['state'] not in ('done', 'no_record') or r['sent_at'] > now() - AGAIN_DAYS * DAY}
+    asked |= {state['brokers'][key].get('same_as') for key in asked if key in state['brokers']} - {None}  # a letter to one copy of a company asks the company
     skipped, want, made = set(state.get('skip', [])), str(match or '').strip().lower(), []
     for key, broker in sorted(state['brokers'].items(), key=lambda item: item[1]['name'].lower()):
         if len(made) >= limit:
