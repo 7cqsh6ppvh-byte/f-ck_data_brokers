@@ -1,1 +1,6 @@
-[]
+[
+ ["received", "please allow sufficient time for our team to verify"],
+ ["received", "your request will still be reviewed"],
+ ["received", "your request has been successfully submitted"],
+ ["use_form", "you must fill out the following form"]
+]
