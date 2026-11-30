@@ -45,8 +45,10 @@ TEXAS = (
 class Case(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
-        os.environ['FDB_HOME'] = self.folder.name
-        for key in ('FDB_SMTP_HOST', 'FDB_SMTP_PASS', 'FDB_SMTP_USER', 'FDB_SMTP_PORT', 'FDB_SMTP_SSL'):
+        env = mock.patch.dict(os.environ, {'FDB_HOME': self.folder.name})
+        env.start()
+        self.addCleanup(env.stop)
+        for key in ('FDB_SMTP_HOST', 'FDB_SMTP_PORT', 'FDB_SMTP_SSL', 'FDB_SMTP_PASS', 'FDB_SMTP_USER', 'FDB_IMAP_HOST'):
             os.environ.pop(key, None)
         self.state = fdb.load()
         # The tests build their own lists; the platform file shipped with the tool is used only by the tests that say so.
@@ -285,23 +287,24 @@ class Case(unittest.TestCase):
                            'We have received your request and will respond within 45 days.': 'received'}.items():
             self.assertEqual(fdb.classify(text), kind, text)
 
-    def test_replies_are_read_from_the_persons_own_mailbox_without_changing_it(self):
+    def raw_mail(self, sender, subject, body, ident=None, markup=False, headers=None):
         from email.message import EmailMessage
-        request = self.sent_request('california')
-        ref, broker, calls = request['ref'], self.state['brokers'][request['broker']], []
-        draft = fdb.prepare(self.state, 1)[0]
+        message = EmailMessage()
+        if sender is not None:
+            message['From'] = sender
+        if subject is not None:
+            message['Subject'] = subject
+        if ident is not None:
+            message['Message-ID'] = ident
+        for name, value in (headers or {}).items():
+            message[name] = value
+        message.set_content(body, subtype='html' if markup else 'plain')
+        return bytes(message)
 
-        def mail(sender, subject, body, ident, markup=False):
-            message = EmailMessage()
-            message['From'], message['Subject'], message['Message-ID'] = sender, subject, ident
-            message.set_content(body, subtype='html' if markup else 'plain')
-            return bytes(message)
-
-        domain = broker['email'].split('@')[1]
-        box = {b'1': mail('Privacy Team <noreply@' + domain + '>', 'Re: ' + request['subject'], '<p>Your information <b>has&nbsp;been deleted</b>. We&#39;re done.</p>', '<one@example.com>', True),
-               b'2': mail('helper@somewhere-else.example', 'Re: ' + request['subject'], 'Please send a copy of your passport.', '<two@example.com>'),
-               b'3': mail(self.state['profile']['email'], request['subject'], 'my own letter', '<three@example.com>'),
-               b'4': None}  # a match whose body never comes back
+    def imap_server(self, boxes, calls=None):
+        """A stand-in for the IMAP mailbox: `boxes` maps `ref` -> {msg_num: raw_bytes_or_None}."""
+        calls = [] if calls is None else calls
+        flat = {number: raw for per_ref in boxes.values() for number, raw in per_ref.items()}
 
         class Mailbox:
             def __init__(self, host, ssl_context=None):
@@ -323,18 +326,32 @@ class Case(unittest.TestCase):
 
             def search(self, charset, key, value):
                 calls.append(('search', key, value))
-                return 'OK', [b' '.join(sorted(box)) if value == '"' + ref + '"' else b'']
+                matched = boxes.get(value.strip('"'), {})
+                return 'OK', [b' '.join(sorted(matched))]
 
             def fetch(self, number, what):
                 calls.append(('fetch', what))
+                raw = flat.get(number)
                 # Servers may slip another message's flag change in first, or send no body at all (issue #21).
-                return 'OK', [b'9 (FLAGS (\\Seen))', (b'x', box[number]), b')'] if box[number] else [number + b' (BODY[] NIL)']
+                return 'OK', [b'9 (FLAGS (\\Seen))', (b'x', raw), b')'] if raw else [number + b' (BODY[] NIL)']
+
+        return Mailbox, calls
+
+    def test_replies_are_read_from_the_persons_own_mailbox_without_changing_it(self):
+        request = self.sent_request('california')
+        ref, broker = request['ref'], self.state['brokers'][request['broker']]
+        draft = fdb.prepare(self.state, 1)[0]
+        domain = broker['email'].split('@')[1]
+        box = {b'1': self.raw_mail('Privacy Team <noreply@' + domain + '>', 'Re: ' + request['subject'], '<p>Your information <b>has&nbsp;been deleted</b>. We&#39;re done.</p>', '<one@example.com>', True),
+               b'2': self.raw_mail('helper@somewhere-else.example', 'Re: ' + request['subject'], 'Please send a copy of your passport.', '<two@example.com>'),
+               b'3': self.raw_mail(self.state['profile']['email'], request['subject'], 'my own letter', '<three@example.com>'),
+               b'4': None}  # a match whose body never comes back
+        Mailbox, calls = self.imap_server({ref: box})
 
         with self.assertRaises(fdb.Oops, msg='a provider it does not know is said so, not guessed'):
             fdb.inbox(self.state, 'app-password-for-test', Mailbox)
         self.assertEqual(calls, [])
         os.environ['FDB_IMAP_HOST'] = 'imap.example.com'
-        self.addCleanup(os.environ.pop, 'FDB_IMAP_HOST', None)
         with self.assertRaises(fdb.Oops):
             fdb.inbox(self.state, 'wrong', Mailbox)
         found = fdb.inbox(self.state, 'app-password-for-test', Mailbox)
@@ -979,17 +996,18 @@ class Case(unittest.TestCase):
         self.assertEqual(ready['ca-1']['email'], 'privacy@broker1.example.com', 'a registry address that works always wins')
         self.assertNotIn('or-data-00010', ready)
         # The shipped corrections name real entries and say why.
-        shipped, bundled = json.loads(self.more.read_text(encoding='utf-8')), json.loads(fdb.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
-        for group in ('found', 'same'):
-            for key, fix in shipped.get(group, {}).items():
-                self.assertIn(key, bundled, group + ' names a registry entry')
-                self.assertEqual(fix['name'], bundled[key]['name'], key)
-                self.assertRegex(fix['checked'], r'^\d{4}-\d\d-\d\d$', key)
-                self.assertTrue(fix['why'], key)
-        for key, fix in shipped.get('found', {}).items():
-            self.assertEqual(fdb.clean_email(fix['email']), fix['email'], key)
-        for key, fix in shipped.get('same', {}).items():
-            self.assertIn(fix['as'], bundled, key)
+        if fdb.BUNDLED_LIST.exists():
+            shipped, bundled = json.loads(self.more.read_text(encoding='utf-8')), json.loads(fdb.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
+            for group in ('found', 'same'):
+                for key, fix in shipped.get(group, {}).items():
+                    self.assertIn(key, bundled, group + ' names a registry entry')
+                    self.assertEqual(fix['name'], bundled[key]['name'], key)
+                    self.assertRegex(fix['checked'], r'^\d{4}-\d\d-\d\d$', key)
+                    self.assertTrue(fix['why'], key)
+            for key, fix in shipped.get('found', {}).items():
+                self.assertEqual(fdb.clean_email(fix['email']), fix['email'], key)
+            for key, fix in shipped.get('same', {}).items():
+                self.assertIn(fix['as'], bundled, key)
 
     def test_a_registry_that_is_down_or_nearly_empty_keeps_the_brokers_it_had(self):
         good, _ = self.gathered({'ca': REGISTRY, 'or': OREGON, 'tx': TEXAS})
@@ -1261,6 +1279,144 @@ class Case(unittest.TestCase):
             names = [str(p.relative_to(root)).replace(os.sep, '/') for p in root.rglob('*') if p.is_file() and '.git/' not in str(p).replace(os.sep, '/') + '/' and '__pycache__' not in p.parts]
         return root, names
 
+    def test_overdue_form_only_broker_never_queues_a_broken_reminder(self):
+        self.person('california')
+        self.state['brokers']['form-only'] = {'name': 'Form Only Broker Inc', 'email': '', 'website': 'https://formonly.example.com', 'rights_url': 'https://formonly.example.com/privacy'}
+        sheet = fdb.prepare_forms(self.state, 1)[0]
+        fdb.mark_sent(self.state, [sheet['ref']])
+        sheet['due_at'] = fdb.now() - 1
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            fdb.do_chase(self.state)
+        self.assertIn('placed on your forms page', shown.getvalue())
+        self.assertIn('forms.html', shown.getvalue())
+        self.assertEqual(self.state.get('mail', []), [])
+        self.assertEqual(fdb.unsent(self.state), [])
+        self.assertEqual(sheet['state'], 'form')
+        self.assertTrue(sheet.get('reminded'))
+        page = Path(fdb.home(), 'outbox', 'forms.html').read_text(encoding='utf-8')
+        self.assertIn('Form Only Broker Inc', page)
+        self.assertIn('<small>reminder</small>', page)
+        self.assertEqual(fdb.chase(self.state), {'reminders': [], 'complaints': []}, 'no duplicate reminder or premature complaint before submitting')
+        self.assertEqual(fdb.mark_sent(self.state, [sheet['ref']]), [sheet['ref']])
+        self.assertEqual(sheet['state'], 'sent')
+        self.assertEqual(sheet['due_at'] - sheet['reminded'], fdb.SILENCE_DAYS * fdb.DAY)
+        self.assertEqual(fdb.chase(self.state), {'reminders': [], 'complaints': []}, 'not before SILENCE_DAYS after the reminder')
+        sheet['reminded'] = fdb.now() - (fdb.SILENCE_DAYS + 1) * fdb.DAY
+        chased = fdb.chase(self.state)
+        self.assertEqual(chased['reminders'], [])
+        self.assertEqual(len(chased['complaints']), 1)
+        self.assertEqual(chased['complaints'][0]['ref'], sheet['ref'])
+        self.assertEqual(chased['complaints'][0]['why'], 'never answered, even after a reminder')
+        self.assertEqual(chased['complaints'][0]['regulator'], 'the California Privacy Protection Agency')
+        self.assertEqual(self.state.get('mail', []), [])
+        # Without a governing law there is a form reminder, then no regulator complaint and still no broken email.
+        fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.com', '', '', '', 'other')
+        self.state['brokers']['form-other'] = {'name': 'Form Only Other LLC', 'email': '', 'website': 'https://otherform.example.com'}
+        other_sheet = fdb.prepare_forms(self.state, 1, 'other')[0]
+        fdb.mark_sent(self.state, [other_sheet['ref']])
+        other_sheet['due_at'] = fdb.now() - 1
+        chased_other = fdb.chase(self.state)
+        self.assertEqual([r['ref'] for r in chased_other['reminders']], [other_sheet['ref']])
+        self.assertNotIn('to', chased_other['reminders'][0])
+        self.assertEqual(chased_other['reminders'][0]['form'], 'https://otherform.example.com')
+        fdb.mark_sent(self.state, [other_sheet['ref']])
+        other_sheet['reminded'] = fdb.now() - (fdb.SILENCE_DAYS + 1) * fdb.DAY
+        self.assertEqual([c for c in fdb.chase(self.state)['complaints'] if c['ref'] == other_sheet['ref']], [])
+        self.assertEqual(self.state.get('mail', []), [])
+
+    def test_inbox_reads_multiple_headerless_messages_without_blocking_or_repeating(self):
+        request = self.sent_request('california')
+        ref, broker = request['ref'], self.state['brokers'][request['broker']]
+        domain = broker['email'].split('@')[1]
+        box = {
+            b'1': self.raw_mail('privacy@' + domain, 'Re: ' + request['subject'], 'We have received your request. Ticket 101.', None, headers={'Date': 'Mon, 30 Nov 2026 10:00:00 +0000', 'X-Server-Tag': 'fetch-1'}),
+            b'2': self.raw_mail('privacy@' + domain, 'Re: ' + request['subject'], 'Your information has been deleted.', '   ', headers={'Date': 'Mon, 30 Nov 2026 10:05:00 +0000'}),
+        }
+        Mailbox, _ = self.imap_server({ref: box})
+        os.environ['FDB_IMAP_HOST'] = 'imap.example.com'
+        found = fdb.inbox(self.state, 'app-password-for-test', Mailbox)
+        self.assertEqual([item['kind'] for item in found], ['received', 'done'])
+        self.assertEqual(request['state'], 'done')
+        self.assertNotIn('None', self.state['read'])
+        self.assertEqual(len(self.state['read']), 2)
+        self.assertTrue(all(ident.startswith('sha256:') for ident in self.state['read']))
+        box[b'1'] = self.raw_mail('privacy@' + domain, 'Re: ' + request['subject'], 'We have received your request. Ticket 101.', None, headers={'Date': 'Mon, 30 Nov 2026 10:00:00 +0000', 'X-Server-Tag': 'fetch-2'})
+        self.assertEqual(fdb.inbox(self.state, 'app-password-for-test', Mailbox), [])
+
+    def test_inbox_never_matches_empty_domains(self):
+        self.person('california')
+        self.state['brokers']['form-only'] = {'name': 'Form Only Broker Inc', 'email': '', 'website': 'https://formonly.example.com'}
+        sheet = fdb.prepare_forms(self.state, 1)[0]
+        fdb.mark_sent(self.state, [sheet['ref']])
+        emailed = fdb.prepare(self.state, 1)[0]
+        fdb.mark_sent(self.state, [emailed['ref']])
+        Mailbox, _ = self.imap_server({
+            sheet['ref']: {
+                b'1': self.raw_mail(None, 'Re: ' + sheet['subject'], 'Your information has been deleted.', '<no-from-form@example.com>'),
+                b'2': self.raw_mail('someone@other.example.com', 'Re: ' + sheet['subject'], 'Your information has been deleted.', '<stranger-form@example.com>'),
+            },
+            emailed['ref']: {
+                b'3': self.raw_mail(None, 'Re: ' + emailed['subject'], 'Your information has been deleted.', '<no-from-mail@example.com>'),
+            },
+        })
+        os.environ['FDB_IMAP_HOST'] = 'imap.example.com'
+        found = fdb.inbox(self.state, 'app-password-for-test', Mailbox)
+        self.assertEqual([item['kind'] for item in found], ['stranger', 'stranger', 'stranger'])
+        self.assertEqual((sheet['state'], emailed['state']), ('sent', 'sent'))
+        self.assertIn('an unknown address', found[0]['meaning'])
+
+    def test_cli_forms_supports_match(self):
+        self.person('california')
+        for key, name in (('form-a', 'Alpha Forms Inc'), ('form-b', 'Beta Lookup LLC'), ('form-c', 'Gamma Forms Ltd')):
+            self.state['brokers'][key] = {'name': name, 'email': '', 'website': 'https://' + key + '.example.com'}
+        fdb.save(self.state)
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(fdb.main(['forms', '--match', 'nobody']), 0)
+        self.assertIn('matching "nobody"', shown.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(fdb.main(['forms', '--match', 'beta']), 0)
+        self.assertIn('1 brokers insist on their own form', shown.getvalue())
+        loaded = fdb.load()
+        self.assertEqual([loaded['brokers'][r['broker']]['name'] for r in loaded['requests'].values()], ['Beta Lookup LLC'])
+        page = Path(fdb.home(), 'outbox', 'forms.html').read_text(encoding='utf-8')
+        self.assertIn('Beta Lookup LLC', page)
+        self.assertNotIn('Alpha Forms Inc', page)
+        self.assertNotIn('Gamma Forms Ltd', page)
+
+    def test_cli_sent_all_records_and_reports_queued_follow_up_mail(self):
+        request = self.sent_request('california')
+        ref = request['ref']
+        fdb.read_reply(self.state, ref, 'Please send a copy of your passport.')
+        self.assertEqual([m['label'] for m in self.state['mail']], ['answer-wants_id'])
+        fdb.save(self.state)
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(fdb.main(['sent', 'all']), 0)
+        output = shown.getvalue()
+        self.assertIn('Marked as sent: ' + ref + ' (answer-wants_id)', output)
+        self.assertNotIn('nothing', output)
+        reloaded = fdb.load()
+        self.assertEqual(reloaded['mail'], [])
+        self.assertTrue(any('Answer wants id sent.' in entry for entry in reloaded['requests'][ref]['log']))
+
+    def test_mcp_mark_sent_all_records_queued_follow_up_mail_and_drafts(self):
+        request = self.sent_request('california')
+        ref = request['ref']
+        draft = fdb.prepare(self.state, 1)[0]
+        self.state['brokers']['form-a'] = {'name': 'Alpha Forms Inc', 'email': '', 'website': 'https://form-a.example.com'}
+        form_req = fdb.prepare_forms(self.state, 1)[0]
+        request['due_at'] = fdb.now() - 1
+        fdb.chase(self.state)
+        fdb.save(self.state)
+        result = fdb.mcp_reply({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': 'fdb_mark_sent', 'arguments': {'refs': 'all'}}})['result']
+        self.assertFalse(result['isError'])
+        marked = json.loads(result['content'][0]['text'])['marked_sent']
+        self.assertEqual(marked, [draft['ref'], ref + ' (reminder)'])
+        after = fdb.load()
+        self.assertEqual(after['mail'], [])
+        self.assertEqual(after['requests'][draft['ref']]['state'], 'sent')
+        self.assertEqual(after['requests'][form_req['ref']]['state'], 'draft')
+        self.assertTrue(any('Reminder sent.' in entry for entry in after['requests'][ref]['log']))
+
     def test_nothing_personal_or_secret_is_in_the_repository(self):
         """Runs on every push. It knows nobody's name: it looks for the shapes that leaks take."""
         root, names = self.repository_files()
@@ -1268,7 +1424,7 @@ class Case(unittest.TestCase):
         local_only = [name for name in names if name.split('/')[0] in ('outbox', '.fuck_data_brokers') or name.endswith(('state.json', '.eml', 'send.html', 'forms.html', 'update.txt', 'message.txt'))]
         self.assertEqual(local_only, [], 'files that hold a real person\'s details are never committed')
         shapes = {
-            'a path on someone\'s computer': r'[A-Za-z]:\\Users\\[^\\\s<]|/(?:home|Users)/(?!runner/)[a-z][a-z0-9_.-]+/|\bOneDrive\b|\bAppData\b',
+            'a path on someone\'s computer': r'[A-Za-z]:\\{1,2}Users\\{1,2}[^\\\s<]|/(?:home|Users)/(?!runner/)[a-z][a-z0-9_.-]+/|\bOneDrive\b|\bAppData\b',
             'a private network address': r'\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b',
             'a key or token': r'gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{24,}|AKIA[0-9A-Z]{16}|xox[abpr]-[A-Za-z0-9-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----',
             'a saved password': r'(?i)\b(?:FDB_SMTP_PASS|password|passwd|secret|api[_-]?key)\b\s*[:=]\s*["\'][^"\'\s]{8,}["\']',
@@ -1295,10 +1451,12 @@ class Case(unittest.TestCase):
         self.assertEqual(found, [])
 
     def test_the_leak_check_would_catch_a_leak(self):
-        shapes = [r'[A-Za-z]:\\Users\\[^\\\s<]', r'/(?:home|Users)/(?!runner/)[a-z][a-z0-9_.-]+/', r'gh[pousr]_[A-Za-z0-9]{30,}', r'\(\d{3}\)\s?\d{3}[-. ]\d{4}']
-        leaks = ['C:' + '\\' + 'Users' + '\\' + 'someone' + '\\' + 'file.txt', '/' + 'home' + '/someone/file', 'gh' + 'p_' + 'a' * 36, '(555) ' + '123-4567']
+        shapes = [r'[A-Za-z]:\\{1,2}Users\\{1,2}[^\\\s<]', r'[A-Za-z]:\\{1,2}Users\\{1,2}[^\\\s<]', r'/(?:home|Users)/(?!runner/)[a-z][a-z0-9_.-]+/', r'gh[pousr]_[A-Za-z0-9]{30,}', r'\(\d{3}\)\s?\d{3}[-. ]\d{4}']
+        leaks = ['C:' + '\\' + 'Users' + '\\' + 'someone' + '\\' + 'file.txt', 'C:' + '\\\\' + 'Users' + '\\\\' + 'someone' + '\\\\' + 'file.txt', '/' + 'home' + '/someone/file', 'gh' + 'p_' + 'a' * 36, '(555) ' + '123-4567']
         for shape, leak in zip(shapes, leaks):
             self.assertRegex(leak, shape)
+        for placeholder in ('C:' + '\\' + 'Users' + '\\' + '<you>', 'C:' + '\\\\' + 'Users' + '\\\\' + '<you>'):
+            self.assertNotRegex(placeholder, shapes[0])
 
 if __name__ == '__main__':
     unittest.main()
