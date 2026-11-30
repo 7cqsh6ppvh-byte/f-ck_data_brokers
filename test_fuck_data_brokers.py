@@ -243,6 +243,17 @@ class Case(unittest.TestCase):
             'Your request has been successfully submitted. Your Request ID is shown below.': 'received',
             'If you are asking us to delete your personal data, we can confirm that we will delete all personal data associated with your email.': 'received',
         }
+        # And what those wider rules must leave alone: "we could not find you" followed by a demand is still the demand, so it
+        # gets its answer; thanks for a form is a receipt; a contact form in a footer is not a demand; a deletion is still done.
+        replies = {
+            'We were unable to locate any records matching the information you provided. Please provide your date of birth and current address so we can search again.': 'wants_details',
+            'We could not locate any records for you. To proceed, please send a copy of your government-issued ID.': 'wants_id',
+            'We have processed your request. Unfortunately we could not find you; please provide your date of birth.': 'wants_details',
+            'Thank you for completing our request form. Your ticket number is 12345.': 'received',
+            'We have received your request and will respond within 45 days. Please do not reply to this email; for questions please use our contact form.': 'received',
+            'You can use the form on our website or reply to this email, whichever you prefer. We have received your request.': 'received',
+            'We have processed your request. Your data has been deleted. We could not find you on our marketing list.': 'done',
+        }
         for text, kind in replies.items():
             self.assertEqual(fdb.classify(text), kind, text)
 
