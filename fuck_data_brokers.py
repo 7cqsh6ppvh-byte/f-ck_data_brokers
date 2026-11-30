@@ -952,6 +952,33 @@ def find_ref(state, text):
     return ''
 
 
+# Replies quote the letter they answer, and our letters name the very outcomes the rules look for: "the specific reason
+# any part of this request is declined", "if you hold no record matching the details", "you have asked for an identity
+# document". Read as the broker's words, a quoted reminder closes a request that is still open and a quoted answer counts
+# as a second refusal. So every sentence the tool writes on a request is taken out of the reply before it is read.
+def our_letters(state, request):
+    """Everything this tool writes on a request, in its current words, the way a broker would quote it back."""
+    profile, broker, law, ref = state['profile'], state['brokers'][request['broker']], request['law'], request['ref']
+    letters = [request['subject'], request['body'], form_text(profile, law, ref), ID_WALL]
+    letters += [first_letter(profile, broker, law, ref, everything)[1] for everything in (None, True, False)]
+    if request.get('sent_at'):
+        letters += [reminder_letter(profile, broker, law, request)[1]] + [answer_letter(profile, broker, law, request, kind)[1] for kind in ANSWERS]
+        letters += [final_notice(profile, broker, law, request)[1]] if REGULATOR[law][0] else []
+    return letters
+
+
+def without_our_words(text, letters):
+    """The reply with our sentences taken out, wherever they are quoted and however they are marked (>) or rewrapped."""
+    def flat(words):
+        return ' '.join(str(words).lower().replace('’', "'").split())
+    reply = flat(re.sub(r'(?m)^[ \t]*(?:>[ \t]?)+', ' ', str(text)))
+    for letter in letters:
+        for sentence in {flat(part) for line in str(letter).splitlines() for part in re.split(r'(?<=[.!?])\s+', line)}:
+            if len(sentence.split()) >= 3:  # whole sentences only, never a stray word that could be part of theirs
+                reply = re.sub(r'(?<!\w)' + re.escape(sentence) + r'(?!\w)', ' ', reply)
+    return reply
+
+
 def read_reply(state, ref, text):
     """Record a broker's reply and say what to do. Returns the answer to send, if there is one."""
     profile = need_profile(state)
@@ -965,7 +992,7 @@ def read_reply(state, ref, text):
         raise Oops('No request with reference ' + ref + '.')
     if request['state'] == 'draft':
         raise Oops('That letter has not been sent yet.')
-    broker, kind = state['brokers'][request['broker']], classify(text, state.get('learned', ()))
+    broker, kind = state['brokers'][request['broker']], classify(without_our_words(text, our_letters(state, request)), state.get('learned', ()))
     result = {'ref': ref, 'broker': broker['name'], 'kind': kind, 'meaning': MEANING[kind], 'answer': None}
     log(request, 'Reply: ' + kind + '.')
     if kind == 'unclear':

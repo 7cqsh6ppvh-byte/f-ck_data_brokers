@@ -10,6 +10,7 @@ import re
 import ssl
 import subprocess
 import tempfile
+import textwrap
 import unittest
 import urllib.parse
 from pathlib import Path
@@ -679,6 +680,43 @@ class Case(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(fdb.main(['reply', str(reply)]), 0, 'a file alone is enough')
         self.assertEqual(fdb.load()['requests'][other['ref']]['state'], 'no_record')
+
+    def test_our_own_letters_quoted_back_are_not_read_as_the_broker_speaking(self):
+        for place in fdb.PLACES:  # every law's letter, each broker a new request
+            request = self.sent_request(place)
+            profile, broker = self.state['profile'], self.state['brokers'][request['broker']]
+            law = request['law']
+            ours = {'request': request['body'], 'reminder': fdb.reminder_letter(profile, broker, law, request)[1], 'id refusal': fdb.ID_WALL}
+            ours.update(('answer to ' + kind, fdb.answer_letter(profile, broker, law, request, kind)[1]) for kind in fdb.ANSWERS)
+            if fdb.REGULATOR[law][0]:
+                ours['final notice'] = fdb.final_notice(profile, broker, law, request)[1]
+            for name, letter in ours.items():
+                quotes = {
+                    'marked': 'On Mon, 30 Nov 2026 at 09:00, ' + profile['name'] + ' <' + profile['email'] + '> wrote:\n'
+                              + '\n'.join('> ' + line for paragraph in letter.split('\n') for line in textwrap.wrap(paragraph, 60) or ['']),
+                    'flattened': 'On Mon, 30 Nov 9:00 AM , ' + profile['name'] + ' <' + profile['email'] + '> wrote: ' + ' '.join(letter.split()),
+                }
+                for style, quote in quotes.items():
+                    for theirs, kind in [('Thank you for your request. We are still working on it.', 'received'),
+                                         ('Your information has been deleted from our systems.', 'done'),
+                                         ('To proceed, please send a copy of your passport.', 'wants_id')]:
+                        reply = theirs + '\n\n' + quote
+                        self.assertEqual(fdb.classify(fdb.without_our_words(reply, fdb.our_letters(self.state, request))), kind, place + ', ' + name + ' quoted ' + style + ': ' + theirs)
+                    self.assertEqual(fdb.classify(fdb.without_our_words(quote, fdb.our_letters(self.state, request))), 'unclear', 'our letter alone says nothing about the broker')
+                    below = quote + '\n\nWe were unable to locate any records matching the information provided.'
+                    self.assertEqual(fdb.classify(fdb.without_our_words(below, fdb.our_letters(self.state, request))), 'no_record', 'an answer under the quote is read too')
+        # A real ticket closure that quoted the whole letter after "wrote:" was read as a refusal, because the letter
+        # asks for "the specific reason any part of this request is declined". The reference in the quote still finds it.
+        request = self.sent_request('us_other')
+        closing = ('Dear Requestor, Thank you for submitting a deletion request. We have submitted your information into the '
+                   'platform our organization uses to process data deletion requests. Once the deletion request is complete, you '
+                   'will receive an automated notification. We are closing this ticket at this time but if you have any additional '
+                   'questions or concerns, please do not hesitate to contact us. Kind regards, Privacy Team\n'
+                   'On Thu, 26 Nov 3:41 PM , Avery <avery@example.com> wrote: ' + ' '.join(request['body'].split()))
+        self.assertEqual(fdb.classify(closing), 'refused', 'read whole, the quote is what decides')
+        result = fdb.read_reply(self.state, '', 'Subject: Re: Request Updated - ' + request['subject'] + '\n\n' + closing)
+        self.assertEqual((result['ref'], result['kind'], result['answer']), (request['ref'], 'received', None))
+        self.assertEqual(request['state'], 'acknowledged')
 
     def test_a_long_letter_never_rides_in_a_link_that_mail_programs_cut_short(self):
         profile = {'name': 'Alexandria Montgomery-Fitzgerald', 'email': 'alexandria.montgomery@example.com', 'city': 'Sault Ste. Marie', 'region': 'Ontario', 'country': 'Canada'}
