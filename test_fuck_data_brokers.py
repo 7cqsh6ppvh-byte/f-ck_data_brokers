@@ -904,6 +904,21 @@ class Case(unittest.TestCase):
         self.assertTrue(shipped['left_out'] and all(entry.get('name') and entry.get('checked') and len(entry.get('why', '')) > 20 for entry in shipped['left_out'].values()), 'every registrant left out says when it was read and why')
         self.assertRegex(data['sources']['or']['captured'], r'^\d{4}-\d\d-\d\d$')
 
+    def test_everything_waiting_goes_to_the_address_the_list_has_when_it_goes(self):
+        """Issue 35: 5x5's registered address stopped taking mail. Once it is marked dead, nothing more goes there."""
+        fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.org', '', '', '', 'other')
+        two = {'ca-1': {'name': 'One Listed LLC', 'email': 'gone@one.example.com'}, 'or-1': {'name': 'One', 'email': 'privacy@one.example.com', 'same_as': 'ca-1'},
+               'ca-2': {'name': 'Two Listed LLC', 'email': 'gone@two.example.com'}, 'or-2': {'name': 'Two', 'email': 'privacy@two.example.com', 'same_as': 'ca-2'}}
+        fdb.take(self.state, fdb.usable(two))
+        first = fdb.prepare(self.state, 2)[0]
+        fdb.mark_sent(self.state, [first['ref']])
+        first['due_at'] = 1
+        fdb.chase(self.state)  # a reminder waits, written while the old address was the only one known
+        fdb.MORE_LIST = Path(self.folder.name, 'dead.json')
+        fdb.MORE_LIST.write_text(json.dumps({'dead': {'gone@one.example.com': 'no mail records', 'gone@two.example.com': 'no mail records'}}), encoding='utf-8')
+        fdb.take(self.state, fdb.usable(two))
+        self.assertEqual(sorted((i['label'], i['to']) for i in fdb.unsent(self.state)), [('reminder', 'privacy@one.example.com'), ('request', 'privacy@two.example.com')])
+
     def test_an_address_found_on_the_company_s_pages_fills_a_gap_and_a_typo_does_not_split_a_company(self):
         fixes = {'dead': {'privacy@brandnew.example.com': 'answers that it is not read for privacy requests'},
                  'found': {'or-data-00011': {'email': 'Privacy@FormOnly.example.com', 'rights_url': 'formonly.example.com/privacy', 'why': 'its own page'},

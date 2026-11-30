@@ -558,10 +558,10 @@ def gmail_link(to, subject, body):
 
 
 def unsent(state):
-    """Every email waiting to go: first letters, then answers, reminders and final notices."""
-    items = [{'ref': r['ref'], 'label': 'request', 'to': state['brokers'][r['broker']]['email'], 'subject': r['subject'], 'body': r['body'], 'broker': state['brokers'][r['broker']]['name']}
-             for r in state['requests'].values() if r['state'] == 'draft' and r.get('via') != 'form']
-    return items + [dict(item, broker=state['brokers'][state['requests'][item['ref']]['broker']]['name']) for item in state.get('mail', []) if item['ref'] in state['requests']]
+    """Every email waiting to go (first letters, then follow-ups), each to the address the broker list has now: a dead one is never used again."""
+    items = [{'ref': r['ref'], 'label': 'request', 'subject': r['subject'], 'body': r['body']} for r in state['requests'].values() if r['state'] == 'draft' and r.get('via') != 'form']
+    broker = lambda item: state['brokers'][state['requests'][item['ref']]['broker']]
+    return [dict(item, to=broker(item)['email'], broker=broker(item)['name']) for item in items + [m for m in state.get('mail', []) if m['ref'] in state['requests']]]
 
 
 def write_send_page(state):
@@ -758,7 +758,7 @@ def write_forms_page(state):
 
 def queue(state, profile, broker, ref, label, subject, body):
     """Put a follow-up email in the queue and write it as a draft file too."""
-    state.setdefault('mail', []).append({'ref': ref, 'label': label, 'to': broker['email'], 'subject': subject, 'body': body})
+    state.setdefault('mail', []).append({'ref': ref, 'label': label, 'subject': subject, 'body': body})
     return write_draft(profile, broker['email'], subject, body, ref, label)
 
 
