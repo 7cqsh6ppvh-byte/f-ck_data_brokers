@@ -960,10 +960,30 @@ class Case(unittest.TestCase):
         fdb.take(self.state, fdb.usable(two))
         self.assertEqual(sorted((i['label'], i['to']) for i in fdb.unsent(self.state)), [('reminder', 'privacy@one.example.com'), ('request', 'privacy@two.example.com')])
 
+    def test_a_letter_waiting_for_a_company_now_reached_only_by_its_page_becomes_its_form_sheet(self):
+        """Connatix answered that it holds cookie IDs only and cannot match a named person; its page is the way in."""
+        fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.org', '', '', '', 'other')
+        listed = {'ca-1': {'name': 'Cookie Only LLC', 'email': 'privacy@cookie.example.com', 'website': 'www.other.example.com', 'rights_url': 'www.other.example.com;'},
+                  'ca-2': {'name': 'Ordinary Broker LLC', 'email': 'privacy@ordinary.example.com', 'website': '', 'rights_url': ''}}
+        fdb.take(self.state, fdb.usable(listed))
+        letters = {self.state['requests'][r['ref']]['broker']: r['ref'] for r in fdb.prepare(self.state, 2)}
+        fdb.MORE_LIST = Path(self.folder.name, 'more.json')
+        fdb.MORE_LIST.write_text(json.dumps({'dead': {'privacy@cookie.example.com': 'answers that it cannot match a request naming a person'},
+                                             'found': {'ca-1': {'rights_url': 'portal.cookie.example.com/data-rights-request', 'why': 'the page it names'}}}), encoding='utf-8')
+        fdb.take(self.state, fdb.usable(listed))
+        moved = self.state['requests'][letters['ca-1']]
+        self.assertTrue(fdb.form_waiting(moved))
+        self.assertIn(letters['ca-1'], moved['body'], 'the form sheet carries its reference')
+        self.assertEqual([(i['ref'], i['to']) for i in fdb.unsent(self.state)], [(letters['ca-2'], 'privacy@ordinary.example.com')], 'nothing is left to mail to nobody')
+        self.assertIn('https://portal.cookie.example.com/data-rights-request', Path(fdb.write_forms_page(self.state)).read_text(encoding='utf-8'))
+
     def test_an_address_found_on_the_company_s_pages_fills_a_gap_and_a_typo_does_not_split_a_company(self):
-        fixes = {'dead': {'privacy@brandnew.example.com': 'answers that it is not read for privacy requests'},
+        fixes = {'dead': {'privacy@brandnew.example.com': 'answers that it is not read for privacy requests',
+                          'privacy@texasonly.example.com': 'answers that it holds cookie IDs only and cannot match a request naming a person'},
                  'found': {'or-data-00011': {'email': 'Privacy@FormOnly.example.com', 'rights_url': 'formonly.example.com/privacy', 'why': 'its own page'},
                            'ca-1': {'email': 'other@broker1.example.com', 'why': 'California already gives one that works'},
+                           'ca-2': {'rights_url': 'elsewhere.example.com/page', 'why': 'California already gives an address that works'},
+                           'tx-20240002': {'rights_url': 'texasonly.example.com/data-rights-request', 'why': 'the page it names in its answer'},
                            'or-data-00010': {'email': 'privacy@brandnew.example.com', 'why': 'dead, so never used'}},
                  'same': {'or-data-00010': {'as': 'ca-3', 'why': 'a typo in the name'}, 'tx-20240002': {'as': 'nobody', 'why': 'no such entry'}}}
         Path(self.folder.name, 'more.json').write_text(json.dumps(fixes), encoding='utf-8')
@@ -977,6 +997,9 @@ class Case(unittest.TestCase):
             ready = fdb.usable(brokers)
         self.assertEqual((ready['or-data-00011']['email'], ready['or-data-00011']['rights_url']), ('privacy@formonly.example.com', 'https://formonly.example.com/privacy'))
         self.assertEqual(ready['ca-1']['email'], 'privacy@broker1.example.com', 'a registry address that works always wins')
+        self.assertEqual(ready['ca-2']['rights_url'], brokers['ca-2']['rights_url'], 'a page alone does not replace a working address either')
+        # A company that answers it cannot match a named person, and names a page, is reached through that page.
+        self.assertEqual((ready['tx-20240002']['email'], fdb.form_url(ready['tx-20240002'])), ('', 'https://texasonly.example.com/data-rights-request'))
         self.assertNotIn('or-data-00010', ready)
         # The shipped corrections name real entries and say why.
         shipped, bundled = json.loads(self.more.read_text(encoding='utf-8')), json.loads(fdb.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
@@ -987,7 +1010,8 @@ class Case(unittest.TestCase):
                 self.assertRegex(fix['checked'], r'^\d{4}-\d\d-\d\d$', key)
                 self.assertTrue(fix['why'], key)
         for key, fix in shipped.get('found', {}).items():
-            self.assertEqual(fdb.clean_email(fix['email']), fix['email'], key)
+            self.assertEqual(fdb.clean_email(fix.get('email')), fix.get('email', ''), key)
+            self.assertTrue(fix.get('email') or fdb.web_address(fix.get('rights_url')), key + ' gives an address or a page')
         for key, fix in shipped.get('same', {}).items():
             self.assertIn(fix['as'], bundled, key)
 

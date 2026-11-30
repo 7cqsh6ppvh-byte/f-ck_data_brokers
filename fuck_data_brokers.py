@@ -388,15 +388,16 @@ def usable(brokers):
     """One entry per company. An address in "dead" (more_brokers.json) cannot receive mail, or answers that it is not read
     for privacy requests: the company keeps the address another registry lists for it, or none, and then its form is the way in.
     A company left with no address takes the one in "found", read on its own pages; a registry address that works always wins.
+    A "found" with a page and no address is a company that takes requests only there: its form is the way in.
     A registrant in "left_out" is not written to: it has closed, or its own pages show a business that does not trade people's data."""
     fixes = corrections()
     dead, found = {a.lower() for a in fixes.get('dead', {})}, fixes.get('found', {})
     alive = lambda key: next((b['email'] for b in brokers.values() if b.get('same_as') == key and b.get('email', '').lower() not in dead), '')
     out = {key: {k: alive(key) if k == 'email' and str(v).lower() in dead else v for k, v in broker.items() if k != 'same_as'} for key, broker in brokers.items() if not broker.get('same_as') and key not in fixes.get('left_out', {})}
     for key, fix in found.items():
-        email = clean_email(fix.get('email'))
-        if key in out and not out[key].get('email') and email and email not in dead:
-            out[key].update(email=email, **({'rights_url': web_address(fix['rights_url'])} if web_address(fix.get('rights_url')) else {}))
+        email, page = clean_email(fix.get('email')), web_address(fix.get('rights_url'))
+        if key in out and not out[key].get('email') and (email or page) and email not in dead:
+            out[key].update(**({'email': email} if email else {}), **({'rights_url': page} if page else {}))
     return out
 
 
@@ -432,6 +433,14 @@ def take(state, found):
     added = sum(1 for key in found if key not in state['brokers'])
     for key, broker in found.items():
         state['brokers'][key] = {**state['brokers'].get(key, {}), **broker}
+    # A company the list now reaches only through its own page gets each first letter still waiting for it as a form sheet,
+    # so no letter is left addressed to nobody.
+    for request in state['requests'].values():
+        broker = found.get(request['broker'])
+        if broker and not broker['email'] and form_url(broker) and request['state'] == 'draft' and request.get('via') != 'form':
+            request.pop('draft', None)
+            request.update(via='form', subject=LAW_NAME[request['law']] + ' [' + request['ref'] + ']', body=form_text(need_profile(state), request['law'], request['ref']))
+            log(request, 'The list now gives only their form: written as a form sheet.')
     return {'in_registry': len(found), 'new': added, 'with_email': sum(1 for b in found.values() if b['email'])}
 
 

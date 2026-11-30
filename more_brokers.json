@@ -1,5 +1,5 @@
 {
- "about": "Data brokers that are on no official registry. Each entry needs a name, a privacy email or a privacy page, and a link to evidence that the company sells, rents or shares personal information. Every address here was read on the company's own pages on the date in \"checked\". A company that holds people of one place only lists it in \"only\" (the place names this tool uses, such as \"eu\"), and nobody living elsewhere is made to write to it. Entries are reviewed before they are merged. \"looked_at\" names companies that were checked and not added, with the reason, so nobody checks them twice. \"dead\" lists registry addresses that cannot receive mail, or that answer they are not read for privacy requests, with the reason; the company takes the address another registry lists for it. \"found\" gives, by registry key, the address read on the company's own pages for a company the registries leave with no working address; a working registry address always wins. \"same\" says, by registry key, that two entries are one company when a typo keeps their names from matching. \"left_out\" names, by registry key, a registrant nobody is written to, with the reason: it has closed, or its own pages show a business that does not trade people's data, so a letter would only hand it a name it never had.",
+ "about": "Data brokers that are on no official registry. Each entry needs a name, a privacy email or a privacy page, and a link to evidence that the company sells, rents or shares personal information. Every address here was read on the company's own pages on the date in \"checked\". A company that holds people of one place only lists it in \"only\" (the place names this tool uses, such as \"eu\"), and nobody living elsewhere is made to write to it. Entries are reviewed before they are merged. \"looked_at\" names companies that were checked and not added, with the reason, so nobody checks them twice. \"dead\" lists registry addresses that cannot receive mail, or that answer they are not read for privacy requests or cannot match a request that names a person, with the reason; the company takes the address another registry lists for it. \"found\" gives, by registry key, the address read on the company's own pages for a company the registries leave with no working address, or only the request page when the company takes requests nowhere else; a working registry address always wins. \"same\" says, by registry key, that two entries are one company when a typo keeps their names from matching. \"left_out\" names, by registry key, a registrant nobody is written to, with the reason: it has closed, or its own pages show a business that does not trade people's data, so a letter would only hand it a name it never had.",
  "brokers": [
   {
    "name": "Acxiom Deutschland GmbH",
@@ -1269,9 +1269,16 @@
   "contact@join5x5.com": "Checked 2026-11-29. join5x5.com has no mail records, so nothing sent there can arrive. Reported with the bounce in issue 23.",
   "privacy@6sense.com": "Checked 2026-11-29. It answers that this mailbox is not monitored for data subject requests and names datasubjectrequests@6sense.com, the address Oregon lists for 6sense.",
   "privacy@collectorsdatastore.com": "Found by the daily check on 2026-11-29: collectorsdatastore.com has no mail server, so nothing sent there can arrive.",
+  "privacy@connatix.com": "Checked 2026-11-30. Connatix answers that it holds only pseudonymous identifiers, such as cookie and device IDs, and no names, email addresses, phone numbers or postal addresses, so a request naming a person cannot be matched to anything it has. California, Oregon and Texas all list this address; see \"found\" for the page Connatix names instead.",
   "privacy@intentisfy.io": "Found by the daily check on 2026-11-29: intentisfy.io has no mail server, so nothing sent there can arrive."
  },
  "found": {
+  "ca-1186": {
+   "name": "Connatix Native Exchange Inc.",
+   "rights_url": "https://portal.connatix.com/data-rights-request",
+   "checked": "2026-11-30",
+   "why": "California lists \"www.jwx.com;\" as its privacy page. Connatix answers that deletion goes through this page: it reads the Connatix cookie in the browser it is opened in, writes an opt-out cookie if asked, and confirms the deletion through a link it emails. It has to be opened in the browser the person normally uses, or there is no cookie for it to read."
+  },
   "or-data-00270": {
    "name": "CARDLYTICS INC",
    "email": "privacy@cardlytics.com",
