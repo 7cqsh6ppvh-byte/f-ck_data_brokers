@@ -204,6 +204,16 @@ class Case(unittest.TestCase):
             'request. We are closing this ticket only because your question has been answered. Your removal request itself '
             'stays open with the Data Privacy team under reference #0000.')
         self.assertEqual(fdb.classify(status), 'received')
+        # An autoreply that points to the broker's portal, read as "wants more details" because it offers further details.
+        portal = (
+            'THIS EMAIL RESPONSE IS AN AUTOREPLY. Thank you for contacting us. THIS EMAIL INBOX IS NOT MONITORED REGULARLY. '
+            'IF YOU REQUIRE ACTION, PLEASE DO THE FOLLOWING: To ensure efficient processing of any request please utilize the '
+            'appropriate link provided below to access our submission portal for the type of request you would like to make. '
+            'If you would like to make a data deletion request, please click here. If you require further details regarding '
+            'the type of request you would like to make or for general matters, please visit our Privacy Policy.')
+        self.assertEqual(fdb.classify(portal), 'use_form')
+        for offer in ('For more information, please see our privacy policy.', 'For further details about our practices, visit our site.'):
+            self.assertNotEqual(fdb.classify(offer), 'wants_details', offer)
 
     def test_a_reply_it_cannot_read_is_taught_once_and_read_from_then_on(self):
         request = self.sent_request('california')
@@ -568,6 +578,7 @@ class Case(unittest.TestCase):
         first = seen['messages'][0]
         self.assertEqual(first['From'], 'avery@gmail.com')
         self.assertEqual(first['To'], 'privacy@broker1.example.com')
+        self.assertTrue(first['Date'] and first['Message-ID'].endswith('@gmail.com>'), 'mail with no Date or Message-ID is spam')
         self.assertIn('1798.105', first.get_content())
         self.assertEqual(len(done), 3)
         self.assertEqual({r['state'] for r in self.state['requests'].values()}, {'sent'})

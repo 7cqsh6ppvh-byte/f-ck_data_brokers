@@ -25,6 +25,7 @@ import argparse
 import csv
 import email
 import email.policy
+import email.utils
 import getpass
 import html
 import imaplib
@@ -641,7 +642,11 @@ def smtp_send(profile, items, password=None, sent=lambda item: None):
         for number, item in enumerate(items):
             if number:
                 time.sleep(2)  # no need to look like the spammers we are writing to
-            server.send_message(make_email(profile, item['to'], item['subject'], item['body']))
+            message = make_email(profile, item['to'], item['subject'], item['body'])
+            # A mail app adds these to a draft; sent from here they are ours to add. Without them mail is spam or refused.
+            # The Message-ID uses the sender's own domain, so the computer's name is never given.
+            message['Date'], message['Message-ID'] = email.utils.formatdate(), email.utils.make_msgid(domain=profile['email'].rsplit('@', 1)[-1])
+            server.send_message(message)
             sent(item)
 
 
@@ -836,8 +841,9 @@ MEANING = {
 NOT_NEEDED = r'\b(?:(?:do|does|did) not|don\'?t|doesn\'?t|no) need to\b[^.!?;]*'
 # "We will write once all actions have been completed" is not done; "after review, it has been deleted" still is.
 NOT_YET = r'\b(?:once|when|after|until|as soon as|if)\b[^,.!?;]*'
-# "We will be in touch if we need any additional information" is not a request for more details.
-IF_WE_NEED = r'\bif (?:we|they|our team) (?:need|require)s?\b[^,.!?;]*'
+# "We will be in touch if we need any additional information" is not a request for more details,
+# and nor is "if you require further details ... please visit our privacy policy": that offers details, it does not ask for them.
+IF_WE_NEED = r'\bif (?:we|they|our team|you) (?:need|require|want)s?\b[^,.!?;]*|\bfor (?:any )?(?:additional|more|further) (?:information|details)\b[^,.!?;]*'
 SET_ASIDE = {'done': NOT_YET, 'wants_details': IF_WE_NEED}
 
 
