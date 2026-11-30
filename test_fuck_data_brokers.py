@@ -521,7 +521,9 @@ class Case(unittest.TestCase):
         self.assertNotIn(quiet['state'], ('done', 'bounced'), 'neither the delay nor the receipt closed the request')
         self.assertFalse({b'11', b'12', b'13'} & set(fetched[1:]), 'a shared domain, a free mail domain and mail from before the letter are not downloaded')
         self.assertEqual(len(searched), 1)
+        before = len(fetched)
         self.assertEqual(fdb.inbox(self.state, 'app-password-for-test', Mailbox), [], 'nothing is read twice')
+        self.assertEqual(len(fetched) - before, 1, 'nor downloaded twice, not even a bounce of an old address: only the header list is asked for again')
         self.assertNotIn(made['b-4']['state'], ('bounced', 'form'), 'the old bounce left the corrected letter alone')
         self.assertEqual(fdb.imap_day(fdb.DAY), '01-Jan-1970', 'a server dates mail in its own timezone, so the search starts a day early')
 

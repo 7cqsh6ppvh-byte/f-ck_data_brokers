@@ -1115,14 +1115,16 @@ def inbox(state, password=None, connect=imaplib.IMAP4_SSL):
                 bounce = how == 'bounce' or sender.split('@')[0] in ('mailer-daemon', 'postmaster') or any(piece.get_content_type() == 'message/delivery-status' for piece in message.walk())
                 if ref is None:  # a bounce carries a copy of the letter's headers, and so its reference, in a part of its own
                     ref = next((r for r in re.findall(r'req-[0-9a-f]{8}', full) if r in sent), '')
-                if not ref or ident in seen or sender in mine:
+                if ident in seen or sender in mine:
+                    continue
+                seen.add(ident)  # downloaded once, read once: a bounce of other mail, or of an old address, is not fetched again
+                if not ref:
                     continue
                 broker = state['brokers'][sent[ref]['broker']]
                 # A bounce counts only if it names the address the letter goes to now, wherever it was found: a letter sent
                 # again to a corrected address has not bounced. A server still trying ("Action: delayed") has not given up.
                 if bounce and (broker.get('email') or '\0').lower() not in full:
                     continue
-                seen.add(ident)
                 text = str(message['Subject'] or '') + '\n' + (html.unescape(re.sub(r'<[^>]+>', ' ', body)) if part and part.get_content_subtype() == 'html' else body)
                 actions = re.findall(r'^action:\s*([a-z]+)', full, re.M)
                 if bounce and actions and 'failed' not in actions:
