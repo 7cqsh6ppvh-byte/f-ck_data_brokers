@@ -688,7 +688,31 @@ class Case(unittest.TestCase):
         fdb.prepare(self.state, 1)
         with self.assertRaises(fdb.Oops) as caught:
             fdb.send_all(self.state)
-        self.assertIn('app password', str(caught.exception))
+        self.assertIn('example.com', str(caught.exception), 'says which address it has no server for (issue #44)')
+        self.assertIn('FDB_SMTP_HOST', str(caught.exception))
+        self.assertNotIn('paste it when asked', str(caught.exception), 'never tells someone who just ran "send" to run "send"')
+
+    def test_send_asks_for_the_server_of_a_provider_it_does_not_know(self):
+        """Issue #44: "send" printed its help and stopped for any address outside the few providers it knows."""
+        fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.org', '', '', '', 'other')
+        fdb.import_registry(self.state, REGISTRY)
+        fdb.prepare(self.state, 1)
+        for typed, host in (('mail.example.org', ('mail.example.org', 587)), ('', None)):
+            seen, server, no_wait = self.mail_server()
+            asked, answers = [], iter([typed])
+            with server, no_wait, mock.patch.dict(os.environ), contextlib.redirect_stdout(io.StringIO()) as shown, \
+                    mock.patch('builtins.input', lambda prompt='': asked.append(prompt) or next(answers)), \
+                    mock.patch.object(fdb.getpass, 'getpass', lambda prompt: asked.append(prompt) or 'app-password-for-test'):
+                fdb.attempt(lambda: fdb.do_send(self.state))
+            self.assertEqual(seen['host'], host)
+            self.assertIn('example.org', asked[0], 'the server is asked for first, naming the address it is for')
+            if typed:
+                self.assertEqual(len(asked), 2, 'then the app password')
+                self.assertEqual(seen['login'], ('avery@example.org', 'app-password-for-test'))
+                self.assertEqual(len(seen['messages']), 1)
+            else:
+                self.assertEqual(len(asked), 1, 'no server, so no password is asked for')
+                self.assertIn('send page', shown.getvalue())
 
     def mail_server(self, fail_after=None, refuse=()):
         """A stand-in for the mail provider: records what the tool does with it and sends nothing anywhere."""

@@ -574,7 +574,7 @@ FREE_MAIL = {'gmail.com': 'smtp.gmail.com', 'googlemail.com': 'smtp.gmail.com', 
              'live.com': 'smtp-mail.outlook.com', 'yahoo.com': 'smtp.mail.yahoo.com', 'icloud.com': 'smtp.mail.me.com', 'me.com': 'smtp.mail.me.com'}
 SMTP_HELP = ('Sending from here uses your own free mailbox. Create an "app password" in your email account\'s security settings '
              '(the provider needs two-step sign-in turned on first), then run "send" and paste it when asked. It is never saved. '
-             'For a provider this tool does not know, set FDB_SMTP_HOST (and FDB_SMTP_PORT=465 if it only takes encrypted connections there). No app password? Use the send page instead; it needs nothing.')
+             'For a provider it does not know, "send" asks for the sending server too (FDB_SMTP_HOST skips that question; add FDB_SMTP_PORT=465 if the server only takes encrypted connections there). No app password? Use the send page instead; it needs nothing.')
 
 
 def smtp_host(profile):
@@ -673,7 +673,8 @@ def smtp_send(profile, items, password=None, sent=lambda item, bounced=False: No
     `sent` is called after each email the server accepts, so a failure half way never causes a second copy,
     and with bounced=True for one whose address the server says does not exist; the rest still go."""
     if not smtp_host(profile):
-        raise Oops(SMTP_HELP)
+        raise Oops('This tool does not know the sending server for ' + (email_domain(profile['email']) or 'your address') + '. Your provider\'s help pages list it (search its name and "SMTP server"). '
+                   'Type it when "send" asks, or set FDB_SMTP_HOST to it. No server or app password? Use the send page instead; it needs nothing.')
     host, port = smtp_host(profile), int(os.environ.get('FDB_SMTP_PORT') or 587)
     context, implicit = ssl.create_default_context(), port == 465 or os.environ.get('FDB_SMTP_SSL') == '1'  # 465 is encrypted from the first byte (SMTPS); 587 upgrades with STARTTLS
     with (smtplib.SMTP_SSL(host, port, local_hostname='localhost', timeout=60, context=context) if implicit
@@ -1466,7 +1467,11 @@ def do_forms(state, limit=10, match=''):
 
 
 def do_send(state, limit=20):
-    password = None if os.environ.get('FDB_SMTP_PASS') or not smtp_host(need_profile(state)) else getpass.getpass('App password for ' + state['profile']['email'] + ' (not saved): ')
+    if not smtp_host(need_profile(state)):  # a provider it does not know (issue #44): ask, the way it asks for the password
+        host = ask('Sending (SMTP) server for ' + email_domain(state['profile']['email']) + ', from your provider\'s help pages (Enter if you do not know it)')
+        if host:  # never guessed; kept for this run only, so "inbox" in the same session finds it too
+            os.environ['FDB_SMTP_HOST'] = host
+    password = None if os.environ.get('FDB_SMTP_PASS') or not smtp_host(state['profile']) else getpass.getpass('App password for ' + state['profile']['email'] + ' (not saved): ')
     done = send_all(state, limit, password)
     print(('Sent: ' + ', '.join(done) + '\nThe clock is running. They hate that.') if done else 'Nothing is waiting to be sent.')
 
