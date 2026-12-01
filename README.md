@@ -10,6 +10,8 @@
 
 [![Join the Agent Garrett Discord](https://img.shields.io/badge/Discord-Join%20Agent%20Garrett-5865F2?logo=discord&logoColor=white)](https://agent.garrettstimpson.ca/discord)
 
+> **Free and open source, for anyone to use. By using it you accept the [policy](policy.md):** you send the letters and you are responsible for them. The people who make this tool are not responsible for how anyone uses it.
+
 I remove people's data from data brokers. It is one of my main part-time jobs, and it has been a wild ride.
 
 All I want to do is help people. In the world of AI, that has become next to impossible. From where I sit, data brokers have ramped up production almost 1000x since GPT-4 came out. Every scraper got smarter, every profile got fatter, and every "people search" site got a hundred cousins.
@@ -296,3 +298,15 @@ They use made-up people and brokers. Nothing is sent and nothing is downloaded.
 ## License
 
 MIT. Take it, change it, share it. The broker list is a public record published by the State of California and is not covered by this license.
+
+## Policy
+
+**By using this tool you accept the [policy](policy.md). Please read it.** In short:
+
+- It is free, open source, and comes with no warranty or promise of any kind.
+- It is not legal advice.
+- You send the letters, in your own name, from your own mailbox. You alone are responsible for them.
+- The people who make this tool never see your details, your letters, your passwords or the replies you get.
+- The people who make this tool are not responsible for how anyone uses it.
+
+The policy covers every version since the first release on 26 November 2026, and every version after it.
