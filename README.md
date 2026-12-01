@@ -186,6 +186,8 @@ The letter quotes the law of the place you live. You pick it once, in setup.
 | Mexico | LFPDPPP, Articles 7 and 24 | Secretaría Anticorrupción y Buen Gobierno |
 | South Africa | POPIA, sections 11 and 24 | Information Regulator |
 | Japan | Act on the Protection of Personal Information, Articles 27 and 35 | Personal Information Protection Commission |
+| Chile | Law 19.628, Articles 3, 4 and 12 | A civil court (Chile's data protection agency starts in October 2027) |
+| Israel | Protection of Privacy Law, sections 13 and 17F | Privacy Protection Authority |
 | Anywhere else | The broker's own privacy policy | Nobody, sadly |
 
 **In the EU, UK or Brazil?** The broker list comes from US registries, because the US is where brokers are made to register. Your law still reaches them: the GDPR covers a company outside the EU that offers services to people in the EU or tracks what they do there (Article 3(2)), and Brazil's law covers a company that processes the data of people in Brazil (Article 3). Add any broker from your own country with the `add` command.

@@ -133,7 +133,7 @@ class Case(unittest.TestCase):
         cites = {'california': '1798.105', 'us_other': 'my state of residence', 'quebec': 'section 28.1', 'canada_other': 'Principle 4.3.8', 'eu': 'Article 17(1) of the General Data Protection Regulation',
                  'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6',
                  'switzerland': 'Article 30 paragraph 2 letter b', 'mexico': 'Article 24 of Mexico', 'south_africa': 'section 11(3)(b)', 'japan': 'Article 27, paragraph (2)',
-                 'other': 'your privacy policy'}
+                 'chile': 'Law No. 19.628', 'israel': 'section 17F(b)', 'other': 'your privacy policy'}
         for place, cite in cites.items():
             state = {'profile': None, 'brokers': {}, 'requests': {}}
             fdb.set_profile(state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', place)
@@ -310,7 +310,7 @@ class Case(unittest.TestCase):
             steps = fdb.more(self.state)
             seen.update(steps)
             self.assertTrue(all('https://' in step for step in steps), place)
-            self.assertEqual(bool(steps), place not in ('brazil', 'switzerland', 'mexico', 'south_africa', 'japan', 'other'), place)
+            self.assertEqual(bool(steps), place not in ('brazil', 'switzerland', 'mexico', 'south_africa', 'japan', 'chile', 'israel', 'other'), place)
         self.assertEqual(len(seen), len(fdb.MORE))
         self.assertTrue(all(place in fdb.PLACES for places, _ in fdb.MORE for place in places))
         fdb.set_profile(self.state, 'Sample Person', 'sample@example.com', 'Town', '', '', 'uk')
@@ -1478,6 +1478,22 @@ class Case(unittest.TestCase):
         self.assertIn('eservices.inforegulator.org.za', fdb.REGULATOR['popia'][1])
         self.assertIn('two weeks', fdb.REGULATOR['appi'][1], 'Article 39: a court case can start two weeks after the request arrives')
 
+    def test_chile_quotes_the_law_in_force_and_israel_the_direct_mailing_demand(self):
+        self.assertEqual((fdb.PLACES['chile'], fdb.PLACES['israel']), (('Chile', 'ley_19628'), ('Israel', 'il_privacy')))
+        self.assertEqual(list(fdb.PLACES)[-1], 'other', 'the catch-all stays last')
+        chile = self.sent_request('chile')
+        for words in ('Law No. 19.628', 'Article 12', 'commercial communications', 'Article 3', 'Article 4', 'free of charge', 'two business days'):
+            self.assertIn(words, chile['body'])
+        self.assertNotIn('21.719', chile['body'], 'Law 21.855 moved the new law to 15 October 2027; the letter quotes the law in force')
+        self.assertIn('15 October 2027', fdb.REGULATOR['ley_19628'][1])
+        israel = self.sent_request('israel')
+        for words in ('5741-1981', 'section 17F(b)', 'section 17F(c)', 'section 17F(e)', '30 days', 'section 13(b)', 'section 17B1(a)(2)'):
+            self.assertIn(words, israel['body'])
+        self.assertNotIn('section 14', israel['body'], 'section 14 needs the data to have been seen under section 13 first')
+        self.assertIn('ppa@justice.gov.il', fdb.REGULATOR['il_privacy'][1])
+        for body in (chile['body'], israel['body']):
+            self.assertNotIn('General Data Protection Regulation', body)
+
     def test_complaint_advice_follows_the_regulators_own_rules(self):
         self.assertIn('Data protection complaint', fdb.REGULATOR['uk_gdpr'][1], 'since the Data (Use and Access) Act the ICO asks for the complaint made to the company')
         for address in ('oipc.ab.ca', 'oipc.bc.ca'):
@@ -1700,7 +1716,7 @@ class Case(unittest.TestCase):
             'a saved password': r'(?i)\b(?:FDB_SMTP_PASS|password|passwd|secret|api[_-]?key)\b\s*[:=]\s*["\'][^"\'\s]{8,}["\']',
         }
         allowed_mail = re.compile(r'@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$|@users\.noreply\.github\.com$')
-        known_mail = {'cai.communications@cai.gouv.qc.ca', 'oaicintake@oaic.gov.au', 'someone@gmail.com', 'avery@gmail.com'}
+        known_mail = {'cai.communications@cai.gouv.qc.ca', 'oaicintake@oaic.gov.au', 'ppa@justice.gov.il', 'someone@gmail.com', 'avery@gmail.com'}
         found = []
         for name in names:
             if name.endswith(('.png', '.jpg', '.ico', '.gif')):

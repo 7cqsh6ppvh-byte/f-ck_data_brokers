@@ -65,6 +65,8 @@ PLACES = {
     'mexico': ('Mexico', 'lfpdppp'),
     'south_africa': ('South Africa', 'popia'),
     'japan': ('Japan', 'appi'),
+    'chile': ('Chile', 'ley_19628'),  # Law 21.719 replaces it on 15 October 2027 (Law 21.855); read the new text then
+    'israel': ('Israel', 'il_privacy'),
     'other': ('Anywhere else', 'policy'),
 }
 
@@ -73,7 +75,9 @@ PLACES = {
 # Australia's APP 7.7 says "a reasonable period"; the OAIC's guidance says generally 30 days.
 # Switzerland: FADP Article 25(7), in general 30 days. Mexico: twenty business days (LFPDPPP Articles 2 and 31); the tool waits 30.
 # South Africa: "as soon as reasonably practicable" (POPIA section 24(2)). Japan: "without delay" (APPI Article 35(7)); the tool waits 30 for both.
-DEADLINE_DAYS = {'ccpa': 45, 'us_other': 45, 'pipeda': 30, 'quebec': 30, 'gdpr': 30, 'uk_gdpr': 30, 'lgpd': 30, 'au_privacy': 30, 'fadp': 30, 'lfpdppp': 30, 'popia': 30, 'appi': 30, 'policy': 30}
+# Chile: two business days (Law 19.628 Article 16); the letter says so, and the tool waits 30. Israel: 30 days for the written notice (section 17F(e)).
+DEADLINE_DAYS = {'ccpa': 45, 'us_other': 45, 'pipeda': 30, 'quebec': 30, 'gdpr': 30, 'uk_gdpr': 30, 'lgpd': 30, 'au_privacy': 30, 'fadp': 30, 'lfpdppp': 30, 'popia': 30, 'appi': 30,
+                 'ley_19628': 30, 'il_privacy': 30, 'policy': 30}
 
 LAW_NAME = {
     'ccpa': 'California Consumer Privacy Act deletion and opt-out request',
@@ -88,6 +92,8 @@ LAW_NAME = {
     'lfpdppp': 'LFPDPPP Article 24 cancellation request and withdrawal of consent',
     'popia': 'POPIA section 11 objection and section 24 deletion request',
     'appi': 'APPI request to stop third-party provision and delete (Articles 27 and 35)',
+    'ley_19628': 'Chile Law 19.628 Article 12 elimination and blocking request',
+    'il_privacy': 'Israel Protection of Privacy Law section 17F deletion demand',
     'policy': 'Deletion request under your privacy policy',
 }
 
@@ -104,6 +110,8 @@ LAW_TEXT = {
     'lfpdppp': 'Under Article 24 of Mexico\'s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP), I request the cancellation of my personal data from your files, records and systems, and that you inform any third party to which you transmitted it, so that it cancels it too. I revoke any consent I gave to the processing of my personal data (Article 7). Article 31 requires you to communicate your decision within twenty business days of receiving this request and, if it is granted, to carry it out within the following fifteen business days; Article 34 makes this free of charge. If you need proof of my identity under Article 28, reply and say exactly what you need.',
     'popia': 'Under section 11(3)(b) of South Africa\'s Protection of Personal Information Act, 2013 (POPIA), I object to the processing of my personal information for purposes of direct marketing; once I object, section 11(4) says you may no longer process it. I withdraw any consent I gave to its processing (section 11(2)(b)). Under section 24(1) I request that you delete personal information about me that is irrelevant, excessive, out of date or obtained unlawfully, and destroy or delete any record of it that you are no longer authorised to retain; section 24(2) requires you to act as soon as reasonably practicable. If you require the prescribed form for this request, send it to me.',
     'appi': 'Under Japan\'s Act on the Protection of Personal Information (Act No. 57 of 2003), I request that you stop providing personal data that identifies me to any third party; if you provide it under Article 27, paragraph (2), you have undertaken to stop at my request. Under Article 35, paragraph (5), I also request that you cease to use and delete the personal data you hold about me, because its handling is likely to harm my rights and interests. Article 35, paragraph (7) requires you to tell me without delay what you have done or decided. If you have set a method for receiving requests under Article 37, tell me what it is.',
+    'ley_19628': 'Under Article 12 of Chile\'s Law No. 19.628 on the protection of private life, I demand that you eliminate or block my personal data, because it is used for commercial communications and I do not wish to remain in your register, permanently. Under Article 3 I object to the use of my personal data for advertising, market research or opinion polls, and under Article 4 I revoke in writing any authorization I gave for its processing. Under Article 12 I also ask what data you hold about me, where it came from, for what purpose it is stored and to whom it is regularly transmitted. Article 12 makes this free of charge and requires you to tell anyone to whom you communicated the data that it was eliminated. Article 13 says these rights cannot be limited by any act or agreement. Article 16 gives you two business days to answer.',
+    'il_privacy': 'Under section 17F(b) of Israel\'s Protection of Privacy Law, 5741-1981, I demand in writing that the personal data relating to me be deleted from your database, and under section 17F(c) that it not be delivered to any person or type of persons, permanently. Section 17F(d) requires you to act in accordance with these demands and notify me in writing that you did; under section 17F(e), if that notice does not reach me within 30 days of your receiving this demand, I may apply to the Magistrate\'s Court. Under section 13 I also ask for access to the personal data about me kept in your database, in English, as section 13(b) allows. If your main purpose is collecting personal data to provide it to others and your database holds more than 10,000 people, section 17B1(a)(2) requires you to have a data protection officer, who handles requests like this one (section 17B2(a)(4)).',
     'policy': 'Under your privacy policy and any privacy law that applies where I live, I request that you delete the personal information you hold about me, stop publishing it, and confirm the action taken or the reason it is declined.',
 }
 
@@ -120,6 +128,8 @@ REGULATOR = {
     'lfpdppp': ('the Secretaría Anticorrupción y Buen Gobierno', 'Under Articles 40 and 41 of the LFPDPPP you file a "solicitud de protección de datos" with the Secretaría within fifteen business days of the company\'s answer or, if it never answered, once its twenty business days have passed. It may be written freely: give your name, an address for notices, the company and what it did, and attach your request and any answer. The Secretaría is at https://www.gob.mx/buengobierno ; no online form for this was found there in November 2026.'),
     'popia': ('the Information Regulator', 'Register on its eService Portal and lodge the complaint there: https://eservices.inforegulator.org.za/complaints/default.aspx . Its complaints page lists a failure to respond to a POPIA rights request, such as deletion or objection, as something you can report: https://inforegulator.org.za/complaints/ . A complaint must be in writing (section 75); attach your request and any reply.'),
     'appi': ('the Personal Information Protection Commission (PPC)', 'Its consultation line takes complaints about how a business handles personal information, by phone and in Japanese, and gives advice from its guidelines; it does not rule on whether the law was broken: https://www.ppc.go.jp/personalinfo/pipldial/ . Under Article 39 you may sue once two weeks have passed since your request arrived, or at once if it was refused.'),
+    'ley_19628': ('the civil court of your domicile', 'Chile has no data protection authority taking complaints until Law 21.719 takes effect on 15 October 2027. Until then, Article 16 of Law 19.628 lets you ask the civil judge (juez de letras en lo civil) of the company\'s domicile to protect your rights when it has not answered within two business days or has refused. The claim states the breach and the facts and attaches your request and any reply. It is filed where the company is domiciled, so it needs a company based in Chile.'),
+    'il_privacy': ('the Privacy Protection Authority', 'Email the complaint to ppa@justice.gov.il or use the online form linked from https://www.gov.il/en/pages/public_inquiries_ilita . Attach your request and any reply. The Authority chooses which complaints to pursue and does not help with lawsuits. Separately, section 17F(e) lets you apply to the Magistrate\'s Court once 30 days pass without the written notice the company owes you; a lawsuit under the Law must be filed within two years.'),
     'us_other': ('your state attorney general', 'Most US state privacy laws are enforced by the state attorney general. Search for your state attorney general\'s consumer complaint form.'),
     'policy': ('', 'No privacy law backs this request, so there is no regulator to complain to. The broker was asked nicely and said no. Classy.'),
 }
