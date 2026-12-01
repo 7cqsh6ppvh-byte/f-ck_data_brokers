@@ -1478,6 +1478,11 @@ class Case(unittest.TestCase):
         self.assertIn('eservices.inforegulator.org.za', fdb.REGULATOR['popia'][1])
         self.assertIn('two weeks', fdb.REGULATOR['appi'][1], 'Article 39: a court case can start two weeks after the request arrives')
 
+    def test_complaint_advice_follows_the_regulators_own_rules(self):
+        self.assertIn('Data protection complaint', fdb.REGULATOR['uk_gdpr'][1], 'since the Data (Use and Access) Act the ICO asks for the complaint made to the company')
+        for address in ('oipc.ab.ca', 'oipc.bc.ca'):
+            self.assertIn(address, fdb.REGULATOR['pipeda'][1], 'the provincial Acts apply when the information never left Alberta or British Columbia')
+
     def test_a_californian_is_told_about_the_states_own_service(self):
         answers = iter(['Avery Exampleton', 'avery@example.com', '', '', '', '', '1'])
         with mock.patch('builtins.input', lambda prompt='': next(answers)), contextlib.redirect_stdout(io.StringIO()) as shown:

@@ -104,7 +104,7 @@ Run it once a week and the whole list is covered in a few months without you thi
 0 9 * * 1  python3 /path/to/fuck_data_brokers.py auto
 ```
 
-The one thing it cannot do for you is read your inbox. When a broker answers, paste the reply into `reply`.
+It can read the replies too. `python fuck_data_brokers.py inbox`, or `auto --inbox`, signs in to your mailbox with the same app password, only looks, and acts only on mail from the broker's own domain that names your request. No app password? Paste each reply into `reply`.
 
 ## When a broker says "use our form"
 
@@ -237,6 +237,8 @@ It gets the request made properly, answered, chased and escalated. You have to t
 ## Where your data lives
 
 In one file, `state.json`, in a folder called `.fuck_data_brokers` in your home directory. Letters waiting to be sent are in `outbox` beside it. Nothing is uploaded anywhere. Delete the folder and it is gone.
+
+To keep it somewhere else, set the `FDB_HOME` environment variable to a folder. One folder per person lets one copy of the tool look after a whole household: run it with each person's folder in turn, or give each person their own entry in your AI's MCP settings with `"env": {"FDB_HOME": "/path/to/their/folder"}`. The letters are written in that person's own name, so send them from that person's own mailbox.
 
 ## The broker list
 

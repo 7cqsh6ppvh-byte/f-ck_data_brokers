@@ -1063,6 +1063,13 @@
     "japan"
    ],
    "checked": "2026-11-29"
+  },
+  {
+   "name": "The Trade Desk",
+   "website": "https://www.thetradedesk.com",
+   "rights_url": "https://submit-irm.trustarc.com/services/validation/short/d9f1fb99/?brandId=9cbf55ca-6676-48dc-8e9f-ff1f056f80a5",
+   "evidence": "https://www.thetradedesk.com/legal/privacy",
+   "checked": "2026-12-01"
   }
  ],
  "looked_at": {
