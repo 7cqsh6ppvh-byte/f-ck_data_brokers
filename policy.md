@@ -1,4 +1,4 @@
-# Policy
+# Project Use, Privacy and Disclaimers
 
 **In force from:** 26 November 2026, the date of the first commit in this repository, with no end date.<br>
 **Last updated:** 1 December 2026
