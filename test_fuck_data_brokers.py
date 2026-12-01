@@ -133,7 +133,8 @@ class Case(unittest.TestCase):
         cites = {'california': '1798.105', 'us_other': 'my state of residence', 'quebec': 'section 28.1', 'canada_other': 'Principle 4.3.8', 'eu': 'Article 17(1) of the General Data Protection Regulation',
                  'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6',
                  'switzerland': 'Article 30 paragraph 2 letter b', 'mexico': 'Article 24 of Mexico', 'south_africa': 'section 11(3)(b)', 'japan': 'Article 27, paragraph (2)',
-                 'chile': 'Law No. 19.628', 'israel': 'section 17F(b)', 'other': 'your privacy policy'}
+                 'chile': 'Law No. 19.628', 'argentina': 'Law No. 25,326', 'colombia': 'Law 1581 of 2012', 'ecuador': 'Organic Law on Personal Data Protection',
+                 'peru': 'Law No. 29733', 'uruguay': 'Law No. 18,331', 'israel': 'section 17F(b)', 'other': 'your privacy policy'}
         for place, cite in cites.items():
             state = {'profile': None, 'brokers': {}, 'requests': {}}
             fdb.set_profile(state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', place)
@@ -310,7 +311,7 @@ class Case(unittest.TestCase):
             steps = fdb.more(self.state)
             seen.update(steps)
             self.assertTrue(all('https://' in step for step in steps), place)
-            self.assertEqual(bool(steps), place not in ('brazil', 'switzerland', 'mexico', 'south_africa', 'japan', 'chile', 'israel', 'other'), place)
+            self.assertEqual(bool(steps), place not in ('brazil', 'switzerland', 'mexico', 'south_africa', 'japan', 'chile', 'argentina', 'colombia', 'ecuador', 'peru', 'uruguay', 'israel', 'other'), place)
         self.assertEqual(len(seen), len(fdb.MORE))
         self.assertTrue(all(place in fdb.PLACES for places, _ in fdb.MORE for place in places))
         fdb.set_profile(self.state, 'Sample Person', 'sample@example.com', 'Town', '', '', 'uk')
@@ -1478,6 +1479,25 @@ class Case(unittest.TestCase):
         self.assertIn('eservices.inforegulator.org.za', fdb.REGULATOR['popia'][1])
         self.assertIn('two weeks', fdb.REGULATOR['appi'][1], 'Article 39: a court case can start two weeks after the request arrives')
 
+    def test_south_america_quotes_each_countrys_own_law_and_never_offers_an_id(self):
+        cases = {'argentina': ('Law No. 25,326', 'Article 27, paragraph 3', 'Article 16', 'five business days', 'Decree 1558/2001'),
+                 'colombia': ('Law 1581 of 2012', 'Decree 1377 of 2013', 'Article 15', 'fifteen business days', 'letters b) and c)'),
+                 'ecuador': ('Organic Law on Personal Data Protection', 'Article 16, item 2', 'Article 15, item 6', 'fifteen days', 'Article 12, item 6'),
+                 'peru': ('Law No. 29733', 'Article 26.5', '016-2024-JUS', 'ten business days', 'Article 21'),
+                 'uruguay': ('Law No. 18,331', 'Article 21', 'Article 15', 'five business days')}
+        for place, words in cases.items():
+            body = self.sent_request(place)['body']
+            for word in words:
+                self.assertIn(word, body, place)
+            self.assertNotIn('General Data Protection Regulation', body, place)
+            self.assertNotRegex(body.lower(), r'attach|enclos|copy of my|identity document', place + ': the letter offers no identity document')
+        for place in ('argentina', 'uruguay'):
+            self.assertNotIn('Article 14', self.sent_request(place)['body'], 'access under Article 14 needs an identity document first, so the letter does not ask for it')
+        routes = {'ley_25326': 'denunciar-incumplimientos', 'ley_1581': 'contactenos@sic.gov.co', 'lopdp_ec': 'servicios.spdp.gob.ec/denuncia',
+                  'ley_29733': 'Article 63', 'ley_18331': 'denuncias-unidad-reguladora'}
+        for law, route in routes.items():
+            self.assertIn(route, fdb.REGULATOR[law][1], law)
+
     def test_chile_quotes_the_law_in_force_and_israel_the_direct_mailing_demand(self):
         self.assertEqual((fdb.PLACES['chile'], fdb.PLACES['israel']), (('Chile', 'ley_19628'), ('Israel', 'il_privacy')))
         self.assertEqual(list(fdb.PLACES)[-1], 'other', 'the catch-all stays last')
@@ -1716,7 +1736,7 @@ class Case(unittest.TestCase):
             'a saved password': r'(?i)\b(?:FDB_SMTP_PASS|password|passwd|secret|api[_-]?key)\b\s*[:=]\s*["\'][^"\'\s]{8,}["\']',
         }
         allowed_mail = re.compile(r'@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$|@users\.noreply\.github\.com$')
-        known_mail = {'cai.communications@cai.gouv.qc.ca', 'oaicintake@oaic.gov.au', 'ppa@justice.gov.il', 'someone@gmail.com', 'avery@gmail.com'}
+        known_mail = {'cai.communications@cai.gouv.qc.ca', 'oaicintake@oaic.gov.au', 'ppa@justice.gov.il', 'contactenos@sic.gov.co','someone@gmail.com', 'avery@gmail.com'}
         found = []
         for name in names:
             if name.endswith(('.png', '.jpg', '.ico', '.gif')):

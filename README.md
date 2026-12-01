@@ -187,6 +187,11 @@ The letter quotes the law of the place you live. You pick it once, in setup.
 | South Africa | POPIA, sections 11 and 24 | Information Regulator |
 | Japan | Act on the Protection of Personal Information, Articles 27 and 35 | Personal Information Protection Commission |
 | Chile | Law 19.628, Articles 3, 4 and 12 | A civil court (Chile's data protection agency starts in October 2027) |
+| Argentina | Law 25,326, Articles 16 and 27 | Agencia de Acceso a la Información Pública |
+| Colombia | Law 1581 of 2012, Articles 8 and 15 | Superintendencia de Industria y Comercio |
+| Ecuador | Organic Law on Personal Data Protection, Articles 15 and 16 | Superintendencia de Protección de Datos Personales |
+| Peru | Law 29733 and its Regulation, Article 26.5 | Autoridad Nacional de Protección de Datos Personales |
+| Uruguay | Law 18,331, Articles 15 and 21 | Unidad Reguladora y de Control de Datos Personales |
 | Israel | Protection of Privacy Law, sections 13 and 17F | Privacy Protection Authority |
 | Anywhere else | The broker's own privacy policy | Nobody, sadly |
 
