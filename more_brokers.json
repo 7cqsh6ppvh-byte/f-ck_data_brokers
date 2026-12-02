@@ -9,7 +9,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Acxiom Limited",
@@ -19,17 +19,17 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Addressvitt S.r.l.",
    "email": "dpo@addressvitt.com",
    "website": "https://www.addressvitt.it",
-   "evidence": "https://www.addressvitt.it/servizi/data-intelligence/",
+   "evidence": "https://www.addressvitt.it/avviso-agli-abbonati-al-telefono/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "AffilyAds B.V. (UK Freebies)",
@@ -39,7 +39,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Arnold, Demmerer & Partner GmbH",
@@ -49,7 +49,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Assertiva Tecnologia da Informacao Ltda",
@@ -60,7 +60,7 @@
    "only": [
     "brazil"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Aura Media Group Limited (YourOffers)",
@@ -70,7 +70,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "AVANCI",
@@ -80,7 +80,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "AZ Direct GmbH",
@@ -91,7 +91,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "AZ Direct Österreich GmbH",
@@ -102,7 +102,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "beDirect GmbH & Co. KG",
@@ -112,18 +112,18 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "BigDataCorp",
    "email": "lgpd@bigdatacorp.com.br",
    "website": "https://bigdatacorp.com.br",
    "rights_url": "https://bigdatacorp.com.br/conheca-seus-direitos/",
-   "evidence": "https://bigdatacorp.com.br/etica-e-privacidade/",
+   "evidence": "https://bigdatacorp.com.br/plataforma/pessoas/",
    "only": [
     "brazil"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Blue Volt Marketing Ltd (UK Best Offers)",
@@ -133,7 +133,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "bpost SA",
@@ -143,7 +143,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "CACI Limited",
@@ -153,7 +153,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Canada Pages",
@@ -165,17 +165,17 @@
     "quebec",
     "canada_other"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Capaneo GmbH",
    "email": "datenschutz@capaneo.de",
    "website": "https://capaneo.de",
-   "evidence": "https://capaneo.de/",
+   "evidence": "https://capaneo.de/b2c/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Choose Leads Limited",
@@ -185,25 +185,37 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Cleanlist (Interact Direct, Inc.)",
    "email": "privacy@cleanlist.ca",
    "website": "https://cleanlist.ca",
-   "evidence": "https://cleanlist.ca/data/response-canada-consumer/",
+   "evidence": "https://cleanlist.ca/solutions/consumer-prospecting/",
    "only": [
     "quebec",
     "canada_other"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "CompanyData.com Consumer Data B.V.",
    "email": "info@companydata.com",
    "website": "https://companydata.com",
-   "evidence": "https://companydata.com/consumer-data/australia/",
-   "checked": "2026-11-29"
+   "evidence": "https://companydata.com/consumer-data/",
+   "checked": "2026-12-02",
+   "only": [
+    "eu",
+    "uk",
+    "switzerland",
+    "australia",
+    "quebec",
+    "canada_other",
+    "mexico",
+    "japan",
+    "israel",
+    "other"
+   ]
   },
   {
    "name": "Contatus",
@@ -213,27 +225,27 @@
    "only": [
     "brazil"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Corpdata Ltd",
    "email": "updates@corpdata.co.uk",
    "website": "https://www.corpdata.co.uk",
-   "evidence": "https://www.corpdata.co.uk/terms-conditions",
+   "evidence": "https://www.corpdata.co.uk/about-us-privacy-statement",
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Cotality Australia (RP Data Pty Ltd, formerly CoreLogic)",
    "email": "AU-Privacy@cotality.com",
    "website": "https://www.cotality.com/au",
-   "evidence": "https://www.cotality.com/au/legal/privacy",
+   "evidence": "https://www.cotality.com/au/legal/privacy-policy",
    "only": [
     "australia"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Creditsafe (UK Trace)",
@@ -243,7 +255,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Data Bubble Consultancy Limited",
@@ -253,17 +265,17 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Data HQ Limited",
-   "email": "legal@datahq.co.uk",
+   "email": "compliance@datahq.co.uk",
    "website": "https://datahq.co.uk",
-   "evidence": "https://datahq.co.uk/ideas-library/blog/data-hq-marketing-lists-how-compliant-is-our-data",
+   "evidence": "https://datahq.co.uk/legal/privacy-notice-for-business-database",
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Data Locator Group Ltd (Consumer Lifestyles, Surveys.co.uk)",
@@ -273,7 +285,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Data Mailing (Unidata Serviços Processamento de Dados Ltda.)",
@@ -283,7 +295,7 @@
    "only": [
     "brazil"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Data Mixx Limited (DML Connect)",
@@ -293,7 +305,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Data OD Ltd (Data on Demand)",
@@ -303,7 +315,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Databroker Ltd",
@@ -313,7 +325,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Datacentric (ACCUMIN INTELLIGENCE, S.L.U.)",
@@ -323,7 +335,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "DBS Datamarketing Ltd",
@@ -334,7 +346,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Deutsche Post Direkt GmbH",
@@ -344,7 +356,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "DPIT GmbH",
@@ -354,7 +366,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Dun & Bradstreet (Denmark)",
@@ -364,7 +376,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Dun & Bradstreet Finland Oy",
@@ -374,7 +386,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Ediscom S.p.A.",
@@ -384,24 +396,14 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "eGENTIC GmbH",
    "email": "info@egentic.com",
    "website": "https://www.egentic.com",
-   "evidence": "https://aws.amazon.com/marketplace/pp/prodview-vfjsymjx5jgrs",
-   "checked": "2026-11-29"
-  },
-  {
-   "name": "Electric Marketing Ltd",
-   "email": "compliance@electricmarketing.co.uk",
-   "website": "https://www.electricmarketing.co.uk",
-   "evidence": "https://www.electricmarketing.co.uk/privacy",
-   "only": [
-    "uk"
-   ],
-   "checked": "2026-11-28"
+   "evidence": "https://www.egentic.com/",
+   "checked": "2026-12-02"
   },
   {
    "name": "Elenchi Telefonici S.r.l.",
@@ -411,17 +413,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "Empresaqui Tecnologia da Informacao Ltda.",
-   "email": "juridico@empresaqui.com",
-   "website": "https://www.empresaqui.com.br",
-   "evidence": "https://www.empresaqui.com.br/politica",
-   "only": [
-    "brazil"
-   ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Epsilon International UK Ltd (Abacus)",
@@ -432,7 +424,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Equifax Australia Marketing Services Pty Limited",
@@ -443,7 +435,7 @@
    "only": [
     "australia"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "ESB Connect Limited (Opt-Me-In)",
@@ -453,7 +445,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Experian Australia Pty Ltd (marketing services)",
@@ -463,7 +455,7 @@
    "only": [
     "australia"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Experian Limited (UK marketing services)",
@@ -473,18 +465,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "Fabian Wolf – Data Services",
-   "email": "datenschutz@adressbar.de",
-   "website": "https://adressbar.de",
-   "rights_url": "https://adressbar.de/datenschutz-anfrage/",
-   "evidence": "https://adressbar.de",
-   "only": [
-    "eu"
-   ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "First Locate UK Limited (Tracegenie)",
@@ -494,7 +475,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "GB Group plc (GBG)",
@@ -504,7 +485,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Geno Media Circle GmbH",
@@ -514,17 +495,17 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Global Group TDA Germany GmbH",
    "website": "https://www.global-group.de",
    "rights_url": "https://www.global-group.de/de-weitere-betroffenenrechte",
-   "evidence": "https://www.global-group.de/multi-channel-zielgruppen-potentiale",
+   "evidence": "https://cdn.prod.website-files.com/699dc238abf2cf5dff7dae8d/69dce64efcf059f076cb6d96_global-group-datenschutzhinweise-personen-mai-2024.pdf",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "IDAIA (EasyFichiers, Cartegie)",
@@ -534,7 +515,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "INFORMA D&B, S.A.U.",
@@ -545,27 +526,17 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "ITL",
    "email": "rgpd@itl.fr",
    "website": "https://www.itl.fr",
-   "evidence": "https://www.itl.fr/",
+   "evidence": "https://www.itl.fr/service/prospection/fichier-prospect/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "Kinesso (UK services)",
-   "website": "https://kinesso.com",
-   "rights_url": "https://kinesso.com/privacy-rights-request-uk/",
-   "evidence": "https://kinesso.com/non-us-kinesso-services-privacy-notice/",
-   "only": [
-    "uk"
-   ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "La Poste",
@@ -575,17 +546,17 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Lead Lists (JBCC Enterprises Pty Ltd)",
    "email": "suppressions@leadlists.com.au",
    "website": "https://www.leadlists.com.au",
-   "evidence": "https://leadlists.com.au/privacy-requests/",
+   "evidence": "https://leadlists.com.au/privacy-policy/",
    "only": [
     "australia"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "List Factory Pty Ltd",
@@ -595,7 +566,7 @@
    "only": [
     "australia"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Lloyd James Media Ltd (RESIDENT)",
@@ -605,7 +576,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Marketing Lists Limited",
@@ -615,7 +586,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Marketing Punch Ltd (OfferX, Active You)",
@@ -625,7 +596,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Marknadsinformation Analys MIA AB",
@@ -635,7 +606,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Mdeg Limited",
@@ -645,7 +616,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Media Information Systems Deutschland GmbH",
@@ -655,17 +626,17 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "MEDIAPOSTE",
    "email": "exercicedesdroits@mediaposte.fr",
    "website": "https://www.mediaposte.fr",
-   "evidence": "https://www.mediaposte.fr/expertises/data-location-de-donnees/",
+   "evidence": "https://www.mediaposte.fr/solutions/location-base-donnees-postales-btob-btoc/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "MyOffers 2019 Limited",
@@ -675,29 +646,29 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "North American Direct Marketing Inc.",
    "email": "jacqueline.collymore@nadminc.com",
    "website": "https://northamericandirectmarketing.com",
-   "evidence": "https://northamericandirectmarketing.com/privacy",
+   "evidence": "https://northamericandirectmarketing.com/services",
    "only": [
     "quebec",
     "canada_other"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Omnis Data Limited",
    "email": "dataprotection@omnisdata.co.uk",
    "website": "https://omnisdata.co.uk",
    "rights_url": "https://omnisdata.co.uk/remove-my-details/",
-   "evidence": "https://omnisdata.co.uk/privacy-cookies/",
+   "evidence": "https://omnisdata.co.uk/data-usage/",
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "panadress marketing intelligence GmbH",
@@ -707,7 +678,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "People Trace UK Ltd",
@@ -717,7 +688,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "PMDSC Ltd",
@@ -727,7 +698,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "QUADRESS GmbH",
@@ -738,7 +709,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Ramper Desenvolvimento de Software Ltda",
@@ -749,7 +720,7 @@
    "only": [
     "brazil"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "RB Information Services",
@@ -759,7 +730,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Reverse Australia",
@@ -770,7 +741,7 @@
    "only": [
     "australia"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Sagacity Solutions Limited (My Data Choices)",
@@ -780,7 +751,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Scott's Directories (MacRAE'S)",
@@ -791,7 +762,7 @@
     "quebec",
     "canada_other"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Seawave Media Ltd",
@@ -801,7 +772,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Selectabase Limited",
@@ -811,17 +782,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "Serasa",
-   "website": "https://www.serasa.com.br",
-   "rights_url": "https://www.serasa.com.br/protecao-dados-pessoais/conheca-seus-direitos",
-   "evidence": "https://www.serasa.com.br/privacidade",
-   "only": [
-    "brazil"
-   ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Simunix Limited (ukphonebook.com)",
@@ -831,7 +792,7 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "smrtr",
@@ -841,17 +802,17 @@
    "only": [
     "australia"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Soluciones Nodo Norte, S.L.",
    "email": "info@comprarbasesdedatos.com",
    "website": "https://comprarbasesdedatos.com",
-   "evidence": "https://comprarbasesdedatos.com/bases-de-datos/comprar-bases-de-datos-de-particulares/",
+   "evidence": "https://comprarbasesdedatos.com/aspectos-legales/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "TwentyCi Data Ltd",
@@ -861,30 +822,18 @@
    "only": [
     "uk"
    ],
-   "checked": "2026-11-28"
-  },
-  {
-   "name": "Yellow Pages Digital & Media Solutions Limited (Canada411)",
-   "email": "privacy@yp.ca",
-   "website": "https://www.canada411.ca",
-   "rights_url": "https://www.canada411.ca/help.html?key=profile",
-   "evidence": "https://www.canada411.ca/help.html?key=starting",
-   "only": [
-    "quebec",
-    "canada_other"
-   ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Zecible (NOTE BLEUE SAS)",
    "email": "confidentialite@notebleue.com",
    "website": "https://www.zecible.fr",
    "rights_url": "https://mydata.zecible.fr",
-   "evidence": "https://www.zecible.fr/actualites-zecible/faq-sur-les-fichiers-zecible",
+   "evidence": "https://www.zecible.fr/nos-prestations/fichiers-de-particuliers-location-vente-enrichissement-email-mobile-fixe-postal/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Österreichische Post AG",
@@ -895,7 +844,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-02"
   },
   {
    "name": "Iper Direkte AS",
@@ -906,7 +855,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Selekt Markedsdata AS",
@@ -916,18 +865,18 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Portalen Gruppen AS (Markedsdata)",
    "email": "slett@reply.varsel.markedsdata.no",
    "website": "https://markedsdata.no",
    "rights_url": "https://markedsdata.no/slett-mine-opplysninger/",
-   "evidence": "https://markedsdata.no/aksjonaeropplysninger/",
+   "evidence": "https://markedsdata.no/personvern/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Dun & Bradstreet Norway AS",
@@ -938,7 +887,7 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Já hf.",
@@ -948,27 +897,17 @@
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "1819 miðlar",
    "email": "1819@1819.is",
    "website": "https://1819.is",
-   "evidence": "https://1819.is/um/fyrirtaekid/personuverndarstefna/",
+   "evidence": "https://1819.is/um/fyrirtaekid/medferd-personuupplysinga/",
    "only": [
     "eu"
    ],
-   "checked": "2026-11-29"
-  },
-  {
-   "name": "Gutenberg AG (adressen.li)",
-   "email": "office@adressen.li",
-   "website": "https://adressen.li",
-   "evidence": "https://adressen.li/datenschutz",
-   "only": [
-    "eu"
-   ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "AZ Direct AG",
@@ -978,7 +917,7 @@
    "only": [
     "switzerland"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "KünzlerBachmann Directmarketing AG",
@@ -988,29 +927,29 @@
    "only": [
     "switzerland"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "SAZ Services AG",
    "email": "datenschutz.ch@saz.com",
    "website": "https://www.saz.com",
    "rights_url": "https://www.saz.com/de/datenschutz",
-   "evidence": "https://www.saz.com/de/datenschutz",
+   "evidence": "https://www.saz.com/de/direct-marketing-services/address-services",
    "only": [
     "switzerland"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Moneyhouse (Neue Zürcher Zeitung AG)",
    "email": "contact@moneyhouse.ch",
    "website": "https://www.moneyhouse.ch",
    "rights_url": "https://www.moneyhouse.ch/de/privacy",
-   "evidence": "https://address.moneyhouse.ch/",
+   "evidence": "https://address.moneyhouse.ch/privatadressen",
    "only": [
     "switzerland"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Swisscom Directories AG (localsearch)",
@@ -1021,7 +960,7 @@
    "only": [
     "switzerland"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "BatchData (Entree, LLC)",
@@ -1032,7 +971,7 @@
     "california",
     "us_other"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Directline Holdings",
@@ -1042,7 +981,7 @@
    "only": [
     "south_africa"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "List SA",
@@ -1052,7 +991,7 @@
    "only": [
     "south_africa"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "Teikoku Databank (TDB)",
@@ -1062,14 +1001,130 @@
    "only": [
     "japan"
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-02"
   },
   {
    "name": "The Trade Desk",
    "website": "https://www.thetradedesk.com",
    "rights_url": "https://submit-irm.trustarc.com/services/validation/short/d9f1fb99/?brandId=9cbf55ca-6676-48dc-8e9f-ff1f056f80a5",
    "evidence": "https://www.thetradedesk.com/legal/privacy",
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Adress.se",
+   "email": "offert@adress.se",
+   "website": "https://adress.se",
+   "evidence": "https://adress.se/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Adressleverantören",
+   "email": "info@adressleverantoren.se",
+   "website": "https://adressleverantoren.se",
+   "rights_url": "https://adressleverantoren.se/gdpr/",
+   "evidence": "https://adressleverantoren.se/adresser-till-privatpersoner/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Beleader",
+   "email": "dpo@beleader.com",
+   "website": "https://beleader.com",
+   "rights_url": "https://beleader.com/es/baja",
+   "evidence": "https://beleader.com/es/base-de-datos/particulares",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Byndle",
+   "email": "post@byndle.no",
+   "website": "https://byndle.no",
+   "rights_url": "https://opplysning.byndle.no/er-du-oppfort",
+   "evidence": "https://byndle.no/personvern",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Company.info",
+   "email": "service@company.info",
+   "website": "https://companyinfo.nl",
+   "evidence": "https://companyinfo.nl/privacy/privacy-dataverwerking/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Direct100",
+   "email": "geral@direct100.mobi",
+   "website": "https://direct100.mobi",
+   "evidence": "https://direct100.mobi/base-de-dados-email",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "DMSales",
+   "email": "iod@dmsales.com",
+   "website": "https://dmsales.com",
+   "rights_url": "https://dbms.com.pl/iod/",
+   "evidence": "https://dmsales.com/konsumenckie-bazy-danych-b2c/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Fonecta",
+   "email": "tietosuoja@fonecta.com",
+   "website": "https://www.fonecta.fi",
+   "evidence": "https://tuki.fonecta.com/tietosuojaseloste",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Optimal Kommunikation",
+   "email": "drift@optimalkommunikation.se",
+   "website": "https://www.optimalkommunikation.se",
+   "rights_url": "https://www.optimalkommunikation.se/integritetspolicy",
+   "evidence": "https://www.optimalkommunikation.se/tjanster/adressregister-privatpersoner",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Panorama Firm (WeNet)",
+   "email": "iod@wenet.pl",
+   "website": "https://panoramadanych.pl",
+   "rights_url": "https://panoramadanych.pl/obowiazek-informacyjny-2/",
+   "evidence": "https://panoramadanych.pl/udostepnianie-bazy-danych/bazy-danych-panorama-firm/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "yasni GmbH",
+   "email": "datenschutz@yasni.de",
+   "website": "https://www.yasni.de",
+   "evidence": "https://www.yasni.de/datenschutz",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-02"
   }
  ],
  "looked_at": {
@@ -1300,7 +1355,82 @@
   "Liga de Defensa Comercial (LIDECO)": "Credit and commercial reports, which this tool does not cover.",
   "Pappers": "Read 2026-12-01. It republishes the French national company register (RNE) and SIRENE, which name company officers as the law requires them to be published; requests go through its own form. Nothing read shows data about private people beyond that register.",
   "Societe.com": "Read 2026-12-01. It republishes the French company registers (RNE, SIRENE) about companies and their officers; requests go to dpo@societe.com. Nothing read shows data about private people beyond those registers.",
-  "Bancomail": "Read 2026-12-01. Business contact lists; its database policy says it does not process data of private individuals or consumers."
+  "Bancomail": "Read 2026-12-01. Business contact lists; its database policy says it does not process data of private individuals or consumers.",
+  "Compass-Verlag": "Read 2026-12-02. A company information publisher whose data comes almost entirely from public sources. Nothing read shows it sells data about private people.",
+  "KSV1870 Information": "Credit and commercial reports, which this tool does not cover.",
+  "Companyweb": "Read 2026-12-02. Company and credit information about businesses, the self-employed and company officers. Credit and commercial reports, which this tool does not cover.",
+  "Telenet": "Read 2026-12-02. A telecom operator; its privacy policy says it shares no data with advertisers. Nothing read shows it sells data about people.",
+  "APIS Europe AD": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
+  "Ciela Norma AD": "Read 2026-12-02. A legal information publisher; its privacy policy names advisers, suppliers and authorities as recipients and describes no sale or rental of data.",
+  "HROK d.o.o.": "Credit reporting, which this tool does not cover.",
+  "Styria medijski servisi d.o.o. (Styria Imenik)": "Read 2026-12-02. Its notice covers an internal staff directory, not a list of the public.",
+  "CBCB – Czech Banking Credit Bureau": "Credit reporting, which this tool does not cover.",
+  "CNCB – Czech Non-Banking Credit Bureau": "Credit reporting, which this tool does not cover.",
+  "KONTABASE": "Read 2026-12-02. It sells databases of businesses to businesses; lists of companies, not people.",
+  "MEDIATEL CZ, s.r.o. (Zlaté Stránky)": "Read 2026-12-02. A business directory; nothing read shows data about private people.",
+  "SOLUS": "Credit reporting, which this tool does not cover.",
+  "Risika": "Credit and commercial reports, which this tool does not cover.",
+  "Osoite Internet (osoite.fi)": "Read 2026-12-02. A domain and hosting company; its privacy notice covers its own customers.",
+  "Suomen Asiakastieto": "Credit reporting, which this tool does not cover.",
+  "Valopilkku (020202.fi)": "Read 2026-12-02. A phone directory; its page says listings are changed or removed through the subscriber's own telephone operator.",
+  "Didomi": "Read 2026-12-02. A consent-management platform; its privacy policy says it does not sell any of the personal information it collects.",
+  "Equativ (ex-Smart AdServer)": "Read 2026-12-02. An advertising platform; its notice says it does not know people's names, addresses, email addresses or phone numbers.",
+  "Orange (annuaire 118712)": "Read 2026-12-02. A telecom operator; it passes its subscribers' directory listings to directory publishers as French law provides. Nothing read shows it sells data about people.",
+  "Sirdata": "Read 2026-12-02. Its policy says it collects only data that does not directly identify anyone.",
+  "North Data": "Read 2026-12-02. It republishes company registers, insolvency notices and the Federal Gazette. Nothing read shows data about private people beyond those registers.",
+  "SCHUFA Holding": "Credit reporting, which this tool does not cover.",
+  "Tiresias S.A.": "Credit reporting, which this tool does not cover.",
+  "BISZ Központi Hitelinformációs Zrt.": "Credit reporting, which this tool does not cover.",
+  "OPTEN Informatikai Kft.": "Read 2026-12-02. A company information database built from the company register and filed accounts; people appear in it only in a business capacity.",
+  "CTC Consorzio Tutela del Credito": "Credit reporting, which this tool does not cover.",
+  "Cerved Group": "Read 2026-12-02. Business information and credit reports; its notice says data about consumer relationships is not processed. Credit and commercial reports, which this tool does not cover.",
+  "Gruppo Mondadori": "Read 2026-12-02. A publisher; its policy says data may go to organisations acting as independent controllers, but nothing read shows it sells or rents data about people.",
+  "Il Sole 24 ORE": "Read 2026-12-02. A publisher; its policy says data may be passed to third parties, but nothing read shows it sells or rents data about people.",
+  "InfoCamere": "Read 2026-12-02. It runs the Italian chambers of commerce's business register systems. Nothing read shows data about private people beyond that register.",
+  "Modefinance": "Credit and commercial reports, which this tool does not cover.",
+  "Poste Italiane": "Read 2026-12-02. A postal operator; its notice describes passing profiling data to companies of its own group for marketing. Nothing read shows it sells or rents data about people to clients.",
+  "Creditinfo Latvia (KIB)": "Credit reporting, which this tool does not cover.",
+  "Editus Luxembourg S.A.": "Read 2026-12-02. A phone directory; its policy says it only receives the databases the Luxembourg operators send it. Nothing read shows it sells data about people.",
+  "Allemedia (Telefoongids NL)": "Read 2026-12-02. A directory of business phone numbers; nothing read shows data about private people.",
+  "Drimble": "Read 2026-12-02. Its B2B data covers companies and their directors, taken from official registers. Nothing read shows data about private people beyond those registers.",
+  "Places Nummerinformatie (Telefoonboek.nl)": "Read 2026-12-02. A phone directory of names, addresses and numbers; nothing read shows where its listings come from or that it sells them. Removal requests go to info@places.nl.",
+  "Spotta (Netwerk VSP)": "Read 2026-12-02. Its privacy policy says it does not sell personal data to third parties.",
+  "Telefoongids.com": "Read 2026-12-02. A business directory; nothing read shows data about private people.",
+  "contactendatabase.nl": "Read 2026-12-02. It sells address files of Dutch businesses (name, address, phone, general email, website); lists of companies, not people.",
+  "Posten Bring": "Read 2026-12-02. A postal operator; its policy says people can block it from updating their address with other businesses. Nothing read shows it sells or rents address lists.",
+  "Proff Norge": "Read 2026-12-02. The site at this name is a shop for cleaning supplies, not a data business.",
+  "Biuro Informacji Kredytowej (BIK)": "Credit reporting, which this tool does not cover.",
+  "KBIG": "Credit reporting, which this tool does not cover.",
+  "KSV Polska": "Credit and commercial reports, which this tool does not cover.",
+  "Krajowy Rejestr Długów (KRD)": "Credit reporting, which this tool does not cover.",
+  "Iberinform Portugal": "Credit and commercial reports, which this tool does not cover.",
+  "Páginas Amarelas (PAI)": "Read 2026-12-02. A business directory for small and medium companies; nothing read shows data about private people.",
+  "Racius": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
+  "RevaliQ": "Read 2026-12-02. Its data is about companies, which ask for removal by email; lists of companies, not people.",
+  "TERMENE JUST S.R.L. (Termene.ro)": "Read 2026-12-02. Company information with court and payment-incident records for registered clients. Credit and commercial reports, which this tool does not cover.",
+  "SBCB – Slovak Banking Credit Bureau": "Credit reporting, which this tool does not cover.",
+  "TSmedia (Bizi.si, TIS)": "Read 2026-12-02. It publishes only data that official bodies already publish about businesses.",
+  "WeNet SK, s.r.o. (Zlaté stránky)": "Read 2026-12-02. A phone directory whose listings come from telephone operators with the subscriber's consent.",
+  "Adsmurai": "Read 2026-12-02. An advertising agency; its privacy policy says it does not sell personal information.",
+  "Beedigital (Páginas Amarillas/Blancas)": "Read 2026-12-02. It publishes the details of traders and professionals in their business capacity; nothing read shows data about private people.",
+  "Correos": "Read 2026-12-02. A postal operator; its privacy policy says data is not, as a rule, passed to others.",
+  "Iberinform Internacional": "Credit and commercial reports, which this tool does not cover.",
+  "Kreedix OÜ (Inforegister.ee)": "Read 2026-12-02. Company and credit information; its policy says it does not collect data describing people's private lives. Credit and commercial reports, which this tool does not cover.",
+  "MDirector (ISPD)": "Read 2026-12-02. An email and SMS marketing platform; its policy says nothing about selling data, and the phone database it was reported for sits on a sister brand without saying whose numbers they are.",
+  "Publisuites (Prensa Ibérica)": "Read 2026-12-02. Its privacy policy says it does not pass data to third parties unless the law requires it.",
+  "DMDsweden": "Read 2026-12-02. A digital signage company, not a data business.",
+  "Eniro Group (Eniro.se, Krak.dk, Gule Sider)": "Read 2026-12-02. Its Swedish site publishes under a publishing certificate (utgivningsbevis), which it says frees it from deleting under the GDPR.",
+  "Artemis Credit Bureau Ltd": "Credit reporting, which this tool does not cover.",
+  "CypInfo (Cyprus Business Directory)": "Read 2026-12-02. A business directory; its privacy policy says it does not sell personal data.",
+  "192.com Ltd": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
+  "Solocal (PagesJaunes)": "Read 2026-12-02. A phone directory; its page says the subscriber's telephone operator alone records and manages the listing choices.",
+  "Ratsit AB": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
+  "Hitta.se": "Read 2026-12-02. It publishes under a publishing certificate (utgivningsbevis), like the other Swedish people-search sites left out.",
+  "Mrkoll.se (Nusvar AB)": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
+  "Adform A/S": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
+  "Schibsted ASA": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
+  "Nationale Telefoongids": "Read 2026-12-02. A reverse phone lookup that shows a person's name and address; it publishes no email address and nothing read says where its listings come from.",
+  "Schober Information Group Deutschland GmbH": "Read 2026-12-02. Now Capaneo, which is on the list."
  },
  "dead": {
   "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
@@ -1622,6 +1752,41 @@
    "name": "JJGarrett Holdings LLC dba Community Impact Printing",
    "checked": "2026-11-29",
    "why": "Read 2026-11-29. Its site is a commercial printer, and its privacy policy says it does not sell, trade or rent personal information. Community Impact, the publisher that says it sells data, has its own entry."
+  },
+  "more-kinesso-uk-services": {
+   "name": "Kinesso (UK services)",
+   "checked": "2026-12-02",
+   "why": "Read 2026-12-02. Its services privacy notice says it works only with pseudonymous information, not names, email addresses or phone numbers."
+  },
+  "more-electric-marketing": {
+   "name": "Electric Marketing Ltd",
+   "checked": "2026-12-02",
+   "why": "Read 2026-12-02. Its own site says it closed its data operation in September 2026."
+  },
+  "more-fabian-wolf-data-services": {
+   "name": "Fabian Wolf – Data Services",
+   "checked": "2026-12-02",
+   "why": "Read 2026-12-02. Its own site says it does not collect or trade data about private people."
+  },
+  "more-empresaqui-tecnologia-da-informacao-ltda": {
+   "name": "Empresaqui Tecnologia da Informacao Ltda.",
+   "checked": "2026-12-02",
+   "why": "Read 2026-12-02. It republishes Brazilian company registrations with the people linked to those companies. Nothing read shows data about private people beyond that."
+  },
+  "more-serasa": {
+   "name": "Serasa",
+   "checked": "2026-12-02",
+   "why": "Read 2026-12-02. Credit reporting, which this tool does not cover; its privacy page names clients as recipients for credit and fraud checks, not marketing."
+  },
+  "more-yellow-pages-digital-media-solutions-canada411": {
+   "name": "Yellow Pages Digital & Media Solutions Limited (Canada411)",
+   "checked": "2026-12-02",
+   "why": "Read 2026-12-02. A phone directory; its pages do not say it sells or rents the listings, and a removal on Canada411 covers that site only."
+  },
+  "more-gutenberg-ag-adressen-li": {
+   "name": "Gutenberg AG (adressen.li)",
+   "checked": "2026-12-02",
+   "why": "Read 2026-12-02. It publishes the Liechtenstein phone book for Telecom Liechtenstein; nothing read shows it sells or rents the listings."
   }
  }
 }

@@ -279,7 +279,7 @@ class Case(unittest.TestCase):
         }
         # And what those wider rules must leave alone: "we could not find you" followed by a demand is still the demand, so it
         # gets its answer; thanks for a form is a receipt; a contact form in a footer is not a demand; a deletion is still done.
-        replies = {
+        replies.update({
             'We were unable to locate any records matching the information you provided. Please provide your date of birth and current address so we can search again.': 'wants_details',
             'We could not locate any records for you. To proceed, please send a copy of your government-issued ID.': 'wants_id',
             'We have processed your request. Unfortunately we could not find you; please provide your date of birth.': 'wants_details',
@@ -287,7 +287,9 @@ class Case(unittest.TestCase):
             'We have received your request and will respond within 45 days. Please do not reply to this email; for questions please use our contact form.': 'received',
             'You can use the form on our website or reply to this email, whichever you prefer. We have received your request.': 'received',
             'We have processed your request. Your data has been deleted. We could not find you on our marketing list.': 'done',
-        }
+            # A portal's answer that also asks for "additional information" names its form as the way to give it (issue #55).
+            'To process your request we need additional information. You must fill out the following form: Data Rights Request Form.': 'use_form',
+        })
         for text, kind in replies.items():
             self.assertEqual(fdb.classify(text), kind, text)
 
