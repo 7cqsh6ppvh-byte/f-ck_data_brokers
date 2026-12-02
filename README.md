@@ -80,13 +80,17 @@ You get a menu. Go down the list:
 
 Every menu item is also a command, if you prefer: `python fuck_data_brokers.py --help`.
 
-**Or install it**, lists included, straight from this repository:
+**Or install it** with pip, lists included:
+
+```
+pip install fuck-data-brokers
+```
+
+Then type `fuck-data-brokers` wherever this page says `python fuck_data_brokers.py`. `pip install --upgrade fuck-data-brokers` gets the newest version: PyPI gets one the day the tool changes, and each week the lists do. For the very latest lists, install straight from this repository instead, and run the same line again to update:
 
 ```
 pip install https://github.com/gary23w/f-ck_data_brokers/archive/refs/heads/main.zip
 ```
-
-Then type `fuck-data-brokers` wherever this page says `python fuck_data_brokers.py`. Run the same line again to update.
 
 ## Sending the letters, for free
 
