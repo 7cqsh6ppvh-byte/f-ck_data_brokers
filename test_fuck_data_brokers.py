@@ -291,6 +291,24 @@ class Case(unittest.TestCase):
         for text, kind in replies.items():
             self.assertEqual(fdb.classify(text), kind, text)
 
+    def test_we_got_it_and_it_is_pending_is_not_a_refusal(self):
+        # A refusal refuses; "not yet" and "if we cannot" do not.
+        for text in (
+            'Thank you for contacting us. We have received your request and it is pending processing. If we are unable to verify the request, we will contact you.',
+            'Your request has not been declined. It has not been processed yet and is being worked on within the time the law allows.',
+            'We received your request. Your data has not been deleted yet; deletion will be completed within 45 days.',
+            'We received your request. We are unable to complete your request within 45 days and need an additional 45 days to respond.',
+            'Your request is under review and we will write to you when that review ends.',
+        ):
+            self.assertEqual(fdb.classify(text), 'received', text)
+        for text in (
+            'We cannot process your request.',
+            'Your request is denied because we could not verify your identity.',
+            'We received your request. After review, it has been declined: this law does not apply to us.',
+            'We are unable to honor requests that arrive by email on behalf of someone else.',
+        ):
+            self.assertEqual(fdb.classify(text), 'refused', text)
+
     def test_a_reply_it_cannot_read_is_taught_once_and_read_from_then_on(self):
         request = self.sent_request('california')
         odd = 'Your file is now in the purge queue with our vendor.'
