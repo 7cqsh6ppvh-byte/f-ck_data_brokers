@@ -4891,6 +4891,26 @@
    "source": "reported, with evidence",
    "website": "https://www.addressvitt.it"
   },
+  "more-adress-se": {
+   "email": "offert@adress.se",
+   "name": "Adress.se",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://adress.se"
+  },
+  "more-adressleverant-ren": {
+   "email": "info@adressleverantoren.se",
+   "name": "Adressleverantören",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://adressleverantoren.se/gdpr/",
+   "source": "reported, with evidence",
+   "website": "https://adressleverantoren.se"
+  },
   "more-affilyads-b-v-uk-freebies": {
    "email": "dpo@affilyads.com",
    "name": "AffilyAds B.V. (UK Freebies)",
@@ -4992,6 +5012,16 @@
    "source": "reported, with evidence",
    "website": "https://www.bedirect-online.de"
   },
+  "more-beleader": {
+   "email": "dpo@beleader.com",
+   "name": "Beleader",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://beleader.com/es/baja",
+   "source": "reported, with evidence",
+   "website": "https://beleader.com"
+  },
   "more-bigdatacorp": {
    "email": "lgpd@bigdatacorp.com.br",
    "name": "BigDataCorp",
@@ -5021,6 +5051,16 @@
    "rights_url": "https://www.bpost.be/en/forms/personal_data/step1",
    "source": "reported, with evidence",
    "website": "https://www.bpost.be"
+  },
+  "more-byndle": {
+   "email": "post@byndle.no",
+   "name": "Byndle",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://opplysning.byndle.no/er-du-oppfort",
+   "source": "reported, with evidence",
+   "website": "https://byndle.no"
   },
   "more-caci": {
    "email": "",
@@ -5077,6 +5117,18 @@
   "more-companydata-com-consumer-data-b-v": {
    "email": "info@companydata.com",
    "name": "CompanyData.com Consumer Data B.V.",
+   "only": [
+    "australia",
+    "canada_other",
+    "eu",
+    "israel",
+    "japan",
+    "mexico",
+    "other",
+    "quebec",
+    "switzerland",
+    "uk"
+   ],
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://companydata.com"
@@ -5132,7 +5184,7 @@
    "website": "https://databubble.co.uk"
   },
   "more-data-hq": {
-   "email": "legal@datahq.co.uk",
+   "email": "compliance@datahq.co.uk",
    "name": "Data HQ Limited",
    "only": [
     "uk"
@@ -5221,6 +5273,16 @@
    "source": "reported, with evidence",
    "website": "https://www.postdirekt.de"
   },
+  "more-direct100": {
+   "email": "geral@direct100.mobi",
+   "name": "Direct100",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://direct100.mobi"
+  },
   "more-directline-holdings": {
    "email": "",
    "name": "Directline Holdings",
@@ -5230,6 +5292,16 @@
    "rights_url": "https://www.dlhsa.co.za/opt-out.html",
    "source": "reported, with evidence",
    "website": "https://www.dlhsa.co.za"
+  },
+  "more-dmsales": {
+   "email": "iod@dmsales.com",
+   "name": "DMSales",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://dbms.com.pl/iod/",
+   "source": "reported, with evidence",
+   "website": "https://dmsales.com"
   },
   "more-dpit": {
    "email": "auskunft@dp-it.at",
@@ -5288,16 +5360,6 @@
    "source": "reported, with evidence",
    "website": "https://www.egentic.com"
   },
-  "more-electric-marketing": {
-   "email": "compliance@electricmarketing.co.uk",
-   "name": "Electric Marketing Ltd",
-   "only": [
-    "uk"
-   ],
-   "rights_url": "",
-   "source": "reported, with evidence",
-   "website": "https://www.electricmarketing.co.uk"
-  },
   "more-elenchi-telefonici-s-r-l": {
    "email": "privacy@elenchitelefonici.it",
    "name": "Elenchi Telefonici S.r.l.",
@@ -5307,16 +5369,6 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.indirizzi.it"
-  },
-  "more-empresaqui-tecnologia-da-informacao-ltda": {
-   "email": "juridico@empresaqui.com",
-   "name": "Empresaqui Tecnologia da Informacao Ltda.",
-   "only": [
-    "brazil"
-   ],
-   "rights_url": "",
-   "source": "reported, with evidence",
-   "website": "https://www.empresaqui.com.br"
   },
   "more-epsilon-international-uk-abacus": {
    "email": "nomail@epsilon.com",
@@ -5368,16 +5420,6 @@
    "source": "reported, with evidence",
    "website": "https://www.experian.co.uk"
   },
-  "more-fabian-wolf-data-services": {
-   "email": "datenschutz@adressbar.de",
-   "name": "Fabian Wolf – Data Services",
-   "only": [
-    "eu"
-   ],
-   "rights_url": "https://adressbar.de/datenschutz-anfrage/",
-   "source": "reported, with evidence",
-   "website": "https://adressbar.de"
-  },
   "more-first-locate-uk-tracegenie": {
    "email": "",
    "name": "First Locate UK Limited (Tracegenie)",
@@ -5387,6 +5429,16 @@
    "rights_url": "https://www.tracegenie.com/privacy.html",
    "source": "reported, with evidence",
    "website": "https://www.tracegenie.com"
+  },
+  "more-fonecta": {
+   "email": "tietosuoja@fonecta.com",
+   "name": "Fonecta",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.fonecta.fi"
   },
   "more-gb-group-gbg": {
    "email": "privacy.rights@gbg.com",
@@ -5418,16 +5470,6 @@
    "source": "reported, with evidence",
    "website": "https://www.global-group.de"
   },
-  "more-gutenberg-ag-adressen-li": {
-   "email": "office@adressen.li",
-   "name": "Gutenberg AG (adressen.li)",
-   "only": [
-    "eu"
-   ],
-   "rights_url": "",
-   "source": "reported, with evidence",
-   "website": "https://adressen.li"
-  },
   "more-idaia-easyfichiers-cartegie": {
    "email": "dpo@idaia.group",
    "name": "IDAIA (EasyFichiers, Cartegie)",
@@ -5437,6 +5479,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.easyfichiers.com"
+  },
+  "more-info": {
+   "email": "service@company.info",
+   "name": "Company.info",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://companyinfo.nl"
   },
   "more-informa-d-b-s-a-u": {
    "email": "dpo@informa.es",
@@ -5487,16 +5539,6 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://kbdirect.ch"
-  },
-  "more-kinesso-uk-services": {
-   "email": "",
-   "name": "Kinesso (UK services)",
-   "only": [
-    "uk"
-   ],
-   "rights_url": "https://kinesso.com/privacy-rights-request-uk/",
-   "source": "reported, with evidence",
-   "website": "https://kinesso.com"
   },
   "more-la-poste": {
    "email": "",
@@ -5649,6 +5691,16 @@
    "source": "reported, with evidence",
    "website": "https://omnisdata.co.uk"
   },
+  "more-optimal-kommunikation": {
+   "email": "drift@optimalkommunikation.se",
+   "name": "Optimal Kommunikation",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.optimalkommunikation.se/integritetspolicy",
+   "source": "reported, with evidence",
+   "website": "https://www.optimalkommunikation.se"
+  },
   "more-panadress-marketing-intelligence": {
    "email": "datenschutz@panadress.de",
    "name": "panadress marketing intelligence GmbH",
@@ -5658,6 +5710,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.panadress.de"
+  },
+  "more-panorama-firm-wenet": {
+   "email": "iod@wenet.pl",
+   "name": "Panorama Firm (WeNet)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://panoramadanych.pl/obowiazek-informacyjny-2/",
+   "source": "reported, with evidence",
+   "website": "https://panoramadanych.pl"
   },
   "more-people-trace-uk": {
    "email": "",
@@ -5790,16 +5852,6 @@
    "source": "reported, with evidence",
    "website": "https://selekt.no"
   },
-  "more-serasa": {
-   "email": "",
-   "name": "Serasa",
-   "only": [
-    "brazil"
-   ],
-   "rights_url": "https://www.serasa.com.br/protecao-dados-pessoais/conheca-seus-direitos",
-   "source": "reported, with evidence",
-   "website": "https://www.serasa.com.br"
-  },
   "more-simunix-ukphonebook-com": {
    "email": "",
    "name": "Simunix Limited (ukphonebook.com)",
@@ -5877,16 +5929,15 @@
    "source": "reported, with evidence",
    "website": "https://www.twentyci.co.uk"
   },
-  "more-yellow-pages-digital-media-solutions-canada411": {
-   "email": "privacy@yp.ca",
-   "name": "Yellow Pages Digital & Media Solutions Limited (Canada411)",
+  "more-yasni": {
+   "email": "datenschutz@yasni.de",
+   "name": "yasni GmbH",
    "only": [
-    "canada_other",
-    "quebec"
+    "eu"
    ],
-   "rights_url": "https://www.canada411.ca/help.html?key=profile",
+   "rights_url": "",
    "source": "reported, with evidence",
-   "website": "https://www.canada411.ca"
+   "website": "https://www.yasni.de"
   },
   "more-zecible-note-bleue-sas": {
    "email": "confidentialite@notebleue.com",
