@@ -80,6 +80,14 @@ You get a menu. Go down the list:
 
 Every menu item is also a command, if you prefer: `python fuck_data_brokers.py --help`.
 
+**Or install it**, lists included, straight from this repository:
+
+```
+pip install https://github.com/gary23w/f-ck_data_brokers/archive/refs/heads/main.zip
+```
+
+Then type `fuck-data-brokers` wherever this page says `python fuck_data_brokers.py`. Run the same line again to update.
+
 ## Sending the letters, for free
 
 You do not need to pay for an email service. Pick whichever is easier.
