@@ -612,6 +612,15 @@ def smtp_host(profile):
     return os.environ.get('FDB_SMTP_HOST') or FREE_MAIL.get(email_domain(profile['email']), '')
 
 
+def check_sign_in(profile):
+    """Outlook.com, Hotmail and Live take only Microsoft's own sign-in (Modern Auth, OAuth2), never a password or an app
+    password: https://support.microsoft.com/office/d088b986-291d-42b8-9564-9c414e2aa040 (issue 52). Say so before
+    asking for a password the mailbox refuses whatever it is."""
+    if smtp_host(profile) == FREE_MAIL['outlook.com']:
+        raise Oops('Outlook.com, Hotmail and Live mailboxes take only Microsoft\'s own sign-in, not a password or app password, '
+                   'so this tool cannot send or read mail there. Use the send page instead; it needs nothing.')
+
+
 # The copy buttons. Browsers differ: the modern clipboard can be missing or refused, so there is an older method
 # behind it, and if both fail the button says so and the letter is right there to select by hand.
 COPY_SCRIPT = ('<script>document.addEventListener("click",function(e){var b=e.target,v=b.getAttribute&&b.getAttribute("data-copy");if(v===null||v===undefined)return;'
@@ -652,7 +661,8 @@ def write_send_page(state):
                      '<p>Or copy and paste: <button data-copy="' + e(to) + '">Copy address</button> <button data-copy="' + e(subject) + '">Copy subject</button> '
                      '<button data-copy="' + e(body) + '">Copy letter</button></p><pre>' + e(body) + '</pre></section>')
     return write_page('send.html', 'Letters to send', 'letters to send', 'Each button opens a ready letter in your own email. Press send, then come back for the next one. '
-                      'When you are done, run <code>sent all</code> so the clock starts.', cards)
+                      'If "Open in my mail app" does nothing, use the copy buttons and paste the letter into the mail you use in your browser. '
+                      'When you are done, run <code>sent all</code> so the clock starts. To leave one out, run <code>skip</code> with its reference first.', cards)
 
 
 PAGE = ('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title>'
@@ -671,15 +681,17 @@ def write_page(name, title, heading, intro, cards):
     return str(outbox(name))
 
 
-def make_email(profile, to, subject, body):
+def make_email(profile, to, subject, body, cte=None):
     message = EmailMessage()
     message['From'], message['To'], message['Subject'] = profile['email'], to, subject
-    message.set_content(body)
+    message.set_content(body, cte=cte)
     return message
 
 
 def write_draft(profile, to, subject, body, ref, label):
-    outbox(ref + '-' + label + '.eml').write_bytes(bytes(make_email(profile, to, subject, body)))
+    # A draft is written as plain text, with none of the quoted-printable "=" line breaks that some mail programs
+    # misread, showing "eras=re" for "erasure" (issue 53). Mail the tool sends itself is still encoded for the wire.
+    outbox(ref + '-' + label + '.eml').write_bytes(bytes(make_email(profile, to, subject, body, '8bit')))
     return str(outbox(ref + '-' + label + '.eml'))
 
 
@@ -706,6 +718,7 @@ def smtp_send(profile, items, password=None, sent=lambda item, bounced=False: No
     if not smtp_host(profile):
         raise Oops('This tool does not know the sending server for ' + (email_domain(profile['email']) or 'your address') + '. Your provider\'s help pages list it (search its name and "SMTP server"). '
                    'Type it when "send" asks, or set FDB_SMTP_HOST to it. No server or app password? Use the send page instead; it needs nothing.')
+    check_sign_in(profile)
     host, port = smtp_host(profile), int(os.environ.get('FDB_SMTP_PORT') or 587)
     context, implicit = ssl.create_default_context(), port == 465 or os.environ.get('FDB_SMTP_SSL') == '1'  # 465 is encrypted from the first byte (SMTPS); 587 upgrades with STARTTLS
     with (smtplib.SMTP_SSL(host, port, local_hostname='localhost', timeout=60, context=context) if implicit
@@ -757,8 +770,11 @@ def find_brokers(state, text='', limit=50):
 
 def skip_brokers(state, text, undo=False):
     """Leave brokers out. You decide who gets a letter: a broker you skip is never written to, and a letter
-    already written for it but not yet sent is thrown away."""
+    already written for it but not yet sent is thrown away. Given a request's reference instead, it sets aside only the
+    answer, reminder or notice written for that request and not yet sent, and does not count it as sent."""
     want = str(text).strip().lower()
+    if want in state['requests']:
+        return {'set_aside': clear_mail(state, lambda item: item['ref'] == want, sent=False)}
     if not want:
         raise Oops('Say which brokers: a word from their name.')
     keys = [key for key, b in state['brokers'].items() if want in b['name'].lower()]
@@ -768,6 +784,7 @@ def skip_brokers(state, text, undo=False):
     if not undo:
         for ref in [ref for ref, r in state['requests'].items() if r['broker'] in keys and r['state'] == 'draft' and not r['sent_at']]:
             del state['requests'][ref]
+        clear_mail(state, lambda item: item['ref'] in state['requests'] and state['requests'][item['ref']]['broker'] in keys, sent=False)
     return {'brokers': sorted(state['brokers'][key]['name'] for key in keys), 'skipped_now': not undo}
 
 
@@ -846,15 +863,22 @@ def queue(state, profile, broker, ref, label, subject, body):
     return write_draft(profile, broker['email'], subject, body, ref, label)
 
 
-def clear_mail(state, match):
+def clear_mail(state, match, sent=True):
+    """Take mail off the queue because it went, or set it aside unsent. Mail set aside never counts: an answer in it is
+    not given, a final notice starts no clock, and a reminder may be written again."""
     done, kept = [], []
     for item in state.get('mail', []):
-        if match(item):
-            if item['ref'] in state['requests']:
-                log(state['requests'][item['ref']], mail_label(item['label']).capitalize() + ' sent.')
-            done.append(item['ref'] + ' (' + item['label'] + ')')
-        else:
+        request = state['requests'].get(item['ref'])
+        if not match(item):
             kept.append(item)
+            continue
+        if request and not sent:
+            kind = 'final_notice' if item['label'] == 'final-notice' else item['label'].replace('answer-', '', 1)
+            request['answers'] = [k for k in request['answers'] if k != kind]
+            request.pop({'final_notice': 'notice_due', 'reminder': 'reminded'}.get(kind, ''), None)
+        if request:
+            log(request, mail_label(item['label']).capitalize() + (' sent.' if sent else ' set aside, not sent.'))
+        done.append(item['ref'] + ' (' + item['label'] + ')')
     state['mail'] = kept
     return done
 
@@ -884,7 +908,7 @@ def send_all(state, limit=20, password=None):
     def accepted(item, bounced=False):
         request = state['requests'][item['ref']]
         if bounced:  # as a bounce reply: their form if they have one, otherwise the address is dead
-            state['mail'] = [m for m in state.get('mail', []) if m['ref'] != item['ref']]
+            clear_mail(state, lambda m: m['ref'] == item['ref'], sent=False)
             request.update(state='form', via='form', body=form_text(profile, request['law'], item['ref'])) if form_url(state['brokers'][request['broker']]) else request.update(state='bounced')
             log(request, 'Bounced: ' + item['to'] + ' does not exist.')
             done.append(item['ref'] + ' (bounced: ' + item['to'] + ' does not exist)')
@@ -1035,6 +1059,12 @@ def read_reply(state, ref, text):
         result['meaning'] += ' Then teach me, so I read the next one myself: teach KIND "a few words from it". KIND is one of: ' + ', '.join(k for k in MEANING if k != 'unclear') + '.'
     broker_domain = email_domain(broker.get('email'))
     moved = next((a for a in re.findall(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', str(text).lower()) if kind == 'moved' and a != broker.get('email', '').lower() and broker_domain and email_domain(a) == broker_domain), '')
+    # Their newer word makes what waits to go to them out of date (issues 49 and 50): a new excuse gets its own answer, and
+    # "done", "nothing held", a bounce or a new address leaves nothing to send. "Received", a link to click or a reply
+    # nobody can read changes nothing, so the mail waiting for them stays.
+    out_of_date = bool(moved) or kind in ('done', 'no_record', 'bounced') or kind in ANSWERS
+    if out_of_date:  # what they say now replaces it; it is set aside, never counted as sent
+        clear_mail(state, lambda item: item['ref'] == ref, sent=False)
     if moved:  # only an address on the broker's own domain is believed; anything else could be anyone
         broker['email'] = moved
         request.update(state='draft', draft=write_draft(profile, moved, request['subject'], request['body'], ref, 'request'))
@@ -1072,6 +1102,7 @@ def read_reply(state, ref, text):
 
 
 def imap_host(profile):  # the reading server is the sending server's twin: smtp.example.com, imap.example.com
+    check_sign_in(profile)
     host = os.environ.get('FDB_IMAP_HOST') or smtp_host(profile).replace('smtp', 'imap', 1)
     if not host:
         raise Oops('I do not know your provider\'s mail server. Set FDB_IMAP_HOST, or paste replies with "reply".')
@@ -1212,8 +1243,8 @@ SILENCE_DAYS, AGAIN_DAYS = 14, 180
 
 def chase(state):
     """Reminders for brokers that went quiet, and where to complain about the ones that refused twice or never answered."""
-    profile, out = need_profile(state), {'reminders': [], 'complaints': []}
-    for request in state['requests'].values():
+    profile, out, skipped = need_profile(state), {'reminders': [], 'complaints': []}, set(state.get('skip', []))
+    for request in [r for r in state['requests'].values() if r['broker'] not in skipped]:  # a broker you skip is never written to
         broker, waiting = state['brokers'][request['broker']], request['state'] in ('sent', 'acknowledged', 'answered')
         if waiting and request['due_at'] and request['due_at'] < now() and not request.get('reminded'):
             subject, body = reminder_letter(profile, broker, request['law'], request)
@@ -1292,7 +1323,8 @@ TOOLS = [
     ('fdb_import_brokers', 'Download California\'s public data broker registry (several hundred brokers with privacy contacts).', {}, []),
     ('fdb_add_broker', 'Add one broker by hand. Use only a privacy email address published on the broker\'s own site.', {'name': 'Broker name', 'email': 'Privacy email address', 'website': 'Website'}, ['name', 'email']),
     ('fdb_find_brokers', 'Look through the broker list by name. Use it to show the person who is on the list before any letter is written.', {'text': 'Part of a broker name; leave out to see the first 50'}, []),
-    ('fdb_skip_brokers', 'Leave out every broker whose name contains the text, so it is never written to. The person decides who gets a letter. Set undo to "yes" to put them back.', {'text': 'Part of a broker name', 'undo': '"yes" to stop skipping them'}, ['text']),
+    ('fdb_skip_brokers', 'Leave out every broker whose name contains the text, so it is never written to. The person decides who gets a letter. Set undo to "yes" to put them back. '
+     'Given a request reference instead, it sets aside the answer, reminder or notice waiting to go for that request, without recording it as sent.', {'text': 'Part of a broker name, or a request reference', 'undo': '"yes" to stop skipping them'}, ['text']),
     ('fdb_write_letters', 'Write deletion and opt-out letters for brokers not yet asked. Returns each letter and its draft file. Sends nothing. Each letter gives the broker the person\'s name, email address and city, and nothing else.', {'limit': 'How many (default 20)', 'match': 'Only brokers whose name contains this text'}, []),
     ('fdb_forms', 'For brokers that answered "use our form", or publish no email address: returns each broker\'s own form page and the exact values to enter. If you have a browser tool you may open the page and fill the fields while the person watches; the person completes any CAPTCHA and presses submit themselves. Enter only the values given. Never upload an identity document. Afterwards call fdb_mark_sent.', {'limit': 'How many (default 10)', 'match': 'Only brokers whose name contains this text'}, []),
     ('fdb_form_demands_id', 'Call this when a broker\'s form will not go through without a photo of the person\'s identity document. Never upload one. The request carries on by email, or the tool says where to complain.', {'ref': 'Request reference'}, ['ref']),
@@ -1502,6 +1534,7 @@ def do_send(state, limit=20):
         host = ask('Sending (SMTP) server for ' + email_domain(state['profile']['email']) + ', from your provider\'s help pages (Enter if you do not know it)')
         if host:  # never guessed; kept for this run only, so "inbox" in the same session finds it too
             os.environ['FDB_SMTP_HOST'] = host
+    check_sign_in(state['profile'])
     password = None if os.environ.get('FDB_SMTP_PASS') or not smtp_host(state['profile']) else getpass.getpass('App password for ' + state['profile']['email'] + ' (not saved): ')
     done = send_all(state, limit, password)
     print(('Sent: ' + ', '.join(done) + '\nThe clock is running. They hate that.') if done else 'Nothing is waiting to be sent.')
@@ -1596,7 +1629,7 @@ COMMANDS = [
     ('letters', 'write deletion letters as drafts', [('--limit', dict(type=int, default=20)), ('--match', dict(default='', help='only brokers whose name contains this text')), ('--everything', dict(action='store_true', help='for a platform you name with --match: ask for all of it, your account included'))]),
     ('apps', 'social media, shops and big tech: their pages, and how to write to one', [('text', dict(nargs='?', default=''))]),
     ('find', 'look through the broker list by name', [('text', dict(nargs='?', default=''))]),
-    ('skip', 'never write to brokers whose name contains this text', [('text', {}), ('--undo', dict(action='store_true', help='stop skipping them'))]),
+    ('skip', 'never write to brokers whose name contains this text; with a req-... reference, set aside what waits to go for that request', [('text', {}), ('--undo', dict(action='store_true', help='stop skipping them'))]),
     ('noid', 'a form demanded your ID: carry the request on without it', [('ref', {})]),
     ('send', 'send the drafts from your own mailbox', [('--limit', dict(type=int, default=20))]),
     ('forms', 'brokers with no email: their form and your details, ready to paste', [('--limit', dict(type=int, default=10)), ('--match', dict(default='', help='only brokers whose name contains this text'))]),
@@ -1631,7 +1664,10 @@ def do_find(state, text):
 
 
 def do_skip(state, text, undo):
-    names = skip_brokers(state, text, undo)['brokers']
+    done = skip_brokers(state, text, undo)
+    if 'set_aside' in done:
+        return print('Set aside, not sent: ' + (', '.join(done['set_aside']) or 'nothing was waiting to go for that request') + '.')
+    names = done['brokers']
     print(('No longer skipping ' if undo else 'Skipping ') + str(len(names)) + ' brokers' + (': ' + ', '.join(names[:8]) + (' ...' if len(names) > 8 else '') if names else '.'))
 
 

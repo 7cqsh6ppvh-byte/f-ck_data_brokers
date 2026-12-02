@@ -3,6 +3,8 @@
 Everything runs in a temporary folder with made-up people and brokers. Nothing is sent and nothing is downloaded.
 """
 import contextlib
+import email
+import email.policy
 import io
 import json
 import os
@@ -148,6 +150,17 @@ class Case(unittest.TestCase):
             self.assertTrue(Path(request['draft']).exists())
         self.assertEqual(set(fdb.PLACES[p][1] for p in fdb.PLACES), set(fdb.LAW_TEXT), 'every place has a letter')
         self.assertEqual(set(fdb.LAW_TEXT), set(fdb.DEADLINE_DAYS) & set(fdb.REGULATOR) & set(fdb.LAW_NAME))
+
+    def test_a_draft_opens_as_plain_text_in_any_mail_program(self):
+        # Issue 53: a draft written as quoted-printable broke its long lines with "=", and a mail program that misread
+        # those breaks showed "eras=re" and "=rticle". A draft is plain text, so every program shows each sentence whole.
+        fdb.set_profile(self.state, 'Zoë Exampleton', 'zoe@example.com', 'Sampleville', '', 'Germany', 'eu')
+        fdb.add_broker(self.state, 'Example Broker', 'privacy@broker.example.com')
+        request = fdb.prepare(self.state)[0]
+        raw = Path(request['draft']).read_bytes()
+        self.assertIn(fdb.LAW_TEXT[fdb.PLACES['eu'][1]].encode('utf-8'), raw)
+        self.assertIn('Full legal name: Zoë Exampleton'.encode('utf-8'), raw)
+        self.assertEqual(email.message_from_bytes(raw, policy=email.policy.default).get_content().rstrip('\n'), request['body'])
 
     def test_letters_are_written_once_per_broker_and_respect_the_limit(self):
         self.person()
@@ -577,7 +590,7 @@ class Case(unittest.TestCase):
         fdb.save(self.state)
         written = fdb.call_tool('fdb_write_letters', {'match': named['name'], 'everything': 'yes'})
         self.assertEqual(written['written'], 1)
-        self.assertIn('I am not asking you to close it', Path(written['letters'][0]['draft']).read_text(encoding='utf-8').replace('=\n', ''))
+        self.assertIn('I am not asking you to close it', Path(written['letters'][0]['draft']).read_text(encoding='utf-8'))
         # "everything" changes nothing for a broker: its letter is the same one as before.
         broker = next(b for key, b in self.state['brokers'].items() if key.startswith('ca-'))
         profile = self.state['profile']
@@ -618,9 +631,11 @@ class Case(unittest.TestCase):
         self.assertIn('I do not agree to send one', first['answer']['body'])
         self.assertIn('11 CCR section 7026', first['answer']['body'])
         self.assertEqual(first['answer']['to'], 'privacy@broker1.example.com')
+        fdb.mark_sent(self.state, [ref])  # an answer counts once it has gone out
         second = fdb.read_reply(self.state, ref, 'We still require your photo ID.')
         self.assertEqual(second['answer']['kind'], 'final_notice')
         self.assertIn('I will file a complaint about this refusal with the California Privacy Protection Agency', second['answer']['body'])
+        fdb.mark_sent(self.state, [ref])  # the final notice went out too
         third = fdb.read_reply(self.state, ref, 'We still require your photo ID.')
         self.assertIsNone(third['answer'], 'the notice is never repeated')
         self.assertEqual(fdb.chase(self.state)['complaints'], [], 'not before the notice period ends')
@@ -632,6 +647,7 @@ class Case(unittest.TestCase):
     def test_a_request_with_no_law_behind_it_never_threatens_a_complaint(self):
         request = self.sent_request('other')
         fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')
+        fdb.mark_sent(self.state, [request['ref']])
         again = fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')
         self.assertIsNone(again['answer'])
         self.assertIn('No law backs this request', again['meaning'])
@@ -714,6 +730,30 @@ class Case(unittest.TestCase):
             else:
                 self.assertEqual(len(asked), 1, 'no server, so no password is asked for')
                 self.assertIn('send page', shown.getvalue())
+
+    def test_an_outlook_mailbox_is_never_asked_for_a_password_it_will_refuse(self):
+        """Issue 52: Outlook.com, Hotmail and Live take only Microsoft's own sign-in, so every app password was refused
+        and the tool blamed the password. It says so before asking for one, and points to the send page."""
+        for address, typed in (('avery@hotmail.com', None), ('avery@example.org', 'smtp-mail.outlook.com')):  # or any address whose server is typed in as Microsoft's
+            fdb.set_profile(self.state, 'Avery Exampleton', address, '', '', '', 'other')
+            fdb.import_registry(self.state, REGISTRY)
+            fdb.prepare(self.state, 1)
+            seen, server, no_wait = self.mail_server()
+            asked, answers = [], iter([typed])
+            with server, no_wait, mock.patch.dict(os.environ), contextlib.redirect_stdout(io.StringIO()) as shown, \
+                    mock.patch('builtins.input', lambda prompt='': asked.append(prompt) or next(answers)), \
+                    mock.patch.object(fdb.getpass, 'getpass', lambda prompt: asked.append(prompt) or 'app-password-for-test'):
+                fdb.attempt(lambda: fdb.do_send(self.state))
+                fdb.attempt(lambda: fdb.do_inbox(self.state))
+            self.assertEqual(len(asked), 1 if typed else 0, 'a server it does not know is asked for, a password never is')
+            self.assertIsNone(seen['host'], 'nothing connects')
+            self.assertEqual(shown.getvalue().count("Microsoft's own sign-in"), 2, 'sending and reading both say why')
+            self.assertIn('send page', shown.getvalue())
+        seen, server, no_wait = self.mail_server()
+        with server, no_wait, mock.patch.dict(os.environ, {'FDB_SMTP_HOST': 'smtp-mail.outlook.com'}), self.assertRaises(fdb.Oops):
+            fdb.send_all(self.state, 1, 'app-password-for-test')  # nor for an assistant or a schedule that has a password set
+        self.assertIsNone(seen['host'])
+        self.assertIn('does nothing', Path(fdb.write_send_page(self.state)).read_text(encoding='utf-8'), 'the send page says what to do when the mail app button fails')
 
     def mail_server(self, fail_after=None, refuse=()):
         """A stand-in for the mail provider: records what the tool does with it and sends nothing anywhere."""
@@ -843,6 +883,55 @@ class Case(unittest.TestCase):
         self.assertEqual([m['label'] for m in self.state['mail']], ['final-notice'])
         fdb.mark_sent(self.state, [ref])
         self.assertEqual(self.state['mail'], [])
+
+    def test_what_they_say_next_takes_back_what_was_written_to_them_and_not_yet_sent(self):  # issues 49 and 50
+        ref = self.sent_request('california')['ref']
+        request = self.state['requests'][ref]
+        # The same excuse twice, read before anything went out (an automatic reply, then a person): one answer, no final notice.
+        fdb.read_reply(self.state, ref, 'We need additional information to process your request.')
+        again = fdb.read_reply(self.state, ref, 'We need additional information to process your request.')
+        self.assertEqual(again['answer']['kind'], 'wants_details')
+        self.assertEqual(([m['label'] for m in self.state['mail']], request['answers']), (['answer-wants_details'], ['wants_details']))
+        # Then they say it is done: the answer to their excuse never goes out, and nothing says it did.
+        fdb.read_reply(self.state, ref, 'Your information has been deleted.')
+        self.assertEqual((self.state['mail'], request['answers'], request['state']), ([], [], 'done'))
+        self.assertEqual(fdb.unsent(self.state), [], 'send has nothing to mail them')
+        self.assertNotIn('Answer wants details sent.', ' '.join(request['log']))
+
+    def test_skip_with_a_reference_sets_aside_unsent_mail_without_calling_it_sent(self):  # issue 49
+        ref = self.sent_request('california')['ref']
+        request = self.state['requests'][ref]
+        fdb.read_reply(self.state, ref, 'Please send a copy of your passport.')
+        fdb.mark_sent(self.state, [ref])  # the person sent that answer themselves
+        fdb.read_reply(self.state, ref, 'We still need your passport.')
+        self.assertEqual([m['label'] for m in self.state['mail']], ['final-notice'])
+        self.assertEqual(fdb.skip_brokers(self.state, ref)['set_aside'], [ref + ' (final-notice)'])
+        self.assertEqual((self.state['mail'], request['answers'], 'notice_due' in request), ([], ['wants_id'], False))
+        self.assertNotIn('Final notice sent.', ' '.join(request['log']))
+        request['due_at'] = fdb.now() - 30 * fdb.DAY
+        self.assertEqual(fdb.chase(self.state)['complaints'], [], 'nobody ignored a notice they never got')
+        self.assertEqual(self.state.get('skip', []), [], 'only the mail is set aside, not the broker')
+        # Skipping a broker by name also throws away an answer still waiting for it.
+        fdb.read_reply(self.state, ref, 'Your request has been denied.')
+        self.assertTrue(self.state['mail'])
+        fdb.skip_brokers(self.state, self.state['brokers'][request['broker']]['name'])
+        self.assertEqual(self.state['mail'], [])
+        self.assertEqual(fdb.chase(self.state), {'reminders': [], 'complaints': []}, 'nor reminded, though it is late')
+        fdb.save(self.state)
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(fdb.main(['skip', ref]), 0)
+        self.assertIn('nothing was waiting', shown.getvalue())
+
+    def test_a_registry_typo_is_corrected_in_every_copy_of_the_list(self):  # issue 48
+        # Each person's run reads the live California registry again, so a correction lives in more_brokers.json, never in brokers.json.
+        fdb.MORE_LIST = self.more
+        fixes, row = fdb.corrections(), json.loads(fdb.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']['ca-1239']  # Adttribution, as California lists it
+        self.assertIn(row['email'], fixes['dead'], 'the shipped list keeps what the registry says; the fix sits beside it')
+        fixed = fdb.usable({'ca-1239': row})['ca-1239']
+        self.assertEqual((fixed['email'], fixed['rights_url']), (fixes['found']['ca-1239']['email'], fixes['found']['ca-1239']['rights_url']))
+        # MaxMind: California and Texas give one employee's mailbox, which MaxMind asked people to stop using; Oregon gives the privacy team's.
+        bundled = fdb.usable(json.loads(fdb.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers'])
+        self.assertEqual(bundled['ca-1080']['email'], json.loads(fdb.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']['or-data-00151']['email'])
 
     def test_a_reply_finds_its_own_request_and_an_empty_paste_is_refused(self):
         request = self.sent_request()
@@ -1421,6 +1510,7 @@ class Case(unittest.TestCase):
             self.assertIn(words, request['body'])
         self.assertNotRegex(request['body'], r'within \d+ days|fifteen days|15 days', 'the law fixes no time for deletion, so the letter claims none')
         fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')
+        fdb.mark_sent(self.state, [request['ref']])  # the answer went out; they refused again
         notice = fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')['answer']
         self.assertIn('Autoridade Nacional de Proteção de Dados (ANPD)', notice['body'])
         self.assertIn('gov.br/anpd', fdb.REGULATOR['lgpd'][1])
@@ -1435,6 +1525,7 @@ class Case(unittest.TestCase):
         self.assertNotRegex(request['body'].lower(), r'right to (erasure|be forgotten|deletion)', 'Australian law gives no general right to erasure, so the letter claims none')
         self.assertEqual(fdb.DEADLINE_DAYS['au_privacy'], 30)
         fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')
+        fdb.mark_sent(self.state, [request['ref']])  # the answer went out; they refused again
         notice = fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')['answer']
         self.assertIn('Office of the Australian Information Commissioner (OAIC)', notice['body'])
         self.assertIn('oaic.gov.au/privacy/privacy-complaints', fdb.REGULATOR['au_privacy'][1])
@@ -1460,6 +1551,7 @@ class Case(unittest.TestCase):
         self.assertNotIn('INAI', mexico['body'], 'the 2025 law gave the INAI\'s role to the Secretaría')
         self.assertNotIn('General Data Protection Regulation', mexico['body'])
         fdb.read_reply(self.state, mexico['ref'], 'Your request has been denied.')
+        fdb.mark_sent(self.state, [mexico['ref']])  # the answer went out; they refused again
         notice = fdb.read_reply(self.state, mexico['ref'], 'Your request has been denied.')['answer']
         self.assertIn('Secretaría Anticorrupción y Buen Gobierno', notice['body'])
         self.assertEqual((fdb.DEADLINE_DAYS['fadp'], fdb.DEADLINE_DAYS['lfpdppp']), (30, 30))
@@ -1736,7 +1828,7 @@ class Case(unittest.TestCase):
             'a saved password': r'(?i)\b(?:FDB_SMTP_PASS|password|passwd|secret|api[_-]?key)\b\s*[:=]\s*["\'][^"\'\s]{8,}["\']',
         }
         allowed_mail = re.compile(r'@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$|@users\.noreply\.github\.com$')
-        known_mail = {'cai.communications@cai.gouv.qc.ca', 'oaicintake@oaic.gov.au', 'ppa@justice.gov.il', 'contactenos@sic.gov.co','someone@gmail.com', 'avery@gmail.com'}
+        known_mail = {'cai.communications@cai.gouv.qc.ca', 'oaicintake@oaic.gov.au', 'ppa@justice.gov.il', 'contactenos@sic.gov.co','someone@gmail.com', 'avery@gmail.com', 'avery@hotmail.com'}
         found = []
         for name in names:
             if name.endswith(('.png', '.jpg', '.ico', '.gif')):

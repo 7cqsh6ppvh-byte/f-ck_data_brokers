@@ -1306,10 +1306,12 @@
   "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
   "consumerrequest@melissa.ccm": "Found by the daily check on 2026-11-29: melissa.ccm has no mail server, so nothing sent there can arrive.",
   "contact@join5x5.com": "Checked 2026-11-29. join5x5.com has no mail records, so nothing sent there can arrive. Reported with the bounce in issue 23.",
+  "hello@adttrbution.com": "Checked 2026-12-01. California lists this address for Adttribution Inc with a letter missing from the domain: adttrbution.com does not exist, so nothing sent there can arrive. Reported with the bounce in issue 48; see \"found\".",
   "privacy@6sense.com": "Checked 2026-11-29. It answers that this mailbox is not monitored for data subject requests and names datasubjectrequests@6sense.com, the address Oregon lists for 6sense.",
   "privacy@collectorsdatastore.com": "Found by the daily check on 2026-11-29: collectorsdatastore.com has no mail server, so nothing sent there can arrive.",
   "privacy@connatix.com": "Checked 2026-11-30. Connatix answers that it holds only pseudonymous identifiers, such as cookie and device IDs, and no names, email addresses, phone numbers or postal addresses, so a request naming a person cannot be matched to anything it has. California, Oregon and Texas all list this address; see \"found\" for the page Connatix names instead.",
-  "privacy@intentisfy.io": "Found by the daily check on 2026-11-29: intentisfy.io has no mail server, so nothing sent there can arrive."
+  "privacy@intentisfy.io": "Found by the daily check on 2026-11-29: intentisfy.io has no mail server, so nothing sent there can arrive.",
+  "tgonzalez@maxmind.com": "Checked 2026-12-01. It is one employee's own work mailbox, not read for privacy requests. MaxMind wrote that day asking that requests stop going there and go to privacy@maxmind.com, which opens a ticket for its privacy team. Its privacy policy gives privacy@maxmind.com for privacy questions, rights requests and appeals."
  },
  "found": {
   "ca-1186": {
@@ -1317,6 +1319,13 @@
    "rights_url": "https://portal.connatix.com/data-rights-request",
    "checked": "2026-11-30",
    "why": "California lists \"www.jwx.com;\" as its privacy page. Connatix answers that deletion goes through this page: it reads the Connatix cookie in the browser it is opened in, writes an opt-out cookie if asked, and confirms the deletion through a link it emails. It has to be opened in the browser the person normally uses, or there is no cookie for it to read."
+  },
+  "ca-1239": {
+   "name": "Adttribution Inc",
+   "email": "dpo@adttribution.com",
+   "rights_url": "https://www.adttribution.com/privacy-policy/",
+   "checked": "2026-12-01",
+   "why": "California lists an address on a misspelled domain (see \"dead\") and a privacy page that answers 404. Adttribution's privacy policy sends deletion and other rights requests to its Privacy Team at this address."
   },
   "or-data-00270": {
    "name": "CARDLYTICS INC",
