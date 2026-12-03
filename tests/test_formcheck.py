@@ -110,6 +110,11 @@ class FormCheckTests(FdbCase):
         fields = {f['label']: f['required'] for f in found['fields']}
         self.assertEqual(fields, {'First Name:': 'yes', 'Birth Year:': 'yes', 'Address:': 'yes', 'Zip Code:': 'yes', 'Email Address:': 'yes', 'Phone Number:': 'no'})
         self.assertEqual((found['needs'], found['optional']), (['date of birth', 'postal code', 'street address'], ['phone number']))
+        # A box with no label that must be filled is a question, not a trap; a research company's form is not a site search.
+        for page in ('<form method="post"><label for="e">Email *</label><input id="e" name="email" required><p>Date of birth</p><input name="dob" required></form>',
+                     '<form action="/research/opt-out" method="post"><label for="e">Email *</label><input id="e" name="email" required>'
+                     '<label for="d">Date of birth *</label><input id="d" name="dob" required></form>'):
+            self.assertEqual(formcheck.check_form('https://broker1.example.com/privacy', self.form_broker(), read=lambda url, broker: page)['needs'], ['date of birth'], page)
 
     def test_a_page_built_by_scripts_is_called_unknown_not_guessed(self):
         found = formcheck.check_form('https://broker1.example.com/privacy', self.form_broker(), read=lambda url, broker: '<div id="root"></div><script src="app.js"></script>')

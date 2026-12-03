@@ -166,7 +166,7 @@ class FormReader(html.parser.HTMLParser):
         kind = a.get('type', '').lower()
         if tag == 'form':
             self.form, self.waiting = self.form + 1, ''
-            if re.search(r'search', ' '.join(a.get(k, '') for k in ('action', 'role', 'id', 'class')), re.IGNORECASE):
+            if re.search(r'(?<![a-z])search', ' '.join(a.get(k, '') for k in ('action', 'role', 'id', 'class')), re.IGNORECASE):  # not "research"
                 self.searches.add(self.form)
         elif tag == 'label':
             self.label = {'for': a.get('for', ''), 'text': [], 'controls': []}
@@ -230,15 +230,15 @@ def html_form_fields(page):
     labelled = any(label for label, _ in controls)
     musts, fields, seen = reader.musts.get(number, set()), [], set()
     for label, control in controls:
-        if labelled and not label:
-            continue  # a box nobody can see the question for is a trap for robots
+        marked = 'required' in control or control.get('aria-required') == 'true' or field_name(control.get('name', '')).lower() in musts
+        if labelled and not label and not marked:
+            continue  # a box nobody can see the question for, and nobody must fill, is a trap for robots
         label = label or control.get('name', '')
         name = control.get('name') or label
         if not label or name in seen:
             continue
         seen.add(name)
-        required = 'required' in control or control.get('aria-required') == 'true' or '*' in label or '(required)' in label.lower() \
-            or field_name(name).lower() in musts
+        required = marked or '*' in label or '(required)' in label.lower()
         fields.append({'label': label.replace('*', '').replace('(Required)', '').strip()[:120], 'type': 'File' if control.get('type', '').lower() == 'file' else 'Text', 'required': 'yes' if required else 'no'})
     return {'made_with': 'a plain web form', 'fields': fields, 'email_check': False, 'phone_check': False, 'id_check': False} if fields else None
 
