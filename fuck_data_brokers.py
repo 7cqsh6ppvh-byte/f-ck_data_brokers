@@ -327,7 +327,8 @@ SOURCES = [
     {'key': 'or', 'name': 'Oregon Division of Financial Regulation data broker registry', 'page': 'https://dfr.oregon.gov/business/licensing/data-broker-registry', 'url': '', 'read': read_oregon, 'least': 50},
     {'key': 'tx', 'name': 'Texas Secretary of State data broker registry', 'page': 'https://www.sos.state.tx.us/statdoc/data-brokers.shtml', 'url': '', 'read': read_texas, 'least': 50},
 ]
-REGISTRY_CREDIT = 'Broker list: ' + '; '.join(source['name'] for source in SOURCES) + '.'
+REGISTRY_CREDIT = ('Official registries: ' + '; '.join(source['name'] for source in SOURCES) + '.\n'
+                   'Additional sources: reviewed international broker reports and platforms checked against their own pages.')
 BUNDLED_LIST = Path(__file__).resolve().parent / 'brokers.json'
 MORE_LIST, APPS_LIST = Path(__file__).resolve().parent / 'more_brokers.json', Path(__file__).resolve().parent / 'platforms.json'
 
@@ -1492,9 +1493,55 @@ def do_setup(state):
 
 
 def do_import(state):
-    print('\nFetching the list of companies that registered, in writing, as sellers of people...')
-    print(json.dumps(load_brokers(state), indent=1))
+    print('\nLoading brokers and platforms from public registries and reviewed sources...')
+    result = load_brokers(state)
+    print('Loaded {in_registry:,} entries from {from}.'.format(**result))
+    print('New to your list: {new:,} | With an email address: {with_email:,} | Removed: {dropped:,}'.format(**result))
     print(REGISTRY_CREDIT)
+
+
+BROKER_REGIONS = {
+    'Africa': {'south_africa'},
+    'Asia': {'japan', 'israel'},
+    'Europe': {'eu', 'uk', 'switzerland'},
+    'North America': {'california', 'us_other', 'quebec', 'canada_other', 'mexico'},
+    'Oceania': {'australia'},
+    'South America': {'argentina', 'brazil', 'chile', 'colombia', 'ecuador', 'peru', 'uruguay'},
+}
+
+
+def browse_brokers(state):
+    options = list(BROKER_REGIONS) + ['Region unspecified', 'All brokers']
+    print('\nChoose a region')
+    for number, label in enumerate(options, 1):
+        print('  {}. {}'.format(number, label))
+    print('  0. Back to menu')
+    while True:
+        answer = ask('Region').strip().lower()
+        if answer in ('0', 'b', 'back'):
+            return
+        number = int(answer) if len(answer) == 1 and answer.isdecimal() else 0
+        if 1 <= number <= len(options):
+            break
+        print('Choose a region number, or 0 to go back.')
+
+    label = options[number - 1]
+    load_brokers(state)
+    known_places = set().union(*BROKER_REGIONS.values())
+    matches = []
+    for key, broker in state['brokers'].items():
+        if key.startswith('app-') or broker.get('same_as'):
+            continue
+        places = set(broker.get('only') or ())
+        if (label == 'All brokers' or places.intersection(BROKER_REGIONS.get(label, ()))
+                or (label == 'Region unspecified' and not places.intersection(known_places))):
+            matches.append(broker)
+    print('\n{} ({} brokers)'.format(label, len(matches)))
+    for number, broker in enumerate(sorted(matches, key=lambda b: b['name'].casefold()), 1):
+        contact = broker.get('email') or form_url(broker)
+        print('  {}. {}{}'.format(number, broker['name'], ' | ' + contact if contact else ''))
+    if label in BROKER_REGIONS:
+        print('Based on recorded coverage. Brokers without a known region are under Region unspecified.')
 
 
 def do_letters(state, limit=20, match=None, everything=False):
@@ -1584,8 +1631,8 @@ def do_more(state):
     print('\n' + ('\n\n'.join(more(state)) or 'Nothing checked for where you live yet. The letters are still yours to send.'))
 
 
-MENU = [('setup', 'Tell it who you are', do_setup), ('brokers', 'Get the list of data brokers', do_import), ('letters', 'Write the deletion letters', do_letters),
-        ('send', 'Send them from here (optional)', do_send), ('forms', 'Brokers with only a web form', do_forms), ('reply', 'A broker answered. What now?', do_reply), ('chase', 'Chase the quiet ones, complain about the rest', do_chase),
+MENU = [('setup', 'Set up or edit my details', do_setup), ('brokers', 'Browse brokers by region', browse_brokers), ('letters', 'Prepare deletion letters for review', do_letters),
+        ('send', 'Send reviewed letters by email', do_send), ('forms', 'Brokers with only a web form', do_forms), ('reply', 'A broker answered. What now?', do_reply), ('chase', 'Chase the quiet ones, complain about the rest', do_chase),
         ('status', 'Where things stand', lambda state: show(status(state))), ('more', 'More you can do for free', do_more), ('inbox', 'Read their replies from my mailbox', do_inbox), ('apps', 'Social media, shops and big tech', lambda state: show(apps(state)))]
 
 

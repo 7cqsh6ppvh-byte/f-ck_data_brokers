@@ -80,6 +80,8 @@ You get a menu. Go down the list:
 5. Come back when a broker answers, and pick **A broker answered. What now?** Paste the reply. It tells you what they are up to and writes your answer.
 6. Now and then, pick **Chase the quiet ones**. They will be quiet. They are counting on you giving up.
 
+In menu option 2, choose a geographic region to list its brokers, or select all brokers. Entries without recorded regional coverage have their own option.
+
 Every menu item is also a command, if you prefer: `python fuck_data_brokers.py --help`.
 
 **Or install it** with pip, lists included:
