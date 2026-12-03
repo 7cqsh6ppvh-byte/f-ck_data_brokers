@@ -73,7 +73,7 @@ python fuck_data_brokers.py
 
 You get a menu. Go down the list:
 
-1. **Tell it who you are.** Name, email, city, and where you live. No street address, no birthday, no ID. Brokers get the minimum.
+1. **Set up or edit your details.** Enter your name and email and choose the jurisdiction for your request. You can also provide a second email, a city, town or village, a county or other region, and a country or territory.
 2. **Get the list of data brokers.**
 3. **Write the deletion letters.** It writes 20 at a time.
 4. **Send them.** See below.
@@ -205,7 +205,7 @@ The letter quotes the law of the place you live. You pick it once, in setup.
 | Peru | Law 29733 and its Regulation, Article 26.5 | Autoridad Nacional de Protección de Datos Personales |
 | Uruguay | Law 18,331, Articles 15 and 21 | Unidad Reguladora y de Control de Datos Personales |
 | Israel | Protection of Privacy Law, sections 13 and 17F | Privacy Protection Authority |
-| Anywhere else | The broker's own privacy policy | Nobody, sadly |
+| Anywhere else | The broker's own privacy policy | No route configured in this tool |
 
 **In the EU, UK or Brazil?** The broker list comes from US registries, because the US is where brokers are made to register. Your law still reaches them: the GDPR covers a company outside the EU that offers services to people in the EU or tracks what they do there (Article 3(2)), and Brazil's law covers a company that processes the data of people in Brazil (Article 3). Add any broker from your own country with the `add` command.
 
@@ -221,7 +221,7 @@ Sometimes, yes. That is the honest trade-off, and you should make it with your e
 
 A deletion request has to say who you are, or the broker cannot find you. Some of the companies on the list will hold nothing on you until your letter arrives. Here is what the tool does about it:
 
-- **It sends three things and no more:** your name, your email address and your city. No street address, no birthday, no phone number, no ID.
+- **What a letter includes:** your name and email address, plus any second email and location details you supplied. You can leave the locality, region and country or territory blank. No street address, no birthday, no phone number, no ID.
 - **Every letter tells the broker** not to use those details for anything except the request.
 - **You choose who gets a letter.** Look before you write, write to some, leave others out:
 

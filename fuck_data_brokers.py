@@ -152,7 +152,7 @@ REGULATOR = {
     'ley_29733': ('the Autoridad Nacional de Protección de Datos Personales (ANPD)', 'If the company does not act within ten business days, or refuses, Article 24 of the Law lets you file a claim with the ANPD, with a copy of your request and of any answer: https://www.gob.pe/9269-iniciar-procedimiento-para-el-ejercicio-de-derechos-de-acceso-rectificacion-cancelacion-y-oposicion . It can also be filed at the Ministry of Justice front desk, Scipión Llona 350, Miraflores. For a claim about suppression, the Regulation asks that the request carried a copy of your DNI or a digital signature (Article 63), and the letter does not include one. The courts also take a habeas data action (Article 24).'),
     'ley_18331': ('the Unidad Reguladora y de Control de Datos Personales (URCDP)', 'File a complaint online with a gub.uy account or another digital identity, or in person after booking an appointment: https://www.gub.uy/tramites/denuncias-unidad-reguladora-control-datos-personales-urcdp . Give your name and postal address, the company and its address, and what happened, and attach your request and any reply. If the company has not acted within five business days, Article 15 also opens a habeas data action in court (Article 37).'),
     'us_other': ('your state attorney general', 'Most US state privacy laws are enforced by the state attorney general. Search for your state attorney general\'s consumer complaint form.'),
-    'policy': ('', 'No privacy law backs this request, so there is no regulator to complain to. The broker was asked nicely and said no. Classy.'),
+    'policy': ('', 'This tool has no complaint route configured for this location.'),
 }
 
 NOTICE_DAYS = 7
@@ -210,8 +210,9 @@ class Oops(Exception):
 
 
 def set_profile(state, name, email, city, region, country, place, email2=''):
-    name, email, email2 = ' '.join(str(name).split()), str(email).strip(), str(email2 or '').strip()
-    checks = [(len(name.split()) >= 2, 'Use your full legal name, first and last. Brokers file you under it.'), (all(re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', address) for address in (email, email2 or email)), 'That does not look like an email address.'),
+    name = ' '.join(name.split()) if isinstance(name, str) else ''
+    email, email2 = str(email).strip(), str(email2 or '').strip()
+    checks = [(bool(name), 'Enter your full legal name as you use it.'), (all(re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', address) for address in (email, email2 or email)), 'That does not look like an email address.'),
               (email2.lower() != email.lower(), 'The other email has to be different from the first one.'), (place in PLACES, 'Where you live must be one of: ' + ', '.join(PLACES))]
     if not all(fine for fine, _ in checks):
         raise Oops(next(why for fine, why in checks if not fine))
@@ -529,11 +530,12 @@ def add_broker(state, name, email, website=''):
 
 
 def details(profile):
-    return ['  Full legal name: ' + profile['name'], '  Email address: ' + profile['email']] + ['  Other email address: ' + profile.get('email2', '')] * ('email2' in profile) + ['  City and region (no street address): ' + where(profile)] * bool(where(profile))
+    location = where(profile)
+    return ['  Full legal name: ' + profile['name'], '  Email address: ' + profile['email']] + ['  Other email address: ' + profile.get('email2', '')] * ('email2' in profile) + ['  Location (no street address): ' + location] * bool(location)
 
 
 def where(profile):
-    return ', '.join(part for part in (profile['city'], profile['region'], profile['country']) if part)
+    return ', '.join(profile[key] for key in ('city', 'region', 'country') if profile.get(key))
 
 
 BROKER_ASK = 'I am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.'
@@ -585,7 +587,7 @@ def answer_letter(profile, broker, law, request, kind):
 def final_notice(profile, broker, law, request):
     regulator = REGULATOR[law][0]
     if not regulator:
-        raise Oops('No privacy law backs this request, so there is nobody to complain to. Skip this one.')
+        raise Oops(REGULATOR[law][1])
     deadline = day(now() + NOTICE_DAYS * DAY)
     return 'Re: ' + request['subject'], '\n\n'.join([
         'To the privacy contact at ' + broker['name'] + ',',
@@ -840,6 +842,9 @@ def prepare_forms(state, limit=10, match=''):
 
 def write_forms_page(state):
     profile, cards, e = need_profile(state), [], html.escape
+    location_buttons = ''.join('<button data-copy="' + e(profile[key]) + '">Copy ' + label + '</button> '
+                               for key, label in (('city', 'locality'), ('region', 'region'), ('country', 'country or territory'))
+                               if profile.get(key))
     for request in state['requests'].values():
         if not form_waiting(request):
             continue
@@ -849,7 +854,7 @@ def write_forms_page(state):
                      '<p><a class="go" href="' + e(form_url(broker)) + '" target="_blank" rel="noopener noreferrer">Open their form</a></p>'
                      '<p>Paste as needed: <button data-copy="' + e(profile['name']) + '">Copy name</button> <button data-copy="' + e(profile['email']) + '">Copy email</button> '
                      + ('<button data-copy="' + e(profile['email2']) + '">Copy other email</button> ' if profile.get('email2') else '')
-                     + ('<button data-copy="' + e(where(profile)) + '">Copy city</button> ' if where(profile) else '') + '<button data-copy="' + e(request['body']) + '">Copy request text</button></p>'
+                     + location_buttons + '<button data-copy="' + e(request['body']) + '">Copy request text</button></p>'
                      '<pre>' + e(request['body']) + '</pre></section>')
     return write_page('forms.html', 'Forms to fill in', 'brokers that hide behind a form', 'These ones will not act on an email, so you fill in their form. Open it, pick "delete" and "do not sell or share", '
                       'paste your details, do their CAPTCHA, submit. Give them only what is on this page. If a form demands a photo of your ID, close the tab '
@@ -1094,7 +1099,7 @@ def read_reply(state, ref, text):
                 result['answer'] = {'to': broker['email'], 'subject': subject, 'body': body, 'draft': queue(state, profile, broker, ref, 'final-notice', subject, body), 'kind': 'final_notice'}
                 log(request, 'Final notice written. They have ' + str(NOTICE_DAYS) + ' days.')
             else:
-                result['meaning'] += ' No law backs this request, so it ends here.'
+                result['meaning'] += ' ' + REGULATOR[request['law']][1]
         else:
             subject, body = answer_letter(profile, broker, request['law'], request, kind)
             request['answers'].append(kind)
@@ -1237,7 +1242,7 @@ def form_demands_id(state, ref):
     request['state'] = 'id_wall'
     regulator, how = REGULATOR[request['law']]
     result['meaning'] = ('This broker publishes no email address and its only form demands your ID. ' +
-                         ('That is a refusal. Complain to ' + regulator + '. ' + how if regulator else 'No privacy law backs this request, so it ends here.'))
+                         ('That is a refusal. Complain to ' + regulator + '. ' + how if regulator else how))
     return result
 
 
@@ -1320,15 +1325,15 @@ def status(state):
 
 TOOLS = [
     ('fdb_status', 'Where things stand: who the person is, how many brokers are known, how many letters are out and what came back.', {}, []),
-    ('fdb_setup', 'Save who the person is. Ask them for every value; never guess a name, email or place. place is one of: ' + ', '.join(PLACES) + '.',
-     {'name': 'Full legal name', 'email': 'Their own email address; brokers reply here, and letters are sent from it', 'email2': 'Optional second email brokers may also hold; leave out if none', 'city': 'City', 'region': 'State or province', 'country': 'Country', 'place': 'Which law applies'},
+    ('fdb_setup', 'Save who the person is. Ask for their name, email and legal jurisdiction. Offer the optional fields; never guess any value. place is one of: ' + ', '.join(PLACES) + '.',
+     {'name': 'Full legal name', 'email': 'Their own email address; brokers reply here, and letters are sent from it', 'email2': 'Optional second email brokers may also hold; leave out if none', 'city': 'Optional city, town, village or other locality', 'region': 'Optional county, state, province or other local equivalent, if applicable', 'country': 'Optional country or territory', 'place': 'Legal jurisdiction used for the request'},
      ['name', 'email', 'place']),
     ('fdb_import_brokers', 'Download California\'s public data broker registry (several hundred brokers with privacy contacts).', {}, []),
     ('fdb_add_broker', 'Add one broker by hand. Use only a privacy email address published on the broker\'s own site.', {'name': 'Broker name', 'email': 'Privacy email address', 'website': 'Website'}, ['name', 'email']),
     ('fdb_find_brokers', 'Look through the broker list by name. Use it to show the person who is on the list before any letter is written.', {'text': 'Part of a broker name; leave out to see the first 50'}, []),
     ('fdb_skip_brokers', 'Leave out every broker whose name contains the text, so it is never written to. The person decides who gets a letter. Set undo to "yes" to put them back. '
      'Given a request reference instead, it sets aside the answer, reminder or notice waiting to go for that request, without recording it as sent.', {'text': 'Part of a broker name, or a request reference', 'undo': '"yes" to stop skipping them'}, ['text']),
-    ('fdb_write_letters', 'Write deletion and opt-out letters for brokers not yet asked. Returns each letter and its draft file. Sends nothing. Each letter gives the broker the person\'s name, email address and city, and nothing else.', {'limit': 'How many (default 20)', 'match': 'Only brokers whose name contains this text'}, []),
+    ('fdb_write_letters', 'Write deletion and opt-out letters for brokers not yet asked. Returns each letter and its draft file. Sends nothing. Letters include the name and email address, plus any second email, locality, region and country or territory supplied.', {'limit': 'How many (default 20)', 'match': 'Only brokers whose name contains this text'}, []),
     ('fdb_forms', 'For brokers that answered "use our form", or publish no email address: returns each broker\'s own form page and the exact values to enter. If you have a browser tool you may open the page and fill the fields while the person watches; the person completes any CAPTCHA and presses submit themselves. Enter only the values given. Never upload an identity document. Afterwards call fdb_mark_sent.', {'limit': 'How many (default 10)', 'match': 'Only brokers whose name contains this text'}, []),
     ('fdb_form_demands_id', 'Call this when a broker\'s form will not go through without a photo of the person\'s identity document. Never upload one. The request carries on by email, or the tool says where to complain.', {'ref': 'Request reference'}, ['ref']),
     ('fdb_send', 'Send the written letters through the person\'s own free mailbox. Needs FDB_SMTP_PASS set to an app password. Ask the person before sending. Without it, give them the send page from fdb_write_letters.', {'limit': 'How many (default 20)'}, []),
@@ -1448,8 +1453,133 @@ BANNER = '''
 '''
 
 
+class QuitRequested(Exception):
+    """The user confirmed that they want to leave the interactive session."""
+
+
+def confirm_quit():
+    try:
+        return input('Are you sure you want to quit? [y/N] ').strip().lower() in ('y', 'yes')
+    except (KeyboardInterrupt, EOFError):
+        return False
+
+
+def read_windows_prompt(prompt, secret):
+    """Let the console edit Unicode text, waking immediately on Ctrl+Q."""
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+
+    class ReadControl(ctypes.Structure):
+        _fields_ = [(name, wintypes.DWORD) for name in
+                    ('length', 'initial_chars', 'wakeup_mask', 'control_state')]
+
+    console = ctypes.WinDLL('kernel32', use_last_error=True)
+    handle = wintypes.HANDLE(msvcrt.get_osfhandle(sys.stdin.fileno()))
+    mode = wintypes.DWORD()
+    if not console.GetConsoleMode(handle, ctypes.byref(mode)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    # ENABLE_LINE_INPUT preserves editing keys. Disable ENABLE_ECHO_INPUT for passwords.
+    read_mode = (mode.value | 2) & ~4 if secret else mode.value | 2 | 4
+    answer = ''
+    while True:
+        print(prompt + ('' if secret else answer), end='', flush=True)
+        initial = answer.encode('utf-16-le')
+        buffer = ctypes.create_unicode_buffer(len(initial) // 2 + 4096)
+        ctypes.memmove(buffer, initial, len(initial))
+        control = ReadControl(ctypes.sizeof(ReadControl), len(initial) // 2, 1 << 17, 0)
+        count = wintypes.DWORD()
+        if not console.SetConsoleMode(handle, read_mode):
+            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            chunks = bytearray()
+            while True:
+                if not console.ReadConsoleW(handle, buffer, len(buffer), ctypes.byref(count), ctypes.byref(control)):
+                    raise ctypes.WinError(ctypes.get_last_error())
+                if not count.value:
+                    raise EOFError
+                chunks.extend(ctypes.string_at(buffer, count.value * 2))
+                if count.value < len(buffer) or buffer[count.value - 1] in ('\r', '\n', '\x11'):
+                    break
+                control.initial_chars = 0
+        finally:
+            console.SetConsoleMode(handle, mode.value)
+        answer = chunks.decode('utf-16-le')
+        if answer.startswith('\x1a'):
+            raise EOFError
+        if '\x11' in answer:
+            answer = answer.replace('\x11', '')
+            print()
+            if confirm_quit():
+                raise QuitRequested
+        else:
+            if secret:
+                print()
+            return answer.rstrip('\r\n')
+
+
+def read_prompt(prompt, secret=False):
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        return getpass.getpass(prompt) if secret else input(prompt)
+
+    if os.name == 'nt':
+        return read_windows_prompt(prompt, secret)
+
+    # Read one key at a time so Ctrl+Q works before Enter, including in a password field.
+    from contextlib import contextmanager
+
+    @contextmanager
+    def keys():
+        import termios
+        import tty
+        fd = sys.stdin.fileno()
+        original = termios.tcgetattr(fd)
+        try:
+            tty.setcbreak(fd)
+            mode = termios.tcgetattr(fd)
+            mode[0] &= ~termios.IXON
+            termios.tcsetattr(fd, termios.TCSANOW, mode)
+            yield lambda: sys.stdin.read(1)
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, original)
+
+    answer = []
+    while True:
+        print(prompt + ('' if secret else ''.join(answer)), end='', flush=True)
+        with keys() as key:
+            while True:
+                ch = key()
+                if ch in ('\r', '\n'):
+                    print()
+                    return ''.join(answer)
+                if ch == '\x11':
+                    print()
+                    break
+                if ch == '\x03':
+                    raise KeyboardInterrupt
+                if ch in ('', '\x04', '\x1a'):
+                    raise EOFError
+                if ch == '\x1b':
+                    import select
+                    if select.select([sys.stdin], [], [], .03)[0] and key() in ('[', 'O'):
+                        while True:
+                            tail = key()
+                            if not tail or '@' <= tail <= '~':
+                                break
+                elif ch in ('\b', '\x7f') and answer:
+                    answer.pop()
+                    if not secret:
+                        print('\b \b', end='', flush=True)
+                elif ch.isprintable() or ch in ('\u200c', '\u200d', '\u00a0', '\u202f'):
+                    answer.append(ch)
+                    if not secret:
+                        print(ch, end='', flush=True)
+        if confirm_quit():
+            raise QuitRequested
+
+
 def ask(prompt, default=''):
-    answer = input(prompt + (' [' + default + ']' if default else '') + ': ').strip()
+    answer = read_prompt(prompt + (' [' + default + ']' if default else '') + ': ').strip()
     return answer or default
 
 
@@ -1457,30 +1587,85 @@ def show(value):
     print(json.dumps(value, indent=1, ensure_ascii=False))
 
 
+def menu_number(text, maximum):
+    """Accept decimal digits from any script without converting unbounded input."""
+    if not text.isdecimal():
+        return None
+    number = 0
+    for digit in text:
+        number = number * 10 + int(digit)
+        if number > maximum:
+            return None
+    return number
+
+
 def pick_place(default):
     keys = list(PLACES)
-    print('Where do you live? It decides which law your letters quote. One letter can only quote one law.')
+    print('Which location should the tool use for your request? Choose Anywhere else for a general privacy-policy request.')
     for number, key in enumerate(keys, 1):
         print('   ' + str(number) + '. ' + PLACES[key][0])
     while True:
         answer = ask('Pick a number', str(keys.index(default) + 1 if default in keys else len(keys))).lower()
-        if answer.isdigit() and 1 <= int(answer) <= len(keys):
-            return keys[int(answer) - 1]
+        if answer in ('/back', '/forward'):
+            return answer
+        number = menu_number(answer, len(keys))
+        if number:
+            return keys[number - 1]
         for key in keys:
             if answer in (key, PLACES[key][0].lower()):
                 return key
         print('Pick one number from the list. If you move around, pick where you live most of the year. Not sure? Pick ' + str(len(keys)) + '.')
 
 
+def region_prompt(country):
+    country = ' '.join(country.casefold().replace('.', '').split())
+    if country in ('uk', 'gb', 'gbr', 'united kingdom', 'great britain', 'england',
+                   'scotland', 'wales', 'northern ireland',
+                   'united kingdom of great britain and northern ireland'):
+        return 'County or local area'
+    if country in ('us', 'usa', 'united states', 'united states of america', 'au', 'aus', 'australia'):
+        return 'State or territory'
+    if country in ('ca', 'can', 'canada'):
+        return 'Province or territory'
+    if country in ('jp', 'jpn', 'japan', '日本'):
+        return 'Prefecture'
+    return 'County, province, state or other region'
+
+
 def do_setup(state):
     old = dict(state.get('profile') or {})
-    print('\nWho are we deleting? This stays on your computer.')
+    print('\nWhose details should the brokers remove? Your answers are saved on this computer.')
+    print('When you send a request, the broker receives the details in that letter.')
+    print('Enter to continue | Ctrl+Q to quit')
+    print('Location details are optional. Leave them blank if they do not apply, or type - to clear a saved value.')
+    fields = [('name', 'Your full legal name'), ('email', 'Your email address (brokers reply here)'),
+              ('email2', 'Another email brokers may have (optional; - to clear)'),
+              ('country', 'Country or territory (optional)'), ('city', 'Town, city, village or other locality (optional)'),
+              ('region', ''), ('place', '')]
+    index = 0
     while True:
-        old['name'] = ask('Your full legal name', old.get('name', ''))
-        old['email'] = ask('Your email address (brokers reply here; letters are sent from this one)', old.get('email', ''))
-        old['email2'] = ask('Another email brokers may have (optional; - to clear)', old.get('email2', ''))
-        old['city'], old['region'], old['country'] = ask('City', old.get('city', '')), ask('State or province', old.get('region', '')), ask('Country', old.get('country', ''))
-        old['place'] = pick_place(old.get('place', ''))
+        field, label = fields[index]
+        if index == 1:
+            print('/back for the previous field | /forward to keep an answer')
+        if field == 'region':
+            label = region_prompt(old.get('country', '')) + ' (optional)'
+        default = old.get(field, '')
+        answer = pick_place(default) if field == 'place' else ask(label, default)
+        if answer.lower() == '/back':
+            if index == 0:
+                print('This is the first field.')
+            index = max(0, index - 1)
+            continue
+        if answer.lower() == '/forward':
+            if field not in old:
+                print('Answer this field first, or press Enter to leave an optional field blank.')
+                continue
+        else:
+            old[field] = '' if field in ('city', 'region', 'country', 'email2') and answer == '-' else answer
+        index += 1
+        if index < len(fields):
+            continue
+        index = 0
         try:
             set_profile(state, old['name'], old['email'], old['city'], old['region'], old['country'], old['place'], '' if old['email2'].strip() == '-' else old['email2'])
             break
@@ -1506,7 +1691,7 @@ def do_letters(state, limit=20, match=None, everything=False):
     if not made:
         print('\nNo new letters to write. Everyone ' + ('matching "' + match + '" ' if match else '') + 'has been asked, publishes no email address (see "forms", or "apps" for a platform), or you have no brokers yet (run "brokers").')
         return
-    print('\nEach letter gives the broker your name, your email address' + ('es' if need_profile(state).get('email2') else '') + ' and your city. Nothing else.')
+    print('\nEach letter includes your name and email address, plus any second email, locality, region and country or territory you supplied.')
     print('\nWrote ' + str(len(made)) + ' letters. Drafts are in ' + str(home() / 'outbox') + '\n')
     for request in made[:5]:
         broker = state['brokers'][request['broker']]
@@ -1538,7 +1723,7 @@ def do_send(state, limit=20):
         if host:  # never guessed; kept for this run only, so "inbox" in the same session finds it too
             os.environ['FDB_SMTP_HOST'] = host
     check_sign_in(state['profile'])
-    password = None if os.environ.get('FDB_SMTP_PASS') or not smtp_host(state['profile']) else getpass.getpass('App password for ' + state['profile']['email'] + ' (not saved): ')
+    password = None if os.environ.get('FDB_SMTP_PASS') or not smtp_host(state['profile']) else read_prompt('App password for ' + state['profile']['email'] + ' (not saved): ', secret=True)
     done = send_all(state, limit, password)
     print(('Sent: ' + ', '.join(done) + '\nThe clock is running. They hate that.') if done else 'Nothing is waiting to be sent.')
 
@@ -1574,7 +1759,7 @@ def do_chase(state):
 
 
 def do_inbox(state):
-    found = inbox(state, None if not imap_host(need_profile(state)) or os.environ.get('FDB_SMTP_PASS') else getpass.getpass('App password for ' + state['profile']['email'] + ' (not saved): '))
+    found = inbox(state, None if not imap_host(need_profile(state)) or os.environ.get('FDB_SMTP_PASS') else read_prompt('App password for ' + state['profile']['email'] + ' (not saved): ', secret=True))
     print('\n\n'.join(item['broker'] + ': ' + item['meaning'] for item in found) or 'No new replies.')
     if any(item['answer'] for item in found):
         print('\nYour answers are written. Send them from your send page, or run "send":\n  ' + write_send_page(state))
@@ -1608,20 +1793,37 @@ def attempt(action, gap=''):
 
 def menu():
     print(BANNER)
+    pages = ((0, 4, 'Get started'), (4, 8, 'Manage requests'), (8, len(MENU), 'More tools'))
+    page = 0
     while True:
-        print('\n' + ''.join('  ' + str(number) + '. ' + label + '\n' for number, (_, label, _) in enumerate(MENU, 1)) + '  0. Quit')
+        start, end, title = pages[page]
+        print('\n' + title + ' (' + str(page + 1) + '/' + str(len(pages)) + ')')
+        for number in range(start, end):
+            print('  ' + str(number + 1) + '. ' + MENU[number][1])
+        navigation = 'B. Back   F. Forward   ' if page else ''
+        print('  ' + navigation + '0. Quit (Ctrl+Q)')
         try:
-            choice = input('\nPick a number: ').strip()
+            choice = read_prompt('Choose an option: ').strip().lower()
         except (EOFError, KeyboardInterrupt):
-            choice = '0'
             print()
-        if choice in ('0', 'q', ''):
-            print('Go outside. They cannot track that as well.')
             return
-        if not choice.isdigit() or not 1 <= int(choice) <= len(MENU):
+        number = menu_number(choice, len(MENU))
+        if number == 0 or choice in ('q', 'quit'):
+            if confirm_quit():
+                return
+            continue
+        if choice in ('b', 'back', 'f', 'forward'):
+            target = page + (-1 if choice in ('b', 'back') else 1)
+            if 0 <= target < len(pages):
+                page = target
+            else:
+                print('Already on the ' + ('first' if target < 0 else 'last') + ' page.')
+            continue
+        if number is None:
+            print('Choose a listed number, B, F or 0.' if page else 'Choose a listed number or 0.')
             continue
         state = load()
-        attempt(lambda: MENU[int(choice) - 1][2](state), '\n')
+        attempt(lambda: MENU[number - 1][2](state), '\n')
         save(state)
 
 
@@ -1692,6 +1894,13 @@ def do_auto(state, limit, send, read):
 
 
 def main(argv=None):
+    try:
+        return run_cli(argv)
+    except QuitRequested:
+        return 0
+
+
+def run_cli(argv=None):
     parser = argparse.ArgumentParser(prog='fuck_data_brokers', description='Make data brokers delete you. Run with no command for the menu.')
     sub = parser.add_subparsers(dest='command')
     for name, text, takes in COMMANDS:
