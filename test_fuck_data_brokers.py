@@ -83,7 +83,7 @@ class Case(unittest.TestCase):
         return request
 
     def test_profile_rejects_nonsense_and_keeps_only_the_minimum(self):
-        for name, email, place in [('Avery', 'avery@example.com', 'california'), ('Avery Exampleton', 'nope', 'california'), ('Avery Exampleton', 'avery@example.com', 'mars')]:
+        for name, email, place in [('  ', 'avery@example.com', 'california'), (None, 'avery@example.com', 'other'), ('Avery Exampleton', 'nope', 'california'), ('Avery Exampleton', 'avery@example.com', 'mars')]:
             with self.assertRaises(fdb.Oops):
                 fdb.set_profile(self.state, name, email, '', '', '', place)
         profile = fdb.set_profile(self.state, '  Avery   Exampleton ', 'avery@example.com', 'Sampleville', 'CA', 'USA', 'california')
@@ -99,6 +99,13 @@ class Case(unittest.TestCase):
         self.assertEqual(fdb.own_emails(both), ['avery@example.com', 'avery.other@example.com'])
         cleared = fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', 'california', '')
         self.assertNotIn('email2', cleared)
+
+    def test_legal_names_can_be_written_without_spaces(self):
+        for name in ('Avery', '示例'):
+            with self.subTest(name=name):
+                profile = fdb.set_profile(self.state, name, 'person@example.com', '', '', '', 'other')
+                self.assertEqual(profile['name'], name)
+                self.assertIn('  Full legal name: ' + name, fdb.details(profile))
 
     def test_the_pages_never_offer_a_letter_that_went_out(self):
         self.person('california')
@@ -145,7 +152,7 @@ class Case(unittest.TestCase):
             self.assertIn(cite, request['body'], place)
             self.assertIn('This is my own request', request['body'])
             self.assertIn('Full legal name: Avery Exampleton', request['body'])
-            self.assertIn('City and region (no street address): Sampleville, CA, USA', request['body'])
+            self.assertIn('Location (no street address): Sampleville, CA, USA', request['body'])
             self.assertIn(request['ref'], request['subject'])
             self.assertTrue(Path(request['draft']).exists())
         self.assertEqual(set(fdb.PLACES[p][1] for p in fdb.PLACES), set(fdb.LAW_TEXT), 'every place has a letter')
@@ -161,6 +168,14 @@ class Case(unittest.TestCase):
         self.assertIn(fdb.LAW_TEXT[fdb.PLACES['eu'][1]].encode('utf-8'), raw)
         self.assertIn('Full legal name: Zoë Exampleton'.encode('utf-8'), raw)
         self.assertEqual(email.message_from_bytes(raw, policy=email.policy.default).get_content().rstrip('\n'), request['body'])
+
+    def test_optional_location_components_are_independent_in_letters(self):
+        profile = {'name': 'Avery Exampleton', 'email': 'avery@example.com'}
+        self.assertFalse(any(line.startswith('  Location') for line in fdb.details(profile)))
+        for fields, expected in (({'country': 'Singapore'}, 'Singapore'),
+                                 ({'city': 'Truro', 'region': 'Cornwall', 'country': 'UK'}, 'Truro, Cornwall, UK'),
+                                 ({'city': '横浜市', 'country': '日本'}, '横浜市, 日本')):
+            self.assertEqual(fdb.details(dict(profile, **fields))[-1], '  Location (no street address): ' + expected)
 
     def test_letters_are_written_once_per_broker_and_respect_the_limit(self):
         self.person()
@@ -670,7 +685,7 @@ class Case(unittest.TestCase):
         fdb.mark_sent(self.state, [request['ref']])
         again = fdb.read_reply(self.state, request['ref'], 'Your request has been denied.')
         self.assertIsNone(again['answer'])
-        self.assertIn('No law backs this request', again['meaning'])
+        self.assertIn('no complaint route configured', again['meaning'])
 
     def test_a_broker_that_insists_on_its_form_goes_to_the_forms_page_for_the_person_to_fill(self):
         request = self.sent_request()
@@ -681,6 +696,9 @@ class Case(unittest.TestCase):
         page = Path(fdb.write_forms_page(self.state)).read_text(encoding='utf-8')
         self.assertIn('href="https://broker1.example.com/privacy"', page)
         self.assertIn('data-copy="Avery Exampleton"', page)
+        self.assertIn('data-copy="Sampleville">Copy locality', page)
+        self.assertIn('data-copy="CA">Copy region', page)
+        self.assertIn('data-copy="USA">Copy country or territory', page)
         self.assertIn('do their CAPTCHA', page)
         self.assertEqual(fdb.mark_sent(self.state, [request['ref']]), [request['ref']])
         self.assertEqual(self.state['requests'][request['ref']]['state'], 'sent')
@@ -1100,6 +1118,33 @@ class Case(unittest.TestCase):
         self.assertIn('never clicks links', result['meaning'])
         self.assertEqual(self.state['requests'][request['ref']]['state'], 'sent', 'the request stays open')
 
+    def test_international_setup_keeps_location_optional_and_jurisdiction_explicit(self):
+        for country, region_label, region in (
+            ('U.K.', 'County or local area', 'Norfolk'),
+            ('Canada', 'Province or territory', 'Québec'),
+            ('Australia', 'State or territory', 'Victoria'),
+            ('日本', 'Prefecture', '東京都'),
+            ('Singapore', 'County, province, state or other region', ''),
+        ):
+            with self.subTest(country=country):
+                state = {}
+                prompts = []
+                answers = iter(['Example Person', 'tester@example.org', '', country, '', region, 'other'])
+
+                def respond(prompt):
+                    prompts.append(prompt)
+                    return next(answers)
+
+                with mock.patch('builtins.input', respond), contextlib.redirect_stdout(io.StringIO()):
+                    fdb.do_setup(state)
+                self.assertTrue(any(region_label + ' (optional)' in prompt for prompt in prompts))
+                profile = state['profile']
+                self.assertEqual((profile['country'], profile['region'], profile['place']), (country, region, 'other'))
+                answers = iter(['', '', '', '-', '-', '-', ''])
+                with mock.patch('builtins.input', respond), contextlib.redirect_stdout(io.StringIO()):
+                    fdb.do_setup(state)
+                self.assertEqual(fdb.where(state['profile']), '')
+
     def test_setup_asks_again_when_someone_says_they_live_everywhere(self):
         answers = iter(['Avery Exampleton', 'avery@example.com', '', '', '', '', 'everywhere', 'the moon', '4'])
         shown = io.StringIO()
@@ -1108,8 +1153,9 @@ class Case(unittest.TestCase):
         self.assertEqual(self.state['profile']['place'], 'canada_other')
         self.assertEqual(self.state['profile']['name'], 'Avery Exampleton', 'nothing they typed was thrown away')
         self.assertIn('Pick one number from the list', shown.getvalue())
-        # A bad name keeps the other answers and asks again.
-        answers = iter(['Avery', 'avery@example.com', '', '', '', '', str(list(fdb.PLACES).index('other') + 1), 'Avery Exampleton', '', '', '', '', '', ''])
+        # A missing name on a fresh profile keeps the other answers and asks again.
+        self.state['profile'] = None
+        answers = iter(['', 'avery@example.com', '', '', '', '', str(list(fdb.PLACES).index('other') + 1), 'Avery Exampleton', '', '', '', '', '', ''])
         with mock.patch('builtins.input', lambda prompt='': next(answers)), contextlib.redirect_stdout(io.StringIO()):
             fdb.do_setup(self.state)
         self.assertEqual((self.state['profile']['name'], self.state['profile']['place']), ('Avery Exampleton', 'other'))
@@ -1515,7 +1561,7 @@ class Case(unittest.TestCase):
         self.assertIn('Example Broker 7  <privacy@broker7.example.com>  not asked yet', text)
         self.assertIn('Skipping 1 brokers: Example Broker 7', text)
         self.assertIn('Wrote 29 letters', text)
-        self.assertIn('your name, your email address and your city', text)
+        self.assertIn('any second email, locality, region and country or territory you supplied', text)
         result = fdb.mcp_reply({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': 'fdb_find_brokers', 'arguments': {'text': 'broker 7'}}})['result']
         self.assertFalse(result['isError'])
         self.assertEqual(json.loads(result['content'][0]['text'])['brokers'][0]['status'], 'not asked yet')
