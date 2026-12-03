@@ -173,13 +173,15 @@ def routine(state, limit=20, send=False, read=False):
 
 
 STATE_WORDS = {'id_wall': 'their only form demands ID', 'form': 'they want their form filled in', 'draft': 'letter written, not sent', 'sent': 'sent, waiting', 'acknowledged': 'they said "received"', 'answered': 'you answered their excuse',
-               'refused': 'refused twice', 'bounced': 'their address is dead', 'done': 'they say deleted', 'no_record': 'they hold nothing'}
+               'answer_waiting': 'answer written, not sent', 'refused': 'refused twice', 'bounced': 'their address is dead', 'done': 'they say deleted', 'no_record': 'they hold nothing'}
 
 
 def status(state):
-    counts = {}
+    counts, waiting = {}, {item['ref'] for item in state.get('mail', []) if item['label'].startswith('answer-')}
     for request in state['requests'].values():
-        counts[request['state']] = counts.get(request['state'], 0) + 1
+        # An answer is given when it goes out, not when it is written: until then it waits on the send page.
+        key = 'answer_waiting' if request['state'] == 'answered' and request['ref'] in waiting else request['state']
+        counts[key] = counts.get(key, 0) + 1
     brokers = state['brokers']
     return {'you': (state['profile'] or {}).get('name', ''), 'brokers_known': len(brokers), 'brokers_with_email': sum(1 for b in brokers.values() if b.get('email')),
             'requests': len(state['requests']), 'by_state': {STATE_WORDS[k]: v for k, v in sorted(counts.items())},

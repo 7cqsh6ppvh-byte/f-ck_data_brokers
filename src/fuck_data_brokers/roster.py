@@ -85,23 +85,30 @@ def apps(state, text=''):
 
 def find_brokers(state, text='', limit=50):
     """Look through the list by name, so you can see who is on it before you write to anyone."""
-    asked, skipped, want = {r['broker'] for r in state['requests'].values()}, set(state.get('skip', [])), str(text).strip().lower()
+    skipped, want = set(state.get('skip', [])), str(text).strip().lower()
+    went = lambda r: r['state'] != 'draft' or bool(r['sent_at'])
+    # A first letter or form sheet only written still waits on your send or forms page. Sorted, so that a request that
+    # went out has the last word for its broker.
+    asked = {r['broker']: 'already asked' if went(r) else 'form sheet written, not submitted' if r.get('via') == 'form' else 'letter written, not sent'
+             for r in sorted(state['requests'].values(), key=went)}
     found = [{'name': b['name'], 'email': b.get('email', ''), 'website': b.get('website', ''), 'from': b.get('source', ''),
-              'status': 'skipped by you' if key in skipped else 'already asked' if key in asked else 'not asked yet'}
+              'status': 'skipped by you' if key in skipped else asked.get(key, 'not asked yet')}
              for key, b in sorted(state['brokers'].items(), key=lambda item: item[1]['name'].lower()) if want in b['name'].lower()]
     return {'matching': len(found), 'brokers': found[:limit]}
 
 
 def skip_brokers(state, text, undo=False):
     """Leave brokers out. You decide who gets a letter: a broker you skip is never written to, and a letter
-    already written for it but not yet sent is thrown away. Given a request's reference instead, it sets aside only the
-    answer, reminder or notice written for that request and not yet sent, and does not count it as sent."""
+    already written for it but not yet sent is thrown away. Given a request's reference instead: a first letter not yet
+    sent leaves that one broker out the same way; after that, it sets aside only the answer, reminder or notice written
+    for that request and not yet sent, and does not count it as sent."""
     want = str(text).strip().lower()
-    if want in state['requests']:
+    request = state['requests'].get(want)
+    if request and (request['state'] != 'draft' or request['sent_at']):
         return {'set_aside': records.clear_mail(state, lambda item: item['ref'] == want, sent=False)}
     if not want:
         raise errors.Oops('Say which brokers: a word from their name.')
-    keys = [key for key, b in state['brokers'].items() if want in b['name'].lower()]
+    keys = [request['broker']] if request else [key for key, b in state['brokers'].items() if want in b['name'].lower()]
     skipped = set(state.get('skip', []))
     skipped = skipped - set(keys) if undo else skipped | set(keys)
     state['skip'] = sorted(skipped)

@@ -156,6 +156,39 @@ class RequestTests(FdbCase):
             self.assertEqual(cli.main(['skip', ref]), 0)
         self.assertIn('nothing was waiting', shown.getvalue())
 
+    def test_skip_with_the_reference_of_an_unsent_first_letter_leaves_that_broker_out(self):  # issue 64
+        self.person()
+        storage.save(self.state)
+        with contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(cli.main(['letters', '--limit', '2']), 0)
+            alpha, beta = storage.load()['requests'].values()
+            self.assertEqual(cli.main(['skip', alpha['ref']]), 0)  # what the send page says to do to leave one out
+            self.assertEqual(cli.main(['sent', 'all']), 0)
+        state, said = storage.load(), shown.getvalue()
+        name = state['brokers'][alpha['broker']]['name']
+        self.assertIn('Skipping 1 brokers: ' + name, said)
+        self.assertEqual((alpha['ref'] in state['requests'], state['skip']), (False, [alpha['broker']]), 'thrown away, as when skipped by name')
+        self.assertNotIn(name, (Path(self.folder.name) / 'outbox' / 'send.html').read_text(encoding='utf-8'))
+        self.assertEqual(said.split('Marked as sent:')[1].split(), [beta['ref']])
+        self.assertNotIn(alpha['broker'], [r['broker'] for r in tracker.prepare(state, 100)], 'and never written again')
+
+    def test_status_tells_an_answer_written_from_an_answer_sent(self):  # issue 65
+        ref = self.sent_request('california')['ref']
+        replies.read_reply(self.state, ref, 'Please send a copy of your passport.')
+        self.assertEqual(tracker.status(self.state)['by_state'], {'answer written, not sent': 1})
+        tracker.mark_sent(self.state, [ref])  # the person sent it and said so
+        self.assertEqual(tracker.status(self.state)['by_state'], {'you answered their excuse': 1})
+
+    def test_find_tells_a_letter_waiting_to_go_from_one_sent(self):  # issue 66
+        self.person()
+        status = lambda name: roster.find_brokers(self.state, name)['brokers'][0]['status']
+        letter, sheet = tracker.prepare(self.state, 1)[0], tracker.prepare(self.state, 1, 'Example Broker 2')[0]
+        sheet.update(via='form')  # the same request as a form sheet, for a broker with only a form
+        first, second = (self.state['brokers'][r['broker']]['name'] for r in (letter, sheet))
+        self.assertEqual((status(first), status(second)), ('letter written, not sent', 'form sheet written, not submitted'))
+        tracker.mark_sent(self.state, [letter['ref'], sheet['ref']])
+        self.assertEqual((status(first), status(second)), ('already asked', 'already asked'))
+
     def test_a_broker_that_never_answers_a_reminder_can_be_reported_too(self):
         request = self.sent_request('canada_other')
         request['due_at'] = clock.now() - 1
