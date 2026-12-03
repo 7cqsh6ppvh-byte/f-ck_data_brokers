@@ -1288,6 +1288,7 @@ class Case(unittest.TestCase):
         for source in fdb.SOURCES:
             self.assertIn(source['name'], bundled['credit'])
             self.assertEqual(bundled['sources'][source['key']]['url'], source['url'])
+            self.assertEqual(bundled['sources'][source['key']]['page'], source['page'], 'the monthly reminder sends people to the page in the bundled list')
             if not source['url']:
                 self.assertRegex(bundled['sources'][source['key']]['captured'], r'^\d{4}-\d\d-\d\d$', 'a hand-refreshed registry says when it was taken')
         self.assertGreater(len(fdb.usable(bundled['brokers'])), 100)

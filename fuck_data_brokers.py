@@ -326,7 +326,7 @@ read_texas = reader('tx-', 'texas registry', str.isdigit, ['registration number'
 SOURCES = [
     {'key': 'ca', 'name': 'California Privacy Protection Agency data broker registry', 'page': 'https://cppa.ca.gov/data_broker_registry/', 'url': REGISTRY_URL, 'read': read_registry, 'least': 100},
     {'key': 'or', 'name': 'Oregon Division of Financial Regulation data broker registry', 'page': 'https://dfr.oregon.gov/business/licensing/data-broker-registry', 'url': '', 'read': read_oregon, 'least': 50},
-    {'key': 'tx', 'name': 'Texas Secretary of State data broker registry', 'page': 'https://www.sos.state.tx.us/statdoc/data-brokers.shtml', 'url': '', 'read': read_texas, 'least': 50},
+    {'key': 'tx', 'name': 'Texas Secretary of State data broker registry', 'page': 'https://texas-sos.appianportalsgov.com/data-broker-registry', 'url': '', 'read': read_texas, 'least': 50},
 ]
 REGISTRY_CREDIT = ('Official registries: ' + '; '.join(source['name'] for source in SOURCES) + '.\n'
                    'Additional sources: reviewed international broker reports and platforms checked against their own pages.')

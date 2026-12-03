@@ -263,7 +263,7 @@ The list comes from official public registries, where companies have to register
 
 - the [California Privacy Protection Agency](https://cppa.ca.gov/data_broker_registry/)
 - the [Oregon Division of Financial Regulation](https://dfr.oregon.gov/business/licensing/data-broker-registry)
-- the [Texas Secretary of State](https://www.sos.state.tx.us/statdoc/data-brokers.shtml)
+- the [Texas Secretary of State](https://texas-sos.appianportalsgov.com/data-broker-registry)
 
 Together that is more than 700 companies. You do not have to live in any of those states to write to them. A company registered in more than one place is written to once.
 
