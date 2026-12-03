@@ -1080,11 +1080,12 @@ def read_reply(state, ref, text):
         broker['email'] = moved
         request.update(state='draft', draft=write_draft(profile, moved, request['subject'], request['body'], ref, 'request'))
         result['meaning'] += ' The letter now goes to ' + moved + '. It is on your send page.'
-    elif kind in ('use_form', 'bounced') and (form_url(broker) or kind == 'use_form' and form_link(text, broker, profile, ref)):
-        # You are right here, so filling their form beats arguing about it by email.
+    elif kind in ('use_form', 'bounced') and form_url(broker):
+        # You are right here, so filling their form beats arguing about it by email: the form they named, not just their home page.
         request.update(state='form', via='form', body=form_text(profile, request['law'], ref))
-        if kind == 'use_form' and form_link(text, broker, profile, ref):  # the form they named, not just their home page
-            request['form_url'] = form_link(text, broker, profile, ref)
+        link = form_link(text, broker, profile, ref) if kind == 'use_form' else ''
+        if link:
+            request['form_url'] = link
         result['form'] = request_form(state, request)
         result['meaning'] += ' It is on your forms page now: run "forms".'
     elif kind in ('done', 'no_record', 'bounced'):
@@ -1230,10 +1231,10 @@ GOOGLE_FORMS = re.compile(r'https://docs\.google\.com/forms/', re.IGNORECASE)
 ASKS = [
     ('identity document', r'\b(?:government|passport|driver.?s?.licen[cs]e|national.?id|identity (?:document|card|number)|photo id|id (?:card|document|file)|social security|ssn|uniqueid|sin|in?dentification)\b|nationalid'),
     ('photo of you', r'\b(?:photo|photograph|selfie|picture|image of your face)\b'),
-    ('date of birth', r'\b(?:date of birth|birth ?date|birthday|dob)\b|dateofbirth'),
+    ('date of birth', r'\b(?:(?:date|year) of birth|birth ?(?:date|year)|birthday|dob)\b|dateofbirth'),
     ('email', r'e-?mail'),
     ('phone number', r'\b(?:phone|telephone|mobile|cell)\b|phonenumber'),
-    ('postal code', r'\b(?:zip|postal|post ?code)\b'),
+    ('postal code', r'\b(?:zip|postal(?! address)|post ?code)\b'),
     ('street address', r'\b(?:address|street)\b'),
     ('name', r'\bname\b|firstname|lastname'),
     ('city', r'\b(?:city|town|locality)\b'),
@@ -1286,15 +1287,26 @@ def form_link(text, broker, profile, ref=''):
     return best
 
 
+class StayOnTheirSite(urllib.request.HTTPRedirectHandler):
+    """Every hop of a redirect is checked before it is asked for, not only the page it ends on."""
+
+    def __init__(self, broker):
+        self.broker = broker
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not form_host_allowed(newurl, self.broker):  # refused before it is asked for: no request ever reaches it
+            where = urllib.parse.urlsplit(newurl)
+            raise Oops('Their page sent me on to ' + where.scheme + '://' + (where.hostname or '') + ', which is not ' + self.broker['name'] + '\'s own https site or a privacy form service, so I stopped.')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def read_page(url, broker):
-    """Fetch one form page, the way a browser asks for it, but with no cookies and nothing about you. Redirects that
-    leave the broker's domain and the form services are refused."""
+    """Fetch one form page, the way a browser asks for it, but with no cookies and nothing about you. A redirect is
+    followed only while every hop stays on the broker's domain or the form services."""
     if not form_host_allowed(url, broker):
         raise Oops('That page is not on ' + broker['name'] + '\'s own website or a privacy form service, so it is not read.')
     asked = urllib.request.Request(url, headers={'User-Agent': 'fuck_data_brokers/' + VERSION + ' (reads what a privacy form asks for)', 'Accept': 'text/html,*/*'})
-    with urllib.request.urlopen(asked, timeout=30) as response:  # nosec B310
-        if not form_host_allowed(response.geturl(), broker):
-            raise Oops('Their page sent me on to ' + (urllib.parse.urlsplit(response.geturl()).hostname or 'somewhere else') + ', which is not theirs, so I stopped.')
+    with urllib.request.build_opener(StayOnTheirSite(broker)).open(asked, timeout=30) as response:  # nosec B310
         return response.read(8 * 1024 * 1024).decode('utf-8', 'replace')
 
 
@@ -1356,12 +1368,12 @@ class FormReader(html.parser.HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.labels, self.controls, self.label, self.text = {}, [], None, []
+        self.labels, self.controls, self.label, self.text, self.first = {}, [], None, [], 0
 
     def handle_starttag(self, tag, attrs):
         a = {k: v or '' for k, v in attrs}
-        if tag == 'label':
-            self.label, self.text = a.get('for', ''), []
+        if tag == 'label':  # a label with no "for" names the first box inside it
+            self.label, self.text, self.first = a.get('for', ''), [], len(self.controls)
         elif tag == 'span' and 'required' in a.get('class', '') and self.label is not None:
             self.text.append('*')
         elif tag in ('input', 'select', 'textarea') and a.get('type', '').lower() not in ('hidden', 'submit', 'button', 'reset', 'image', 'search'):
@@ -1373,7 +1385,7 @@ class FormReader(html.parser.HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == 'label' and self.label is not None:
-            self.labels[self.label or str(len(self.controls)) + '+'] = ' '.join(''.join(self.text).split())
+            self.labels[self.label or str(self.first) + '+'] = ' '.join(''.join(self.text).split())
             self.label = None
 
 
@@ -1397,7 +1409,10 @@ def check_form(url, broker, read=None):
     """Read their form and say what it would take from you, compared with what your letter already gave them.
     Nothing is filled in or sent; the page is only read."""
     page = (read or read_page)(url, broker)
-    form = onetrust_fields(page) or google_form_fields(page) or html_form_fields(page)
+    try:
+        form = onetrust_fields(page) or google_form_fields(page) or html_form_fields(page)
+    except (LookupError, TypeError, AttributeError, ValueError):  # a page shaped unlike any we know is unknown, not a crash
+        form = None
     if not form:
         return {'url': url, 'made_with': 'unknown', 'fields': [], 'needs': [], 'may_need': [], 'optional': [], 'checked': day(now()),
                 'meaning': 'Their form is built by scripts as it opens, so its questions cannot be read from here. Open it and look before you type anything.'}

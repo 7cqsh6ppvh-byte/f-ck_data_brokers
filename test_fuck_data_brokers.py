@@ -101,7 +101,6 @@ PLAIN_FORM = '''<form action="/x" method="post"><input type="hidden" name="token
 <input type="submit" value="Send"></form>'''
 
 
-
 class Case(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
@@ -1981,10 +1980,6 @@ class Case(unittest.TestCase):
         for placeholder in ('C:' + '\\' + 'Users' + '\\' + '<you>', 'C:' + '\\\\' + 'Users' + '\\\\' + '<you>'):
             self.assertNotRegex(placeholder, shapes[0])
 
-if __name__ == '__main__':
-    unittest.main()
-
-
     def form_broker(self):
         self.person()
         return next(iter(self.state['brokers'].values()))  # Example Broker 1: broker1.example.com
@@ -2028,17 +2023,40 @@ if __name__ == '__main__':
                         ('https://acme-privacy.my.onetrust.com/webform/a/b', True), ('https://docs.google.com/forms/d/e/x/viewform', True), ('https://docs.google.com/document/d/x', False),
                         ('http://broker1.example.com/privacy', False), ('https://tracker.example.net/click?u=1', False), ('https://evil-onetrust.com/x', False)]:
             self.assertEqual(fdb.form_host_allowed(url, broker), ok, url)
-        with mock.patch.object(fdb.urllib.request, 'urlopen') as opened:
+        with mock.patch.object(fdb.urllib.request.OpenerDirector, 'open') as opened:
             with self.assertRaises(fdb.Oops):
                 fdb.read_page('https://tracker.example.net/click', broker)
             opened.assert_not_called()
-            response = opened.return_value.__enter__.return_value
-            response.geturl.return_value = 'https://elsewhere.example.org/landing'
-            with self.assertRaises(fdb.Oops):
-                fdb.read_page('https://broker1.example.com/privacy', broker)
+            opened.return_value.__enter__.return_value.read.return_value = b'<form></form>'
+            fdb.read_page('https://broker1.example.com/privacy', broker)
             sent = opened.call_args[0][0]
             self.assertNotIn('Cookie', sent.headers)
             self.assertIn('fuck_data_brokers', sent.headers['User-agent'])
+
+    def test_every_hop_of_a_redirect_is_checked_before_it_is_asked_for(self):
+        hop, asked = fdb.StayOnTheirSite(self.form_broker()), fdb.urllib.request.Request('https://broker1.example.com/privacy')
+        self.assertEqual(hop.redirect_request(asked, None, 302, 'Found', {}, 'https://privacyportal.onetrust.com/webform/a/b').full_url, 'https://privacyportal.onetrust.com/webform/a/b')
+        for elsewhere in ('http://broker1.example.com/privacy', 'https://tracker.example.net/x', 'ftp://broker1.example.com/f'):
+            with self.assertRaises(fdb.Oops, msg=elsewhere):
+                hop.redirect_request(asked, None, 302, 'Found', {}, elsewhere)
+
+    def test_a_label_around_its_box_names_that_box_and_an_odd_page_is_unknown_not_a_crash(self):
+        broker = self.form_broker()
+        page = '<form><label>Date of birth <input name="f3" required></label><label>Your name <input name="f1" required></label></form>'
+        self.assertEqual([(f['label'], f['required']) for f in fdb.html_form_fields(page)['fields']], [('Date of birth', 'yes'), ('Your name', 'yes')])
+        state = '<script id="dsar-components-state" type="application/json">'
+        for odd in (state + '{"a/webform/b": {"body": {"requestTypes": [{"isSelected": true}]}}}</script>', state + '{"a/webform/b": {"body": {"formTranslations": null}}}</script>',
+                    state + '{nope</script>', '<script>var FB_PUBLIC_LOAD_DATA_ = [null];</script>'):
+            self.assertEqual(fdb.check_form('https://broker1.example.com/privacy', broker, read=lambda url, b: odd)['made_with'], 'unknown', odd)
+        for label, asks in [('Year of birth', 'date of birth'), ('Postal address', 'street address'), ('Postal code', 'postal code')]:
+            self.assertEqual(fdb.asks_for(label), asks, label)
+
+    def test_a_form_link_never_turns_the_settled_answer_into_a_form_for_a_broker_with_no_form_page(self):
+        request = self.sent_request()
+        broker = self.state['brokers'][request['broker']]
+        broker.pop('website', None), broker.pop('rights_url', None)
+        result = fdb.read_reply(self.state, request['ref'], 'Please submit your deletion request through our privacy portal: https://privacyportal.onetrust.com/webform/t/delete')
+        self.assertEqual((result['kind'], request['state'], result['answer']['kind']), ('use_form', 'answered', 'use_form'))
 
     def test_the_form_a_reply_names_is_kept_but_never_a_link_made_for_you(self):
         broker, profile = self.form_broker(), self.state['profile']
@@ -2067,3 +2085,7 @@ if __name__ == '__main__':
         with mock.patch.object(fdb, 'read_page', side_effect=fdb.urllib.error.URLError('timed out')):
             with self.assertRaises(fdb.Oops):
                 fdb.form_check(self.state, request['ref'])
+
+
+if __name__ == '__main__':
+    unittest.main()
