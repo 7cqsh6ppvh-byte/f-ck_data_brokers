@@ -62,3 +62,34 @@ class NavigationTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()):
             app.menu()
         confirmation.assert_called_once_with()
+
+    def test_each_page_shows_only_the_ways_it_can_turn(self):
+        out = io.StringIO()
+        with patch.object(app, 'read_prompt', side_effect=['f', 'f', EOFError]), contextlib.redirect_stdout(out):
+            app.menu()
+        first, rest = out.getvalue().split('Get started')[1].split('Manage requests')
+        middle, last = rest.split('More tools')
+        self.assertIn('F. Forward', first, 'a new person must see that more options exist')
+        self.assertNotIn('B. Back', first)
+        self.assertIn('B. Back', middle)
+        self.assertIn('F. Forward', middle)
+        self.assertIn('B. Back', last)
+        self.assertNotIn('F. Forward', last)
+
+    @unittest.skipUnless(os.name == 'posix', 'a real terminal on Linux or macOS')
+    def test_arrow_keys_on_a_real_terminal_leave_nothing_in_the_answer(self):
+        import pty
+        import threading
+        master, slave = pty.openpty()
+        stdin = io.open(slave, 'r', encoding='utf-8', closefd=False)
+        # Everything arrives at once, the way a fast typist or a terminal sends it: Left, Right, Up, Home (both forms).
+        typing = threading.Timer(0.3, os.write, (master, 'Zoë Examplx\x7feton\x1b[D\x1b[C\x1b[A\x1bOH\x1b[1;5D\r'.encode('utf-8')))
+        typing.start()
+        try:
+            with patch.object(sys, 'stdin', stdin), contextlib.redirect_stdout(Terminal()):
+                self.assertEqual(app.read_prompt('Name: '), 'Zoë Exampleton')
+        finally:
+            typing.join()
+            stdin.close()
+            os.close(master)
+            os.close(slave)

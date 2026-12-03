@@ -48,7 +48,7 @@ pattern = '\]\((?!https?://|#)([^)]+)\)'
 replacement = '](https://github.com/gary23w/f-ck_data_brokers/blob/main/\1)'
 
 [tool.hatch.build.targets.sdist]
-only-include = ["fuck_data_brokers.py", "test_fuck_data_brokers.py", "brokers.json", "more_brokers.json", "platforms.json", "learned.json", "README.md", "LICENSE", "policy.md"]
+only-include = ["fuck_data_brokers.py", "test_fuck_data_brokers.py", "test_agent_intro.py", "test_navigation.py", "test_regional_brokers.py", "brokers.json", "more_brokers.json", "platforms.json", "learned.json", "README.md", "LICENSE", "policy.md"]
 
 [tool.hatch.build.targets.wheel]
 bypass-selection = true

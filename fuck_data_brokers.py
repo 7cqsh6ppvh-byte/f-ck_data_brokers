@@ -212,7 +212,7 @@ class Oops(Exception):
 def set_profile(state, name, email, city, region, country, place, email2=''):
     name = ' '.join(name.split()) if isinstance(name, str) else ''
     email, email2 = str(email).strip(), str(email2 or '').strip()
-    checks = [(bool(name), 'Enter your full legal name as you use it.'), (all(re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', address) for address in (email, email2 or email)), 'That does not look like an email address.'),
+    checks = [(any(c.isalpha() for c in name), 'Enter your full legal name as you use it.'), (all(re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', address) for address in (email, email2 or email)), 'That does not look like an email address.'),
               (email2.lower() != email.lower(), 'The other email has to be different from the first one.'), (place in PLACES, 'Where you live must be one of: ' + ', '.join(PLACES))]
     if not all(fine for fine, _ in checks):
         raise Oops(next(why for fine, why in checks if not fine))
@@ -1329,7 +1329,7 @@ TOOLS = [
     ('fdb_setup', 'Save who the person is. Ask for their name, email and legal jurisdiction. Offer the optional fields; never guess any value. place is one of: ' + ', '.join(PLACES) + '.',
      {'name': 'Full legal name', 'email': 'Their own email address; brokers reply here, and letters are sent from it', 'email2': 'Optional second email brokers may also hold; leave out if none', 'city': 'Optional city, town, village or other locality', 'region': 'Optional county, state, province or other local equivalent, if applicable', 'country': 'Optional country or territory', 'place': 'Legal jurisdiction used for the request'},
      ['name', 'email', 'place']),
-    ('fdb_import_brokers', 'Download California\'s public data broker registry (several hundred brokers with privacy contacts).', {}, []),
+    ('fdb_import_brokers', 'Get the broker list: the California, Oregon and Texas data broker registries, companies reported and checked against their own pages, and big platforms.', {}, []),
     ('fdb_add_broker', 'Add one broker by hand. Use only a privacy email address published on the broker\'s own site.', {'name': 'Broker name', 'email': 'Privacy email address', 'website': 'Website'}, ['name', 'email']),
     ('fdb_find_brokers', 'Look through the broker list by name. Use it to show the person who is on the list before any letter is written.', {'text': 'Part of a broker name; leave out to see the first 50'}, []),
     ('fdb_skip_brokers', 'Leave out every broker whose name contains the text, so it is never written to. The person decides who gets a letter. Set undo to "yes" to put them back. '
@@ -1540,7 +1540,18 @@ def read_prompt(prompt, secret=False):
             mode = termios.tcgetattr(fd)
             mode[0] &= ~termios.IXON
             termios.tcsetattr(fd, termios.TCSANOW, mode)
-            yield lambda: sys.stdin.read(1)
+            # Byte by byte from the descriptor itself: a text reader would swallow the rest of an arrow key's escape
+            # sequence into its own buffer, where select() below cannot see it, and "[D" would land in the answer.
+            import codecs
+            decode = codecs.getincrementaldecoder(sys.stdin.encoding or 'utf-8')('replace').decode
+
+            def key():
+                while True:
+                    byte = os.read(fd, 1)
+                    text = decode(byte) if byte else ''
+                    if text or not byte:  # one whole character, or '' at the end of input
+                        return text
+            yield key
         finally:
             termios.tcsetattr(fd, termios.TCSADRAIN, original)
 
@@ -1730,6 +1741,9 @@ def browse_brokers(state):
 
 
 def do_letters(state, limit=20, match=None, everything=False):
+    if need_profile(state) and not state['brokers']:  # no list yet (the region menu can be left without one): get it now
+        print('\nGetting the list of data brokers first...')
+        load_brokers(state)
     if match is None:
         match = ask('\nWrite to every broker, or only names containing a word? (Enter for every broker)')
     made = prepare(state, limit, match, everything=everything)
@@ -1926,6 +1940,18 @@ AGENT_GREENS = ('122418', '1a3421', '22452b', '305a37', '406e43', '51834e',
                 '65965c', '7ba96c', '92bb7e', 'aacc93', 'c2dfa9', 'def3c8')
 
 
+def windows_colour():
+    """A Windows console draws colour and moves the cursor once asked to (Windows 10 and later; VS Code's terminal too)."""
+    try:
+        import ctypes
+        import msvcrt
+        console, mode = ctypes.WinDLL('kernel32'), ctypes.c_ulong()
+        handle = msvcrt.get_osfhandle(sys.stdout.fileno())
+        return bool(console.GetConsoleMode(handle, ctypes.byref(mode)) and console.SetConsoleMode(handle, mode.value | 4))  # 4: ENABLE_VIRTUAL_TERMINAL_PROCESSING
+    except (ImportError, OSError, ValueError, AttributeError):
+        return False
+
+
 def show_first_run_agent():
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         return
@@ -1960,7 +1986,7 @@ def show_first_run_agent():
     coverage = (0, .3, .6, 1)
     colors = ['\033[38;2;%d;%d;%dm' % tuple(bytes.fromhex(rgb)) for rgb in AGENT_GREENS]
     ansi = (os.environ.get('TERM') != 'dumb' and 'NO_COLOR' not in os.environ
-            and (os.name != 'nt' or bool(os.environ.get('WT_SESSION') or os.environ.get('ANSICON'))))
+            and (os.name != 'nt' or bool(os.environ.get('WT_SESSION') or os.environ.get('ANSICON')) or windows_colour()))
     try:
         if ansi:
             print('\033[?25l', end='')
@@ -1997,7 +2023,10 @@ def show_first_run_agent():
 
 
 def menu():
-    show_first_run_agent()
+    try:
+        show_first_run_agent()
+    except KeyboardInterrupt:  # Ctrl+C skips the intro, not the tool; its own finally gives the cursor back
+        print()
     print(BANNER)
     pages = ((0, 4, 'Get started'), (4, 8, 'Manage requests'), (8, len(MENU), 'More tools'))
     page = 0
@@ -2006,7 +2035,7 @@ def menu():
         print('\n' + title + ' (' + str(page + 1) + '/' + str(len(pages)) + ')')
         for number in range(start, end):
             print('  ' + str(number + 1) + '. ' + MENU[number][1])
-        navigation = 'B. Back   F. Forward   ' if page else ''
+        navigation = 'B. Back   ' * (page > 0) + 'F. Forward   ' * (page < len(pages) - 1)
         print('  ' + navigation + '0. Quit (Ctrl+Q)')
         try:
             choice = read_prompt('Choose an option: ').strip().lower()
@@ -2026,7 +2055,7 @@ def menu():
                 print('Already on the ' + ('first' if target < 0 else 'last') + ' page.')
             continue
         if number is None:
-            print('Choose a listed number, B, F or 0.' if page else 'Choose a listed number or 0.')
+            print('Choose a listed number' + ''.join(', ' + key for key, shown in (('B', page > 0), ('F', page < len(pages) - 1)) if shown) + ' or 0.')
             continue
         state = load()
         attempt(lambda: MENU[number - 1][2](state), '\n')

@@ -83,7 +83,8 @@ class Case(unittest.TestCase):
         return request
 
     def test_profile_rejects_nonsense_and_keeps_only_the_minimum(self):
-        for name, email, place in [('  ', 'avery@example.com', 'california'), (None, 'avery@example.com', 'other'), ('Avery Exampleton', 'nope', 'california'), ('Avery Exampleton', 'avery@example.com', 'mars')]:
+        for name, email, place in [('  ', 'avery@example.com', 'california'), (None, 'avery@example.com', 'other'), ('-', 'avery@example.com', 'other'), ('42', 'avery@example.com', 'other'),
+                                   ('Avery Exampleton', 'nope', 'california'), ('Avery Exampleton', 'avery@example.com', 'mars')]:
             with self.assertRaises(fdb.Oops):
                 fdb.set_profile(self.state, name, email, '', '', '', place)
         profile = fdb.set_profile(self.state, '  Avery   Exampleton ', 'avery@example.com', 'Sampleville', 'CA', 'USA', 'california')
@@ -176,6 +177,16 @@ class Case(unittest.TestCase):
                                  ({'city': 'Truro', 'region': 'Cornwall', 'country': 'UK'}, 'Truro, Cornwall, UK'),
                                  ({'city': '横浜市', 'country': '日本'}, '横浜市, 日本')):
             self.assertEqual(fdb.details(dict(profile, **fields))[-1], '  Location (no street address): ' + expected)
+
+    def test_letters_get_the_broker_list_first_when_there_is_none(self):
+        fdb.set_profile(self.state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', 'california')
+        with mock.patch.object(fdb, 'load_brokers', side_effect=lambda state: fdb.import_registry(state, REGISTRY)) as load, contextlib.redirect_stdout(io.StringIO()) as out:
+            fdb.do_letters(self.state, 3, '')
+        load.assert_called_once_with(self.state)
+        self.assertIn('Wrote 3 letters', out.getvalue())
+        with mock.patch.object(fdb, 'load_brokers') as load, contextlib.redirect_stdout(io.StringIO()):
+            fdb.do_letters(self.state, 3, '')
+        load.assert_not_called()
 
     def test_letters_are_written_once_per_broker_and_respect_the_limit(self):
         self.person()
