@@ -166,7 +166,8 @@ class LetterTests(FdbCase):
         self.assertEqual(list(laws.PLACES)[-1], 'other', 'the catch-all stays last')
         request = self.sent_request('india')
         for words in ('Digital Personal Data Protection Act, 2023', 'Act No. 22 of 2023', 'section 12(3)', 'section 6(4)', 'section 8(7)', 'section 13',
-                      'Digital Personal Data Protection Rules, 2025', 'rule 14(3)', 'within a period not exceeding ninety days', '13 May 2027'):
+                      'Digital Personal Data Protection Rules, 2025', 'rule 14(3)', 'within a period not exceeding ninety days', '13 May 2027',
+                      'erase my personal data now, without waiting for that date'):
             self.assertIn(words, request['body'])
         self.assertNotRegex(request['body'], r'within (one month|\d+ days)|thirty days', 'the Act fixes no time to erase, so the letter claims none')
         self.assertNotRegex(request['body'].lower(), r'attach|enclos|copy of my|identity document', 'the letter offers no identity document')

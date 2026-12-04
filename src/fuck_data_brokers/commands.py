@@ -96,7 +96,7 @@ def do_import(state):
 
 BROKER_REGIONS = {
     'Africa': {'south_africa'},
-    'Asia': {'japan', 'israel'},
+    'Asia': {'india', 'israel', 'japan'},
     'Europe': {'eu', 'uk', 'switzerland'},
     'North America': {'california', 'us_other', 'quebec', 'canada_other', 'mexico'},
     'Oceania': {'australia'},

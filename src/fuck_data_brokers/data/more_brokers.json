@@ -1127,17 +1127,6 @@
    "checked": "2026-12-02"
   },
   {
-   "name": "ExportersIndia (Weblink)",
-   "email": "grievance.officer@weblink.in",
-   "website": "https://www.exportersindia.com",
-   "rights_url": "https://www.exportersindia.com/privacy-policy.htm",
-   "evidence": "https://www.exportersindia.com/privacy-policy.htm",
-   "only": [
-    "india"
-   ],
-   "checked": "2026-12-03"
-  },
-  {
    "name": "Justdial",
    "email": "privacy@justdial.com",
    "website": "https://www.justdial.com",
@@ -1146,40 +1135,18 @@
    "only": [
     "india"
    ],
-   "checked": "2026-12-03"
-  },
-  {
-   "name": "Magicbricks",
-   "email": "grievance@magicbricks.com",
-   "website": "https://www.magicbricks.com",
-   "rights_url": "https://property.magicbricks.com/terms/privacy-policy.html",
-   "evidence": "https://property.magicbricks.com/terms/privacy-policy.html",
-   "only": [
-    "india"
-   ],
-   "checked": "2026-12-03"
-  },
-  {
-   "name": "TradeIndia",
-   "email": "grievances@tradeindia.com",
-   "website": "https://www.tradeindia.com",
-   "rights_url": "https://www.tradeindia.com/privacy_policy.html",
-   "evidence": "https://www.tradeindia.com/privacy_policy.html",
-   "only": [
-    "india"
-   ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "name": "Truecaller India",
    "email": "rgo.india@truecaller.com",
    "website": "https://www.truecaller.com",
-   "rights_url": "https://www.truecaller.com/privacy-policy",
+   "rights_url": "https://www.truecaller.com/unlisting",
    "evidence": "https://www.truecaller.com/privacy-policy",
    "only": [
     "india"
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   }
  ],
  "looked_at": {
@@ -1485,7 +1452,10 @@
   "Adform A/S": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
   "Schibsted ASA": "Checked 2026-12-02. Its pages turned the reader away, so nothing could be confirmed.",
   "Nationale Telefoongids": "Read 2026-12-02. A reverse phone lookup that shows a person's name and address; it publishes no email address and nothing read says where its listings come from.",
-  "Schober Information Group Deutschland GmbH": "Read 2026-12-02. Now Capaneo, which is on the list."
+  "Schober Information Group Deutschland GmbH": "Read 2026-12-02. Now Capaneo, which is on the list.",
+  "ExportersIndia (Weblink)": "Read 2026-12-04. A business-to-business marketplace: its privacy policy passes a person's own enquiry to the business they contacted or to matched sellers; nothing read says it sells, rents or hands clients data about people who never used it.",
+  "Magicbricks": "Read 2026-12-04. A property listing site: its privacy policy says it gives no personally identifiable information to third party websites, advertisers or ad-servers without the person's consent; nothing read says it sells, rents or hands clients data about people.",
+  "TradeIndia": "Read 2026-12-04. A business-to-business marketplace: its privacy policy says \"We will not sell, share, or rent your personal information to any third party\"."
  },
  "dead": {
   "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
