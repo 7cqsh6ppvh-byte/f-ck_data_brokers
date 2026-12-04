@@ -5530,6 +5530,16 @@
    "source": "reported, with evidence",
    "website": "https://ja.is"
   },
+  "more-justdial": {
+   "email": "privacy@justdial.com",
+   "name": "Justdial",
+   "only": [
+    "india"
+   ],
+   "rights_url": "https://www.justdial.com/privacy-policy",
+   "source": "reported, with evidence",
+   "website": "https://www.justdial.com"
+  },
   "more-k-nzlerbachmann-directmarketing-ag": {
    "email": "datenschutz@kbdirect.ch",
    "name": "KünzlerBachmann Directmarketing AG",
@@ -5918,6 +5928,16 @@
    "rights_url": "https://submit-irm.trustarc.com/services/validation/short/d9f1fb99/?brandId=9cbf55ca-6676-48dc-8e9f-ff1f056f80a5",
    "source": "reported, with evidence",
    "website": "https://www.thetradedesk.com"
+  },
+  "more-truecaller-india": {
+   "email": "rgo.india@truecaller.com",
+   "name": "Truecaller India",
+   "only": [
+    "india"
+   ],
+   "rights_url": "https://www.truecaller.com/unlisting",
+   "source": "reported, with evidence",
+   "website": "https://www.truecaller.com"
   },
   "more-twentyci-data": {
    "email": "dataprotection@twentyci.co.uk",
