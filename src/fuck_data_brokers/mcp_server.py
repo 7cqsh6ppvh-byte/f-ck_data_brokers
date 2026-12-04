@@ -66,6 +66,7 @@ def run_tool(name, args):
             out['forms_page'] = pages.write_forms_page(state)
     elif name == 'fdb_setup':
         out = dict(person.set_profile(state, args.get('name', ''), args.get('email', ''), args.get('city', ''), args.get('region', ''), args.get('country', ''), args.get('place', ''), args.get('email2', '')))
+        out['rewritten'] = tracker.redraft(state)  # letters not sent yet, written again with these details
         if out['place'] == 'california':
             out['tell_the_person'] = person.DROP_TIP
     elif name == 'fdb_write_letters':
