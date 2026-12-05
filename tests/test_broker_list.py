@@ -407,6 +407,31 @@ class BrokerListTests(FdbCase):
         self.assertEqual(data['brokers']['more-reported-broker']['source'], 'reported, with evidence')
         self.assertEqual(data['brokers']['more-example-broker-7']['same_as'], 'ca-7', 'a report never overrides an official registry')
 
+    def test_a_left_out_report_is_named_not_silently_dropped(self):
+        more = Path(self.folder.name, 'more.json')
+        more.write_text(json.dumps({'brokers': [
+            {'name': 'Prose Evidence Ltd', 'email': 'privacy@prose.example.com', 'website': 'prose.example.com', 'evidence': 'a blog post said it sells data'},
+            {'name': 'No Name At All', 'email': 'privacy@noname.example.com', 'website': 'noname.example.com', 'evidence': 'https://news.example.org/x'},
+            {'name': '', 'email': 'privacy@blank.example.com', 'website': 'blank.example.com', 'evidence': 'https://news.example.org/x'},
+            {'name': 'No Contact Inc', 'evidence': 'https://news.example.org/x'},
+        ]}), encoding='utf-8')
+        with mock.patch.object(registry, 'MORE_LIST', more):
+            self.assertEqual(sorted(registry.read_more()), ['more-no-name-at-all'])
+            problems = []
+            self.assertEqual(sorted(registry.read_more(problems)), ['more-no-name-at-all'])
+            self.assertEqual(problems, [
+                'reported, with evidence: left out Prose Evidence Ltd because its evidence is not a web address',
+                'reported, with evidence: left out an unnamed entry because it has no name',
+                'reported, with evidence: left out No Contact Inc because it has no way to reach it (no email, rights_url or website)',
+            ])
+            with mock.patch.object(registry, 'SOURCES', [dict(source, least=1) for source in registry.SOURCES]):
+                _, gathered = registry.gather(None, lambda url, known=None: (REGISTRY, {}))
+            self.assertEqual(gathered, [
+                'reported, with evidence: left out Prose Evidence Ltd because its evidence is not a web address',
+                'reported, with evidence: left out an unnamed entry because it has no name',
+                'reported, with evidence: left out No Contact Inc because it has no way to reach it (no email, rights_url or website)',
+            ], 'a dropped report reaches the update-list output as a problem')
+
     def test_you_choose_who_gets_a_letter(self):
         self.person()
         found = roster.find_brokers(self.state, 'broker 1')
