@@ -78,3 +78,8 @@ def form_text(profile, law, ref):
 
 
 ID_WALL = 'Your web form will not accept this request without a government identity document, which I do not agree to provide. This letter is my request, made in writing to the address you publish for privacy matters.'
+
+
+def with_id_wall(body, ref):
+    """A first letter that goes by email because the broker's form demanded ID says why, just before its reference."""
+    return body.replace('\n\nReference ' + ref + '.', '\n\n' + ID_WALL + '\n\nReference ' + ref + '.')
