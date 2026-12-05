@@ -50,26 +50,38 @@ def do_setup(state):
     print('Location details are optional. Leave them blank if they do not apply, or type - to clear a saved value.')
     fields = [('name', 'Your full legal name'), ('email', 'Your email address (brokers reply here)'),
               ('email2', 'Another email brokers may have (optional; - to clear)'),
+              ('reply_only', 'Is your first address new, made only for these requests? Then letters give brokers only the other one (y/n)'),
               ('country', 'Country or territory (optional)'), ('city', 'Town, city, village or other locality (optional)'),
               ('region', ''), ('place', '')]
-    index = 0
+    index, back = 0, False
     while True:
         field, label = fields[index]
+        if field == 'reply_only' and not old.get('email2', '').strip():
+            old['reply_only'] = False  # only one address: brokers are given it whatever it is
+            index += -1 if back else 1
+            continue
+        back = False
         if index == 1:
             print('/back for the previous field | /forward to keep an answer')
         if field == 'region':
             label = region_prompt(old.get('country', '')) + ' (optional)'
-        default = old.get(field, '')
+        default = ('y' if old.get(field) is True else 'n') if field == 'reply_only' else old.get(field, '')
         answer = pick_place(default) if field == 'place' else prompts.ask(label, default)
         if answer.lower() == '/back':
             if index == 0:
                 print('This is the first field.')
-            index = max(0, index - 1)
+            index, back = max(0, index - 1), True
             continue
         if answer.lower() == '/forward':
             if field not in old:
                 print('Answer this field first, or press Enter to leave an optional field blank.')
                 continue
+        elif field == 'reply_only':
+            # Kept as a real yes or no, so a "n" kept with Enter when setup asks again stays no.
+            if answer.strip().lower() not in ('y', 'yes', 'n', 'no'):
+                print('Answer y or n.')
+                continue
+            old[field] = answer.strip().lower() in ('y', 'yes')
         else:
             old[field] = '' if field in ('city', 'region', 'country', 'email2') and answer == '-' else answer
         index += 1
@@ -77,11 +89,15 @@ def do_setup(state):
             continue
         index = 0
         try:
-            person.set_profile(state, old['name'], old['email'], old['city'], old['region'], old['country'], old['place'], '' if old['email2'].strip() == '-' else old['email2'])
+            person.set_profile(state, old['name'], old['email'], old['city'], old['region'], old['country'], old['place'], '' if old['email2'].strip() == '-' else old['email2'],
+                               old.get('reply_only') is True)
             break
         except errors.Oops as problem:
             print('\n' + str(problem) + ' Try again; press Enter to keep an answer.\n')
-    print('Saved. No street address, no birthday, no ID. They get the minimum.' + '\nLetters will list both email addresses so brokers can find either one.' * ('email2' in state['profile']))
+    saved = state['profile']
+    print('Saved. No street address, no birthday, no ID. They get the minimum.'
+          + ('\nLetters give brokers only ' + saved.get('email2', '') + ' to find you by, and are sent from ' + saved['email'] + ', which they are asked not to add to your records.' if saved.get('reply_only')
+             else '\nLetters will list both email addresses so brokers can find either one.' * ('email2' in saved)))
     rewritten = tracker.redraft(state)
     if rewritten:
         print(str(len(rewritten)) + ' letter' + 's' * (len(rewritten) != 1) + ' not sent yet now carry these details.')
