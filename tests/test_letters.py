@@ -197,7 +197,7 @@ class LetterTests(FdbCase):
         notice = replies.read_reply(self.state, request['ref'], 'Your request has been denied.')['answer']
         self.assertIn('Kişisel Verileri Koruma Kurulu', notice['body'])
         advice = laws.REGULATOR['kvkk'][1]
-        for words in ('sikayet.kvkk.gov.tr', 'within sixty days of the day your request reached it', 'Article 14(2)', 'Law No. 3071'):
+        for words in ('sikayet.kvkk.gov.tr', 'e-Devlet', 'Without e-Devlet, write by post', 'within sixty days of the day your request reached it', 'Article 14(2)', 'Law No. 3071'):
             self.assertIn(words, advice)
         self.assertTrue(any('Article 5' in tip and 'KEP' in tip for tip in person.more(self.state)), 'an ordinary email may not count as an application')
 
