@@ -156,6 +156,23 @@ class ReplyTests(FdbCase):
             self.assertEqual(replies.classify(text), 'refused', text)
         self.assertEqual(replies.classify('If you have additional information, please provide your date of birth and address.'), 'wants_details')
 
+    def test_more_ways_of_saying_nothing_is_held(self):
+        # Brokers' own wording, trimmed, names taken out: read as "unclear" or "received", so the request stayed open.
+        for text in (
+            'In response to your GDPR request: we have checked our systems and the e-mail address provided in your request does not exist in our database. There is nothing to erase.',
+            'Please disregard my previous message. After further review, we do not maintain consumer data for anyone outside of the United States. Otherwise, we do not have any of your information on file.',
+            'Thanks for reaching out! I have looked up your name and both email addresses and don’t see any account on our end.',
+            "We searched for you and didn't find any records.",
+        ):
+            self.assertEqual(replies.classify(text), 'no_record', text)
+        # ... and what they must leave alone.
+        for text, kind in {
+            'We do not have any of your information on file yet. Please provide your date of birth so we can search.': 'wants_details',
+            'We did not find any records under that email. Please send a copy of your passport.': 'wants_id',
+            'Your data has been deleted. It no longer exists in our database.': 'done',
+        }.items():
+            self.assertEqual(replies.classify(text), kind, text)
+
     def test_a_list_of_team_addresses_sends_the_letter_to_the_privacy_one(self):
         team = ('Thanks for reaching out! This inbox ( hello@{d} ) is not monitored. Please contact the right team below so we can help: '
                 'sales@{d} - Plans and pricing. billing@{d} - Invoices. support@{d} - Technical issues. {inbox}@{d} - Privacy questions, '
