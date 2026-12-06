@@ -149,22 +149,25 @@ class ReplyTests(FdbCase):
         for text in ('If we do not hear from you within 30 days, we cannot process your request.',
                      'Without your reply we will be unable to complete the request.'):
             self.assertNotEqual(replies.classify(text), 'refused', text)
-        # A refusal is still a refusal, conditional on where you live or not.
+        # A refusal is still a refusal, conditional on where you live or not, and so is a request already closed for want of an answer.
         for text in ('If you do not reside in California, we cannot honor your request.',
-                     'We cannot process your request. If you do not agree, you may contact our regulator.'):
+                     'We cannot process your request. If you do not agree, you may contact our regulator.',
+                     'Your request was closed without a response from you and cannot be completed.'):
             self.assertEqual(replies.classify(text), 'refused', text)
         self.assertEqual(replies.classify('If you have additional information, please provide your date of birth and address.'), 'wants_details')
 
     def test_a_list_of_team_addresses_sends_the_letter_to_the_privacy_one(self):
         team = ('Thanks for reaching out! This inbox ( hello@{d} ) is not monitored. Please contact the right team below so we can help: '
-                'sales@{d} - Plans and pricing. billing@{d} - Invoices. support@{d} - Technical issues. privacy@{d} - Privacy questions, '
+                'sales@{d} - Plans and pricing. billing@{d} - Invoices. support@{d} - Technical issues. {inbox}@{d} - Privacy questions, '
                 'account deletion, and data deletion requests. legal@{d} - Contracts.')
-        request = self.sent_request('california')
+        ref = self.sent_request('california')['ref']
+        request = self.state['requests'][ref]
         broker = self.state['brokers'][request['broker']]
         domain = broker['email'].split('@')[1]
-        broker['email'] = 'hello@' + domain  # the letter went to the general inbox
-        result = replies.read_reply(self.state, request['ref'], team.format(d=domain))
-        self.assertEqual((result['kind'], broker['email']), ('moved', 'privacy@' + domain))
+        for inbox in ('privacy', 'data-privacy'):
+            broker['email'], request['state'] = 'hello@' + domain, 'sent'  # the letter went to the general inbox
+            result = replies.read_reply(self.state, ref, team.format(d=domain, inbox=inbox))
+            self.assertEqual((result['kind'], broker['email']), ('moved', inbox + '@' + domain), inbox)
 
     def test_we_got_it_and_it_is_pending_is_not_a_refusal(self):
         # A refusal refuses; "not yet" and "if we cannot" do not.
