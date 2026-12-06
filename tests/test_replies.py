@@ -131,6 +131,41 @@ class ReplyTests(FdbCase):
         for text, kind in samples.items():
             self.assertEqual(replies.classify(text), kind, text)
 
+    def test_a_receipt_that_warns_or_invites_is_not_a_refusal_or_a_demand(self):
+        # A broker's automatic receipt, trimmed, names taken out: read as "refused" for its warning about not replying.
+        receipt = (
+            'We received your privacy request. We received your request regarding information in our systems. This message does '
+            'not confirm whether we hold any information about you. Verification. To protect people from unauthorized requests, '
+            'we first confirm that a request is yours. You may receive a separate email asking you to confirm control of the email '
+            'address, profile, or other identifier you gave us. Please reply within 15 days. If you do not, we will be unable to '
+            'complete the request, but you are welcome to resubmit at any time. If you did not make this request, you can ignore these emails.')
+        self.assertEqual(replies.classify(receipt), 'received')
+        # A support ticket's receipt: read as "wants more details" for inviting more.
+        ticket = (
+            'Please type your reply above this line. Hi, We have received your Ticket Request 000000 and we will get back to you after '
+            'our review has been completed. If you have any additional information or context to add to your request below, feel '
+            'free to reply to this thread. We will be in touch soon!')
+        self.assertEqual(replies.classify(ticket), 'received')
+        for text in ('If we do not hear from you within 30 days, we cannot process your request.',
+                     'Without your reply we will be unable to complete the request.'):
+            self.assertNotEqual(replies.classify(text), 'refused', text)
+        # A refusal is still a refusal, conditional on where you live or not.
+        for text in ('If you do not reside in California, we cannot honor your request.',
+                     'We cannot process your request. If you do not agree, you may contact our regulator.'):
+            self.assertEqual(replies.classify(text), 'refused', text)
+        self.assertEqual(replies.classify('If you have additional information, please provide your date of birth and address.'), 'wants_details')
+
+    def test_a_list_of_team_addresses_sends_the_letter_to_the_privacy_one(self):
+        team = ('Thanks for reaching out! This inbox ( hello@{d} ) is not monitored. Please contact the right team below so we can help: '
+                'sales@{d} - Plans and pricing. billing@{d} - Invoices. support@{d} - Technical issues. privacy@{d} - Privacy questions, '
+                'account deletion, and data deletion requests. legal@{d} - Contracts.')
+        request = self.sent_request('california')
+        broker = self.state['brokers'][request['broker']]
+        domain = broker['email'].split('@')[1]
+        broker['email'] = 'hello@' + domain  # the letter went to the general inbox
+        result = replies.read_reply(self.state, request['ref'], team.format(d=domain))
+        self.assertEqual((result['kind'], broker['email']), ('moved', 'privacy@' + domain))
+
     def test_we_got_it_and_it_is_pending_is_not_a_refusal(self):
         # A refusal refuses; "not yet" and "if we cannot" do not.
         for text in (
