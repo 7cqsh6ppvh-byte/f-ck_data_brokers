@@ -161,8 +161,8 @@ class ReplyTests(FdbCase):
         for text in (
             'In response to your GDPR request: we have checked our systems and the e-mail address provided in your request does not exist in our database. There is nothing to erase.',
             'Please disregard my previous message. After further review, we do not maintain consumer data for anyone outside of the United States. Otherwise, we do not have any of your information on file.',
-            'Thanks for reaching out! I have looked up your name and both email addresses and don’t see any account on our end.',
             "We searched for you and didn't find any records.",
+            'We don’t see any profile for you on our site.',  # at a people-search site the profile is the listing
         ):
             self.assertEqual(replies.classify(text), 'no_record', text)
         # ... and what they must leave alone.
@@ -170,6 +170,14 @@ class ReplyTests(FdbCase):
             'We do not have any of your information on file yet. Please provide your date of birth so we can search.': 'wants_details',
             'We did not find any records under that email. Please send a copy of your passport.': 'wants_id',
             'Your data has been deleted. It no longer exists in our database.': 'done',
+            # No account is not no data: a listing needs no account, and a refusal or a form behind it still counts.
+            'We do not see any account associated with your email address, so we cannot verify your identity or process your request.': 'refused',
+            "We don't see any account in your name. Your request has been denied because we only honour requests from account holders.": 'refused',
+            "We don't see any account associated with this email. To remove your listing, please use our opt-out page.": 'use_form',
+            'Thanks for reaching out! I have looked up your name and both email addresses and don’t see any account on our end.': 'unclear',
+            # Asking you to look is not saying nothing is held, and a reference number that does not exist is not you.
+            "Please search our site. If you don't see any records about you, there is nothing for us to remove.": 'unclear',
+            'The reference number you quoted does not exist in our system. Please submit your request through our privacy portal.': 'use_form',
         }.items():
             self.assertEqual(replies.classify(text), kind, text)
 
