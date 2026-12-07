@@ -185,7 +185,7 @@ def read_reply(state, ref, text):
     if kind == 'unclear':
         result['meaning'] += ' Then teach me, so I read the next one myself: teach KIND "a few words from it". KIND is one of: ' + ', '.join(k for k in MEANING if k != 'unclear') + '.'
     broker_domain = addresses.email_domain(broker.get('email'))
-    named = [a for a in re.findall(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', str(text).lower()) if kind == 'moved' and a != broker.get('email', '').lower() and broker_domain and addresses.email_domain(a) == broker_domain]
+    named = [a for a in re.findall(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', str(text).lower()) if kind == 'moved' and a != broker.get('email', '').lower() and broker_domain and addresses.plain_domain(a) == broker_domain]
     # "Contact the right team: sales@..., billing@..., privacy@..." names many; the privacy one is ours, not the first.
     moved = next((a for a in named if re.match(PRIVACY_INBOX, a)), named[0] if named else '')
     # Their newer word makes what waits to go to them out of date (issues 49 and 50): a new excuse gets its own answer, and
