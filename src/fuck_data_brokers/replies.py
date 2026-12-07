@@ -206,6 +206,10 @@ def read_reply(state, ref, text):
             request['form_url'] = link
         result['form'] = formcheck.request_form(state, request)
         result['meaning'] += ' It is on your forms page now: run "forms".'
+        set_aside = formcheck.strangers_forms(text, broker) if kind == 'use_form' else []
+        if set_aside:
+            result['meaning'] += (' Their reply also links a Google Form (' + ', '.join(set_aside) + '). Anyone can make one and it is not the form their record names, '
+                                  'so I left it off your forms page. If you know it is theirs, run "checkform ' + ref + ' ' + set_aside[0] + '" to see what it asks first.')
     elif kind in ('done', 'no_record', 'bounced'):
         request['state'] = kind
     elif kind == 'received':
