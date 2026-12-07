@@ -13087,8 +13087,8 @@
   "ca": {
    "brokers": 625,
    "captured": "",
-   "etag": "\"54f9e-65f143efcbf40\"",
-   "last_modified": "Fri, 30 Oct 2026 20:00:21 GMT",
+   "etag": "",
+   "last_modified": "",
    "name": "California Privacy Protection Agency data broker registry",
    "page": "https://cppa.ca.gov/data_broker_registry/",
    "url": "https://cppa.ca.gov/data_broker_registry/registry.csv"
