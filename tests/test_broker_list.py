@@ -274,7 +274,10 @@ class BrokerListTests(FdbCase):
         self.assertGreater(len(registry.usable(bundled['brokers'])), 100)
         for key, broker in bundled['brokers'].items():
             self.assertRegex(key, r'^(ca-\d+|or-[a-z]+-\d+|tx-\d+|more-[a-z0-9-]+|app-[a-z0-9-]+)$')
-            self.assertEqual(sorted(k for k in broker if k not in ('same_as', 'delete_url', 'export_url', 'only')), ['email', 'name', 'rights_url', 'source', 'website'])
+            self.assertEqual(sorted(k for k in broker if k not in ('same_as', 'delete_url', 'export_url', 'only', 'business')), ['email', 'name', 'rights_url', 'source', 'website'])
+            if 'business' in broker:
+                self.assertIs(broker['business'], True)
+                self.assertTrue(key.startswith('more-'), 'only a hand-added entry is marked as a seller of work contacts; registry entries are unchanged')
             if 'same_as' in broker:
                 self.assertIn(broker['same_as'], bundled['brokers'])
                 self.assertNotIn('same_as', bundled['brokers'][broker['same_as']], 'a duplicate points at a real entry, never at another duplicate')
